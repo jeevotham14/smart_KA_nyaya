@@ -8,6 +8,7 @@ import csv
 import json
 import uuid
 import logging
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Optional, Dict, Any, List
 
@@ -15,10 +16,74 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..db.session import SessionLocal
-from ..models.domain import User, AdvocateProfile
+from ..models.domain import User, AdvocateProfile, AdvocateAvailability
 from ..core.security import hash_password
 
 logger = logging.getLogger(__name__)
+
+DEFAULT_DEMO_SLOTS = [
+    ("10:00", "10:30", "ONLINE"),
+    ("14:30", "15:00", "OFFLINE"),
+    ("17:00", "17:30", "ONLINE"),
+]
+
+
+def _build_demo_bio(
+    full_name: str,
+    district: str,
+    specializations: List[str],
+    languages: List[str],
+    years_exp: int,
+) -> str:
+    specs_text = ", ".join(specializations) if specializations else "general legal practice"
+    langs_text = ", ".join(languages) if languages else "English and Kannada"
+    exp_text = f"{years_exp} years of experience" if years_exp > 0 else "experience"
+    return (
+        f"{full_name} is a demo advocate based in {district} with {exp_text} in {specs_text}. "
+        f"Available for consultations in {langs_text}."
+    )
+
+
+def _seed_demo_availability(
+    db: Session,
+    profile: AdvocateProfile,
+    online: bool,
+    offline: bool,
+    days_ahead: int = 3,
+) -> int:
+    """Create upcoming demo consultation slots idempotently."""
+    created = 0
+    base_date = date.today()
+    for offset in range(1, days_ahead + 1):
+        slot_date = (base_date + timedelta(days=offset)).isoformat()
+        for start_time, end_time, preferred_mode in DEFAULT_DEMO_SLOTS:
+            mode = preferred_mode
+            if mode == "ONLINE" and not online:
+                mode = "OFFLINE"
+            elif mode == "OFFLINE" and not offline:
+                mode = "ONLINE"
+
+            existing = db.scalar(
+                select(AdvocateAvailability).where(
+                    AdvocateAvailability.advocate_id == profile.id,
+                    AdvocateAvailability.date == slot_date,
+                    AdvocateAvailability.start_time == start_time,
+                    AdvocateAvailability.end_time == end_time,
+                )
+            )
+            if not existing:
+                db.add(
+                    AdvocateAvailability(
+                        advocate_id=profile.id,
+                        date=slot_date,
+                        start_time=start_time,
+                        end_time=end_time,
+                        consultation_mode=mode,
+                        is_available=True,
+                    )
+                )
+                created += 1
+    return created
 
 DEFAULT_CSV_PATH = Path(__file__).resolve().parent.parent / "data" / "10_demo_advocates_with_login.csv"
 FALLBACK_CSV_PATH = Path(__file__).resolve().parent.parent.parent.parent / "10_demo_advocates_with_login.csv"
@@ -111,6 +176,7 @@ def seed_demo_advocates(
         "users_updated": 0,
         "profiles_created": 0,
         "profiles_updated": 0,
+        "slots_created": 0,
         "duplicates_created": 0,
         "user_profile_links_valid": True,
         "seeded_advocates": []
@@ -213,6 +279,8 @@ def seed_demo_advocates(
                     profile.verification_status = verification_status
                     profile.is_active = is_active
                     profile.is_demo = is_demo
+                    if not profile.bio:
+                        profile.bio = _build_demo_bio(full_name, district, specializations, languages, years_exp)
                     stats["profiles_updated"] += 1
                 else:
                     profile = AdvocateProfile(
@@ -229,12 +297,15 @@ def seed_demo_advocates(
                         offline_consultation=offline,
                         pro_bono_available=pro_bono,
                         verification_status=verification_status,
+                        bio=_build_demo_bio(full_name, district, specializations, languages, years_exp),
                         is_active=is_active,
                         is_demo=is_demo
                     )
                     db.add(profile)
                     db.flush()
                     stats["profiles_created"] += 1
+
+                stats["slots_created"] += _seed_demo_availability(db, profile, online, offline)
 
                 # Verify linkage integrity
                 if profile.user_id != user.user_id:

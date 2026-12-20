@@ -39,7 +39,7 @@ export default function AdvocateProfile() {
     if (!selectedSlot || !caseSummary.trim()) return;
     
     // Auth Guard
-    if (!localStorage.getItem('token')) {
+    if (!localStorage.getItem('smartNyayaToken')) {
       navigate(`/citizen/login?next=/advocates/${id}`);
       return;
     }
