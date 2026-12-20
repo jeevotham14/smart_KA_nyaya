@@ -15,12 +15,12 @@ export default function ConsultationBroadcasts() {
     if (role === 'citizen') {
         return (
             <div className="container mx-auto p-4 pt-32">
-                <h1 className="text-2xl font-bold mb-4 text-slate-800">{isKn ? 'ಸಮಾಲೋಚನೆ ವಿನಂತಿಗಳು' : 'Consultation Broadcasts'}</h1>
+                <h1 className="text-2xl font-bold mb-4 text-ink">{isKn ? 'ಸಮಾಲೋಚನೆ ವಿನಂತಿಗಳು' : 'Consultation Broadcasts'}</h1>
                 <div className="grid gap-8 grid-cols-1 lg:grid-cols-2">
-                    <div className="border border-slate-300 p-6 rounded-lg shadow-sm bg-white">
+                    <div className="border border-line-strong p-6 rounded-lg shadow-sm bg-white">
                         <RequestAdvocateMatches onSuccess={handleSuccess} />
                     </div>
-                    <div className="border border-slate-300 p-6 rounded-lg shadow-sm bg-white">
+                    <div className="border border-line-strong p-6 rounded-lg shadow-sm bg-white">
                         <h2 className="text-xl font-bold mb-4">{isKn ? 'ನನ್ನ ವಿನಂತಿಗಳು' : 'My Broadcasts'}</h2>
                         <MyBroadcastRequests refreshTrigger={refreshTrigger} />
                     </div>

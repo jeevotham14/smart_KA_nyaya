@@ -201,7 +201,7 @@ def guided_intake(payload: IntakePayload, db: Session = Depends(get_db)):
     )
     
     result = llm_router.route(
-        TaskType.CHAT,
+        TaskType.SUMMARIZATION,
         [{"role": "user", "content": prompt}],
         system_prompt=system_prompt,
     )

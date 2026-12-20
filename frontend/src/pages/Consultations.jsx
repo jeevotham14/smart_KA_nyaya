@@ -82,7 +82,7 @@ export default function Consultations() {
   if (loading) return <div className="flex justify-center py-20"><Loader2 className="animate-spin h-8 w-8 text-legalGold" /></div>;
 
   return (
-    <div className="bg-slate-50 dark:bg-navy-950 min-h-screen py-12">
+    <div className="bg-paper dark:bg-navy-950 min-h-screen py-12">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-display font-bold text-navy-900 dark:text-white mb-8">
           My Consultations
@@ -96,8 +96,8 @@ export default function Consultations() {
         )}
 
         {!error && appointments.length === 0 && (
-          <div className="text-center py-20 bg-white dark:bg-navy-900 rounded-xl border border-slate-200 dark:border-slate-800">
-            <p className="text-slate-500 dark:text-slate-400">No consultation appointments yet.</p>
+          <div className="text-center py-20 bg-white dark:bg-navy-900 rounded-xl border border-line dark:border-slate-800">
+            <p className="text-ink-subtle dark:text-ink-subtle">No consultation appointments yet.</p>
             {!isAdvocate && (
               <Link to="/advocates" className="mt-4 inline-block text-sm text-legalGold hover:underline">Browse Advocates →</Link>
             )}
@@ -107,7 +107,7 @@ export default function Consultations() {
         {!error && appointments.length > 0 && (
           <div className="space-y-4">
             {appointments.map(app => (
-              <div key={app.id} className="bg-white dark:bg-navy-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row gap-6 justify-between">
+              <div key={app.id} className="bg-white dark:bg-navy-900 rounded-xl p-6 shadow-sm border border-line dark:border-slate-800 flex flex-col md:flex-row gap-6 justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2 flex-wrap">
                     <span className={`text-xs px-2 py-1 rounded-full font-semibold ${
@@ -119,16 +119,16 @@ export default function Consultations() {
                     }`}>
                       {app.status}
                     </span>
-                    <span className="text-sm font-medium text-slate-500">{app.legal_category}</span>
+                    <span className="text-sm font-medium text-ink-subtle">{app.legal_category}</span>
                     {isAdvocate && app.citizen_name && (
-                      <span className="text-xs text-slate-400">Citizen: <strong>{app.citizen_name}</strong></span>
+                      <span className="text-xs text-ink-subtle">Citizen: <strong>{app.citizen_name}</strong></span>
                     )}
                     {!isAdvocate && app.advocate_name && (
-                      <span className="text-xs text-slate-400">Advocate: <strong>{app.advocate_name}</strong></span>
+                      <span className="text-xs text-ink-subtle">Advocate: <strong>{app.advocate_name}</strong></span>
                     )}
                   </div>
 
-                  <div className="space-y-1 text-sm text-slate-700 dark:text-slate-300 mb-4">
+                  <div className="space-y-1 text-sm text-ink dark:text-slate-300 mb-4">
                     <p className="flex items-center gap-2"><Calendar className="h-4 w-4" /> {app.appointment_date}</p>
                     <p className="flex items-center gap-2"><Clock className="h-4 w-4" /> {app.start_time} - {app.end_time}</p>
                     <p className="flex items-center gap-2">
@@ -137,8 +137,8 @@ export default function Consultations() {
                     </p>
                   </div>
 
-                  <div className="bg-slate-50 dark:bg-navy-950 p-3 rounded-lg border border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">
-                    <p className="font-semibold text-slate-700 dark:text-slate-300 mb-1">Case Summary</p>
+                  <div className="bg-paper dark:bg-navy-950 p-3 rounded-lg border border-line dark:border-slate-800 text-sm text-ink-muted dark:text-ink-subtle">
+                    <p className="font-semibold text-ink dark:text-slate-300 mb-1">Case Summary</p>
                     {app.case_summary}
                   </div>
 
@@ -171,7 +171,7 @@ export default function Consultations() {
 
                   {/* Advocate reschedule proposal form */}
                   {isAdvocate && app.status === 'CONFIRMED' && (
-                    <div className="mt-4 p-4 bg-slate-50 border rounded-lg">
+                    <div className="mt-4 p-4 bg-paper border rounded-lg">
                       <p className="font-semibold mb-2 text-sm">Propose New Time</p>
                       <div className="flex gap-2 mb-2">
                         <input type="date" className="border rounded px-2 py-1 text-sm" onChange={e => setRescheduleData({...rescheduleData, [app.id]: {...rescheduleData[app.id], new_date: e.target.value}})} />

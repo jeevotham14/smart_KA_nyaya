@@ -119,26 +119,26 @@ export default function AdvocateProfilePage() {
 
   if (loading && !profile) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-navy-950">
+      <div className="min-h-screen flex items-center justify-center bg-paper dark:bg-navy-950">
         <Loader2 className="animate-spin text-legalGold h-10 w-10" />
-        <span className="ml-3 text-slate-500 font-semibold">{isKn ? 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...' : 'Loading profile...'}</span>
+        <span className="ml-3 text-ink-subtle font-semibold">{isKn ? 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...' : 'Loading profile...'}</span>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-paper dark:bg-navy-950 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Header */}
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="text-xs uppercase font-extrabold tracking-widest text-legalGold">
+            <span className="text-xs uppercase font-semibold tracking-widest text-legalGold">
               {isKn ? 'ವೃತ್ತಿಪರ ಮಾಹಿತಿ' : 'Professional Practice'}
             </span>
-            <h1 className="text-2xl sm:text-3xl font-serif font-black text-navy-900 dark:text-white mt-1">
+            <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-navy-900 dark:text-white mt-1">
               {isKn ? 'ವಕೀಲರ ಪ್ರೊಫೈಲ್' : 'Advocate Profile'}
             </h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-ink-subtle mt-1">
               {profile?.bar_council_number && `${profile.bar_council_number} • `}
               {profile?.district || 'Karnataka'}
             </p>
@@ -162,24 +162,24 @@ export default function AdvocateProfilePage() {
         </div>
 
         {error && (
-          <div className="rounded-2xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/20 p-4 text-xs sm:text-sm font-semibold text-alertRed dark:text-red-400 flex items-center gap-2">
+          <div className=" rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/20 p-4 text-xs sm:text-sm font-semibold text-alertRed dark:text-red-400 flex items-center gap-2">
             <AlertCircle className="h-5 w-5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {success && (
-          <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50 dark:bg-emerald-950/20 p-4 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+          <div className=" rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50 dark:bg-emerald-950/20 p-4 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
             <CheckCircle className="h-5 w-5 shrink-0" />
             <span>{success}</span>
           </div>
         )}
 
         {/* Profile Form */}
-        <form onSubmit={handleSubmit} className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm space-y-6">
+        <form onSubmit={handleSubmit} className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                 Full Name
               </label>
               <input
@@ -188,24 +188,24 @@ export default function AdvocateProfilePage() {
                 value={form.full_name}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-4 py-2.5 text-sm focus:border-legalGold focus:ring-1 focus:ring-legalGold outline-none"
+                className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-4 py-2.5 text-sm focus:border-legalGold focus:ring-1 focus:ring-legalGold outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                 Bar Council Number (Read-only)
               </label>
               <input
                 type="text"
                 value={form.bar_council_number}
                 disabled
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-navy-950/50 text-slate-500 px-4 py-2.5 text-sm cursor-not-allowed"
+                className="w-full rounded-xl border border-line dark:border-slate-800 bg-paper-alt dark:bg-navy-950/50 text-ink-subtle px-4 py-2.5 text-sm cursor-not-allowed"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                 District
               </label>
               <select
@@ -213,7 +213,7 @@ export default function AdvocateProfilePage() {
                 value={form.district}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-4 py-2.5 text-sm focus:border-legalGold focus:ring-1 focus:ring-legalGold outline-none"
+                className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-4 py-2.5 text-sm focus:border-legalGold focus:ring-1 focus:ring-legalGold outline-none"
               >
                 <option value="">Select District</option>
                 {DISTRICT_NAMES.map(d => (
@@ -223,7 +223,7 @@ export default function AdvocateProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                 Years of Experience
               </label>
               <input
@@ -232,12 +232,12 @@ export default function AdvocateProfilePage() {
                 value={form.years_of_experience}
                 onChange={handleChange}
                 min="0"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-4 py-2.5 text-sm focus:border-legalGold focus:ring-1 focus:ring-legalGold outline-none"
+                className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-4 py-2.5 text-sm focus:border-legalGold focus:ring-1 focus:ring-legalGold outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                 Consultation Fee (₹)
               </label>
               <input
@@ -247,40 +247,40 @@ export default function AdvocateProfilePage() {
                 onChange={handleChange}
                 min="0"
                 step="50"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-4 py-2.5 text-sm focus:border-legalGold focus:ring-1 focus:ring-legalGold outline-none"
+                className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-4 py-2.5 text-sm focus:border-legalGold focus:ring-1 focus:ring-legalGold outline-none"
               />
             </div>
 
             <div className="flex flex-col justify-end space-y-2">
-              <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs font-bold text-ink dark:text-slate-300 cursor-pointer">
                 <input
                   type="checkbox"
                   name="online_consultation"
                   checked={form.online_consultation}
                   onChange={handleChange}
-                  className="rounded border-slate-300 text-legalGold focus:ring-legalGold"
+                  className="rounded border-line-strong text-legalGold focus:ring-legalGold"
                 />
                 <span>Online Video Consultation Available</span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs font-bold text-ink dark:text-slate-300 cursor-pointer">
                 <input
                   type="checkbox"
                   name="offline_consultation"
                   checked={form.offline_consultation}
                   onChange={handleChange}
-                  className="rounded border-slate-300 text-legalGold focus:ring-legalGold"
+                  className="rounded border-line-strong text-legalGold focus:ring-legalGold"
                 />
                 <span>Offline / In-Person Consultation Available</span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs font-bold text-ink dark:text-slate-300 cursor-pointer">
                 <input
                   type="checkbox"
                   name="pro_bono_available"
                   checked={form.pro_bono_available}
                   onChange={handleChange}
-                  className="rounded border-slate-300 text-legalGold focus:ring-legalGold"
+                  className="rounded border-line-strong text-legalGold focus:ring-legalGold"
                 />
                 <span>Pro-Bono (Free for Underprivileged) Available</span>
               </label>
@@ -289,18 +289,18 @@ export default function AdvocateProfilePage() {
 
           {/* Specializations */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-2">
               Specializations
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {SPECIALIZATIONS.map(spec => (
-                <label key={spec} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-navy-950">
+                <label key={spec} className="flex items-center gap-2 text-xs text-ink dark:text-slate-300 cursor-pointer p-2 rounded-lg border border-line dark:border-slate-800 hover:bg-paper dark:hover:bg-navy-950">
                   <input
                     type="checkbox"
                     value={spec}
                     checked={form.specializations.includes(spec)}
                     onChange={(e) => handleArrayChange(e, 'specializations')}
-                    className="rounded border-slate-300 text-legalGold focus:ring-legalGold"
+                    className="rounded border-line-strong text-legalGold focus:ring-legalGold"
                   />
                   <span>{spec}</span>
                 </label>
@@ -310,18 +310,18 @@ export default function AdvocateProfilePage() {
 
           {/* Languages */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-2">
               Languages Spoken
             </label>
             <div className="flex flex-wrap gap-2">
               {LANGUAGES.map(lang => (
-                <label key={lang} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-navy-950">
+                <label key={lang} className="flex items-center gap-2 text-xs text-ink dark:text-slate-300 cursor-pointer px-3 py-1.5 rounded-lg border border-line dark:border-slate-800 hover:bg-paper dark:hover:bg-navy-950">
                   <input
                     type="checkbox"
                     value={lang}
                     checked={form.languages.includes(lang)}
                     onChange={(e) => handleArrayChange(e, 'languages')}
-                    className="rounded border-slate-300 text-legalGold focus:ring-legalGold"
+                    className="rounded border-line-strong text-legalGold focus:ring-legalGold"
                   />
                   <span>{lang}</span>
                 </label>
@@ -329,11 +329,11 @@ export default function AdvocateProfilePage() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+          <div className="pt-4 border-t border-line dark:border-slate-800 flex justify-end">
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-legalGold hover:bg-yellow-500 text-navy-950 font-bold px-6 py-3 text-xs shadow-md transition-all disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-ink hover:bg-navy-800 text-paper font-bold px-6 py-3 text-xs transition-all disabled:opacity-60"
             >
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               <span>{saving ? 'Saving...' : 'Save Profile Changes'}</span>

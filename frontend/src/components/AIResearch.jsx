@@ -55,7 +55,7 @@ export default function AIResearch({ contextText }) {
             <div key={idx} className="rounded-lg border border-white/5 bg-navy-900/40 p-4">
               <h4 className="font-semibold text-legalGold">{p.title || p.caseName}</h4>
               <p className="mt-1 text-sm text-slate-300">{p.summary || p.description}</p>
-              <div className="mt-3 text-xs font-medium text-slate-500">
+              <div className="mt-3 text-xs font-medium text-ink-subtle">
                 Relevance: {p.relevance || 'High'} • Court: {p.court || 'N/A'}
               </div>
             </div>
@@ -64,7 +64,7 @@ export default function AIResearch({ contextText }) {
       )}
       
       {!loading && precedents.length === 0 && !error && (
-        <div className="text-sm text-slate-400">
+        <div className="text-sm text-ink-subtle">
           Click the button above to discover relevant legal precedents based on the current context.
         </div>
       )}

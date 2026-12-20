@@ -105,7 +105,7 @@ export default function FeeCalculatorForm({ onSubmit, loading }) {
         <select 
           value={category}
           onChange={handleCategoryChange}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
+          className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
         >
           {Object.entries(COURT_FEE_CATEGORIES).map(([key, val]) => (
             <option key={key} value={key}>{val.label}</option>
@@ -118,7 +118,7 @@ export default function FeeCalculatorForm({ onSubmit, loading }) {
         <select 
           value={proceeding}
           onChange={handleProceedingChange}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
+          className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
         >
           {currentCategoryObj && Object.entries(currentCategoryObj.proceedings).map(([key, val]) => (
             <option key={key} value={key}>{val.label}</option>
@@ -131,7 +131,7 @@ export default function FeeCalculatorForm({ onSubmit, loading }) {
         <select 
           value={relief}
           onChange={(e) => setRelief(e.target.value)}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
+          className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
         >
           {currentProceedingObj && Object.entries(currentProceedingObj.reliefs).map(([key, val]) => (
             <option key={key} value={key}>{val.label}</option>
@@ -150,7 +150,7 @@ export default function FeeCalculatorForm({ onSubmit, loading }) {
             onChange={(e) => setValuation(e.target.value)}
             required
             min="0"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
+            className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
             placeholder="e.g. 100000"
           />
         </div>

@@ -111,7 +111,7 @@ function ActionCard({ widget, isKn, onAction }) {
       className={`rounded-xl border p-4 transition-all shadow-sm ${
         isEmergency
           ? 'border-red-300 dark:border-red-800/60 bg-red-50/80 dark:bg-red-950/40 text-red-950 dark:text-red-100'
-          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900/90 hover:border-legalGold/60 hover:shadow-md'
+          : 'border-line dark:border-slate-800 bg-white dark:bg-navy-900/90 hover:border-legalGold/60 '
       }`}
     >
       <div className="flex items-start gap-3">
@@ -141,7 +141,7 @@ function ActionCard({ widget, isKn, onAction }) {
               </span>
             )}
           </div>
-          <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-[11px] leading-relaxed text-ink-muted dark:text-slate-300">
             {isKn && widget.description_kn ? widget.description_kn : widget.description}
           </p>
 
@@ -152,7 +152,7 @@ function ActionCard({ widget, isKn, onAction }) {
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${
                 isEmergency
                   ? 'bg-red-600 hover:bg-red-700 text-white'
-                  : 'bg-navy-900 dark:bg-legalGold hover:bg-navy-800 dark:hover:bg-yellow-500 text-white dark:text-navy-950'
+                  : 'bg-navy-900 dark:bg-ink hover:bg-navy-800 dark:hover:bg-navy-800 text-white dark:text-paper'
               }`}
             >
               <span>{isKn && widget.action_label_kn ? widget.action_label_kn : widget.action_label}</span>
@@ -170,11 +170,11 @@ function StatuteCard({ statute, isKn }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-900/60 overflow-hidden shadow-sm">
+    <div className="rounded-xl border border-line dark:border-slate-800 bg-paper dark:bg-navy-900/60 overflow-hidden shadow-sm">
       <button
         type="button"
         onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between p-2.5 text-left hover:bg-slate-100 dark:hover:bg-navy-800/60 transition-colors"
+        className="w-full flex items-center justify-between p-2.5 text-left hover:bg-paper-alt dark:hover:bg-navy-800/60 transition-colors"
       >
         <div className="flex items-center gap-2 min-w-0">
           <Scale className="h-3.5 w-3.5 text-legalGold shrink-0" />
@@ -185,10 +185,10 @@ function StatuteCard({ statute, isKn }) {
             ✓ {isKn ? 'ಕರ್ನಾಟಕ ಗೆಜೆಟ್ ಮಾನ್ಯತೆ' : 'Gazette Verified'}
           </span>
         </div>
-        {expanded ? <ChevronUp className="h-3.5 w-3.5 text-slate-400 shrink-0" /> : <ChevronDown className="h-3.5 w-3.5 text-slate-400 shrink-0" />}
+        {expanded ? <ChevronUp className="h-3.5 w-3.5 text-ink-subtle shrink-0" /> : <ChevronDown className="h-3.5 w-3.5 text-ink-subtle shrink-0" />}
       </button>
       {expanded && (
-        <div className="border-t border-slate-200 dark:border-slate-800 p-3 bg-white dark:bg-navy-950 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
+        <div className="border-t border-line dark:border-slate-800 p-3 bg-white dark:bg-navy-950 text-xs text-ink-muted dark:text-slate-300 leading-relaxed space-y-2">
           <p>{isKn && statute.summary_kn ? statute.summary_kn : statute.summary}</p>
           {statute.remedy && (
             <div className="rounded-lg bg-legalGold/5 border border-legalGold/20 p-2 text-[11px]">
@@ -197,7 +197,7 @@ function StatuteCard({ statute, isKn }) {
             </div>
           )}
           {statute.gazette_ref && (
-            <p className="text-[10px] text-slate-400 font-mono">
+            <p className="text-[10px] text-ink-subtle font-mono">
               Official Reference: {statute.gazette_ref}
             </p>
           )}
@@ -215,7 +215,7 @@ function DiagnosticScoreCard({ score, isKn }) {
     safe: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
     warning: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
     expired: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
-  }[score.limitation_risk] || 'bg-slate-100 text-slate-800';
+  }[score.limitation_risk] || 'bg-paper-alt text-ink';
 
   const limitationLabel = {
     safe: isKn ? 'ಕಾಲಮಿತಿ ಸುರಕ್ಷಿತ (Safe)' : 'Within Limitation (Safe)',
@@ -236,28 +236,28 @@ function DiagnosticScoreCard({ score, isKn }) {
       </div>
 
       <div className="grid grid-cols-2 gap-3 mb-3">
-        <div className="rounded-lg bg-white/80 dark:bg-navy-950/80 p-2.5 border border-slate-200 dark:border-slate-800">
-          <span className="block text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+        <div className="rounded-lg bg-white/80 dark:bg-navy-950/80 p-2.5 border border-line dark:border-slate-800">
+          <span className="block text-[11px] text-ink-subtle dark:text-ink-subtle font-medium">
             {isKn ? 'ಪ್ರಕರಣದ ಸಾಮರ್ಥ್ಯ' : 'Case Strength'}
           </span>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-xl font-black text-navy-900 dark:text-white">{score.strength_score}%</span>
+            <span className="text-xl font-semibold text-navy-900 dark:text-white">{score.strength_score}%</span>
             <span className="text-[10px] font-bold text-legalGold">
               {score.strength_score >= 70 ? (isKn ? 'ಉತ್ತಮ' : 'Strong') : score.strength_score >= 45 ? (isKn ? 'ಮಧ್ಯಮ' : 'Moderate') : (isKn ? 'ಹೆಚ್ಚುವರಿ ಪುರಾವೆ ಬೇಕು' : 'Needs Evidence')}
             </span>
           </div>
           <div className="mt-1.5 h-1.5 w-full rounded-full bg-slate-200 dark:bg-navy-800 overflow-hidden">
-            <div className="h-full bg-legalGold rounded-full transition-all duration-500" style={{ width: `${score.strength_score}%` }} />
+            <div className="h-full bg-ink rounded-full transition-all duration-500" style={{ width: `${score.strength_score}%` }} />
           </div>
         </div>
 
-        <div className="rounded-lg bg-white/80 dark:bg-navy-950/80 p-2.5 border border-slate-200 dark:border-slate-800">
-          <span className="block text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+        <div className="rounded-lg bg-white/80 dark:bg-navy-950/80 p-2.5 border border-line dark:border-slate-800">
+          <span className="block text-[11px] text-ink-subtle dark:text-ink-subtle font-medium">
             {isKn ? 'ದಾಖಲೆಗಳ ಸನ್ನದ್ಧತೆ' : 'Evidence Readiness'}
           </span>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-xl font-black text-navy-900 dark:text-white">{score.evidence_readiness}%</span>
-            <span className="text-[10px] font-bold text-slate-500">
+            <span className="text-xl font-semibold text-navy-900 dark:text-white">{score.evidence_readiness}%</span>
+            <span className="text-[10px] font-bold text-ink-subtle">
               {score.evidence_readiness >= 60 ? (isKn ? 'ಸಿದ್ಧವಿದೆ' : 'Prepared') : (isKn ? 'ದಾಖಲೆ ಕೊರತೆ' : 'Gaps Present')}
             </span>
           </div>
@@ -327,11 +327,11 @@ function DiagnosticModal({ isOpen, onClose, onComplete, isKn }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
+      <div className="relative w-full max-w-lg rounded-xl bg-white dark:bg-navy-900 border border-line dark:border-slate-800 p-6 shadow-soft">
         <button
           onClick={onClose}
           type="button"
-          className="absolute right-4 top-4 p-1.5 rounded-lg text-slate-400 hover:text-navy-900 dark:hover:text-white"
+          className="absolute right-4 top-4 p-1.5 rounded-lg text-ink-subtle hover:text-navy-900 dark:hover:text-white"
         >
           <X className="h-5 w-5" />
         </button>
@@ -344,7 +344,7 @@ function DiagnosticModal({ isOpen, onClose, onComplete, isKn }) {
             <h3 className="font-serif text-lg font-bold text-navy-900 dark:text-white">
               {isKn ? 'ಪ್ರಕರಣ ಆರೋಗ್ಯ ವಿಶ್ಲೇಷಣೆ' : 'Guided Case Health Diagnostic'}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-ink-subtle dark:text-ink-subtle">
               {isKn ? '೩೦ ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಪ್ರಕರಣದ ಸಾಮರ್ಥ್ಯ ಮತ್ತು ಕಾಲಮಿತಿ ಪರಿಶೀಲಿಸಿ' : 'Assess case viability & limitation in 30 seconds'}
             </p>
           </div>
@@ -358,7 +358,7 @@ function DiagnosticModal({ isOpen, onClose, onComplete, isKn }) {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-950 p-2.5 text-navy-900 dark:text-white font-medium"
+              className="w-full rounded-xl border border-line dark:border-slate-700 bg-white dark:bg-navy-950 p-2.5 text-navy-900 dark:text-white font-medium"
             >
               <option value="property">{isKn ? 'ಆಸ್ತಿ & ಭೂ ದಾಖಲೆಗಳು (Property / Land)' : 'Property & Land Dispute'}</option>
               <option value="tenancy">{isKn ? 'ಬಾಡಿಗೆ & ಮನೆ ಖಾಲಿ (Tenancy & Rent)' : 'Tenancy & Rental Eviction'}</option>
@@ -376,7 +376,7 @@ function DiagnosticModal({ isOpen, onClose, onComplete, isKn }) {
             <select
               value={timeframe}
               onChange={(e) => setTimeframe(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-950 p-2.5 text-navy-900 dark:text-white font-medium"
+              className="w-full rounded-xl border border-line dark:border-slate-700 bg-white dark:bg-navy-950 p-2.5 text-navy-900 dark:text-white font-medium"
             >
               <option value="recent">{isKn ? 'ಇತ್ತೀಚೆಗೆ (< ೬ ತಿಂಗಳು - ಸುರಕ್ಷಿತ)' : 'Recently (< 6 months ago)'}</option>
               <option value="within_1_year">{isKn ? '೬ ತಿಂಗಳು - ೧ ವರ್ಷದೊಳಗೆ' : '6 months to 1 year ago'}</option>
@@ -386,7 +386,7 @@ function DiagnosticModal({ isOpen, onClose, onComplete, isKn }) {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 bg-slate-50 dark:bg-navy-950">
+            <div className="rounded-xl border border-line dark:border-slate-800 p-3 bg-paper dark:bg-navy-950">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -398,12 +398,12 @@ function DiagnosticModal({ isOpen, onClose, onComplete, isKn }) {
                   {isKn ? 'ಲಿಖಿತ ದಾಖಲೆಗಳಿವೆ' : 'Have written receipts/proof'}
                 </span>
               </label>
-              <span className="block mt-1 text-[10px] text-slate-500">
+              <span className="block mt-1 text-[10px] text-ink-subtle">
                 {isKn ? 'ಕರಾರು, ಬ್ಯಾಂಕ್ ರಶೀದಿ, ಚಾಟ್' : 'Agreements, transactions, chats'}
               </span>
             </div>
 
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 bg-slate-50 dark:bg-navy-950">
+            <div className="rounded-xl border border-line dark:border-slate-800 p-3 bg-paper dark:bg-navy-950">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -415,7 +415,7 @@ function DiagnosticModal({ isOpen, onClose, onComplete, isKn }) {
                   {isKn ? 'ನೋಟಿಸ್ / ದೂರು ನೀಡಲಾಗಿದೆ' : 'Prior notice / FIR lodged'}
                 </span>
               </label>
-              <span className="block mt-1 text-[10px] text-slate-500">
+              <span className="block mt-1 text-[10px] text-ink-subtle">
                 {isKn ? 'ಪೊಲೀಸ್ ದೂರು ಸ್ವೀಕೃತಿ ಅಥವಾ ನೋಟಿಸ್' : 'Formal demand or SHO acknowledgment'}
               </span>
             </div>
@@ -428,7 +428,7 @@ function DiagnosticModal({ isOpen, onClose, onComplete, isKn }) {
             <select
               value={district}
               onChange={(e) => setDistrict(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-950 p-2.5 text-navy-900 dark:text-white font-medium"
+              className="w-full rounded-xl border border-line dark:border-slate-700 bg-white dark:bg-navy-950 p-2.5 text-navy-900 dark:text-white font-medium"
             >
               {districtNames.map((d) => (
                 <option key={d} value={d}>{d}</option>
@@ -440,7 +440,7 @@ function DiagnosticModal({ isOpen, onClose, onComplete, isKn }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-400 font-bold hover:bg-slate-100 dark:hover:bg-navy-800"
+              className="px-4 py-2 rounded-xl text-ink-muted dark:text-ink-subtle font-bold hover:bg-paper-alt dark:hover:bg-navy-800"
             >
               {isKn ? 'ರದ್ದುಮಾಡಿ' : 'Cancel'}
             </button>
@@ -711,22 +711,22 @@ export default function AssistantChat() {
   };
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-950 shadow-xl">
+    <section className="overflow-hidden rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-950 shadow-soft">
       {/* Header */}
-      <div className="border-b border-white/10 bg-navy-900 p-5 text-white">
+      <div className="border-b border-line bg-paper p-5 text-ink">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-legalGold text-navy-950 font-bold">
-              <Bot className="h-6 w-6" aria-hidden="true" />
+          <div className="flex gap-3 items-center">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink">
+              <Bot className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-serif text-2xl font-bold">{t('chat.title')}</h3>
-                <span className="rounded-full bg-legalGold/20 px-2 py-0.5 text-[10px] font-bold text-legalGold border border-legalGold/40">
-                  Nyaya Mitra AI
+                <h3 className="font-serif text-xl font-medium text-ink">{t('chat.title')}</h3>
+                <span className="rounded-md border border-line bg-white px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-ink-subtle">
+                  Nyaya Mitra
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-300">{t('chat.subtitle')}</p>
+              <p className="mt-0.5 text-xs text-ink-muted">{t('chat.subtitle')}</p>
             </div>
           </div>
 
@@ -735,34 +735,34 @@ export default function AssistantChat() {
             <button
               type="button"
               onClick={() => setIsSplitView(!isSplitView)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-all shadow-sm ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                 isSplitView
-                  ? 'border-legalGold bg-legalGold text-navy-950 shadow-md'
-                  : 'border-white/20 bg-navy-950/80 text-white hover:border-legalGold/50'
+                  ? 'border-ink bg-ink text-paper'
+                  : 'border-line bg-white text-ink-muted hover:border-line-strong hover:text-ink'
               }`}
               title="Toggle Live Auto-Draft Split Workspace (Plan A)"
             >
               <Sliders className="h-3.5 w-3.5" />
-              <span>{isSplitView ? (isKn ? 'ಸ್ಪ್ಲಿಟ್ ಸಕ್ರಿಯ' : 'Split Workspace On') : (isKn ? 'ಸ್ಪ್ಲಿಟ್ ಬೋರ್ಡ್' : 'Split View')}</span>
+              <span>{isSplitView ? (isKn ? 'ಸ್ಪ್ಲಿಟ್ ಸಕ್ರಿಯ' : 'Split View On') : (isKn ? 'ಸ್ಪ್ಲಿಟ್ ಬೋರ್ಡ್' : 'Split View')}</span>
             </button>
 
             {/* Quick Diagnostic Assessment Trigger */}
             <button
               type="button"
               onClick={() => setIsDiagnosticOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-legalGold/40 bg-navy-950/80 hover:bg-legalGold hover:text-navy-950 px-3.5 py-2 text-xs font-bold text-legalGold transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white hover:border-line-strong hover:text-ink px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors"
               title="Run 30-second case viability test"
             >
-              <Sparkles className="h-4 w-4" />
+              <Sparkles className="h-3.5 w-3.5" />
               <span>{t('chat.diagnoseBtn')}</span>
             </button>
 
             <label className="flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-300">
+              <span className="inline-flex items-center gap-1 text-xs text-ink-subtle">
                 <Languages className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
               <select
-                className="rounded-xl border border-white/20 bg-navy-950 px-3 py-2 text-xs text-white outline-none focus:border-legalGold"
+                className="rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs text-ink outline-none focus:border-ink"
                 value={language}
                 onChange={(event) => setLanguage(event.target.value)}
               >
@@ -777,7 +777,7 @@ export default function AssistantChat() {
 
       <div className={`grid gap-0 ${isSplitView && activeLiveDraft ? 'lg:grid-cols-[220px_1fr_360px]' : 'lg:grid-cols-[280px_1fr]'}`}>
         {/* Suggested Categories Sidebar */}
-        <aside className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-navy-900/50 p-4 lg:border-b-0 lg:border-r">
+        <aside className="border-b border-line dark:border-slate-800 bg-paper/50 dark:bg-navy-900/50 p-4 lg:border-b-0 lg:border-r">
           <p className="text-xs font-bold text-navy-900 dark:text-white uppercase tracking-wider">
             {t('chat.suggestedCategories')}
           </p>
@@ -787,14 +787,14 @@ export default function AssistantChat() {
                 className={`rounded-xl border px-3.5 py-3 text-left transition-all ${
                   category === item.title
                     ? 'border-legalGold bg-white dark:bg-navy-900 shadow-sm'
-                    : 'border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-navy-950/50 hover:border-legalGold'
+                    : 'border-line dark:border-slate-800 bg-white/50 dark:bg-navy-950/50 hover:border-legalGold'
                 }`}
                 key={item.title}
                 onClick={() => chooseCategory(item)}
                 type="button"
               >
                 <span className="block text-xs font-bold text-navy-900 dark:text-white">{item.title}</span>
-                <span className="mt-1 block text-[11px] leading-4 text-slate-500 dark:text-slate-400">
+                <span className="mt-1 block text-[11px] leading-4 text-ink-subtle dark:text-ink-subtle">
                   {item.examples}
                 </span>
               </button>
@@ -806,13 +806,13 @@ export default function AssistantChat() {
               <Sparkles className="h-3.5 w-3.5 text-legalGold" />
               {isKn ? 'ಸ್ವಯಂ ಪ್ರಕರಣ ವಿಶ್ಲೇಷಣೆ' : 'Diagnostic Intake'}
             </span>
-            <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-[11px] text-ink-muted dark:text-slate-300 leading-relaxed">
               {t('chat.quizPrompt')}
             </p>
             <button
               type="button"
               onClick={() => setIsDiagnosticOpen(true)}
-              className="mt-2.5 w-full rounded-lg bg-navy-900 dark:bg-legalGold px-3 py-1.5 text-[11px] font-bold text-white dark:text-navy-950 hover:opacity-90 transition-opacity"
+              className="mt-2.5 w-full rounded-lg bg-navy-900 dark:bg-ink px-3 py-1.5 text-[11px] font-bold text-white dark:text-paper hover:opacity-90 transition-opacity"
             >
               {t('chat.diagnoseBtn')}
             </button>
@@ -834,10 +834,10 @@ export default function AssistantChat() {
                 ) : null}
 
                 <div
-                  className={`max-w-2xl rounded-2xl border p-4 text-sm leading-relaxed ${
+                  className={`max-w-2xl rounded-xl border p-4 text-sm leading-relaxed ${
                     message.role === 'user'
                       ? 'border-navy-800 bg-navy-800 text-white'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-900 text-slate-800 dark:text-slate-200'
+                      : 'border-line dark:border-slate-800 bg-paper dark:bg-navy-900 text-ink dark:text-slate-200'
                   }`}
                 >
                   {/* Emergency SOS Banner */}
@@ -845,7 +845,7 @@ export default function AssistantChat() {
                     <div className="mb-3 rounded-xl border border-red-300 dark:border-red-800 bg-red-100/90 dark:bg-red-950/80 p-3 text-red-900 dark:text-red-200">
                       <div className="flex items-center gap-2 mb-2">
                         <Phone className="h-4 w-4 animate-bounce text-red-600" />
-                        <span className="text-xs font-black uppercase tracking-wider">
+                        <span className="text-xs font-semibold uppercase tracking-wider">
                           {isKn ? 'ಕರ್ನಾಟಕ ತುರ್ತು ರಕ್ಷಣಾ ಸಹಾಯವಾಣಿಗಳು' : 'Immediate Emergency Assistance (Karnataka)'}
                         </span>
                       </div>
@@ -882,8 +882,8 @@ export default function AssistantChat() {
 
                   {/* Applicable Statutes (BNS / BNSS / Karnataka Acts) */}
                   {message.role === 'assistant' && message.applicable_statutes && message.applicable_statutes.length > 0 && (
-                    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-                      <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <div className="mt-4 pt-3 border-t border-line dark:border-slate-800">
+                      <p className="text-[11px] font-bold text-ink-subtle dark:text-ink-subtle uppercase tracking-wider mb-2 flex items-center gap-1.5">
                         <Scale className="h-3.5 w-3.5 text-legalGold" />
                         {t('chat.statutesTitle')}
                       </p>
@@ -897,8 +897,8 @@ export default function AssistantChat() {
 
                   {/* Generative Interactive Action Widgets */}
                   {message.role === 'assistant' && message.action_widgets && message.action_widgets.length > 0 && (
-                    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-                      <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <div className="mt-4 pt-3 border-t border-line dark:border-slate-800">
+                      <p className="text-[11px] font-bold text-ink-subtle dark:text-ink-subtle uppercase tracking-wider mb-2 flex items-center gap-1.5">
                         <Sparkles className="h-3.5 w-3.5 text-legalGold" />
                         {t('chat.actionsTitle')}
                       </p>
@@ -917,8 +917,8 @@ export default function AssistantChat() {
 
                   {/* Dynamic 1-Tap Quick-Reply Suggestion Chips */}
                   {message.role === 'assistant' && message.quick_replies && message.quick_replies.length > 0 && (
-                    <div className="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1">
+                    <div className="mt-3 pt-2.5 border-t border-line dark:border-slate-800">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-ink-subtle mb-1.5 flex items-center gap-1">
                         <span>⚡</span> {isKn ? 'ತ್ವರಿತ ಆಯ್ಕೆಗಳು (1-ಟ್ಯಾಪ್ ಪ್ರತ್ಯುತ್ತರ)' : 'Quick Options (1-Tap Reply)'}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
@@ -927,7 +927,7 @@ export default function AssistantChat() {
                             key={rIdx}
                             type="button"
                             onClick={() => handleSendQuery(reply)}
-                            className="rounded-full border border-legalGold/40 bg-white dark:bg-navy-950 text-navy-900 dark:text-legalGold hover:bg-legalGold hover:text-navy-950 px-3 py-1 text-xs font-semibold transition-all shadow-sm flex items-center gap-1 active:scale-95"
+                            className="rounded-full border border-legalGold/40 bg-white dark:bg-navy-950 text-navy-900 dark:text-legalGold hover:bg-ink hover:text-paper px-3 py-1 text-xs font-semibold transition-all shadow-sm flex items-center gap-1 active:scale-95"
                           >
                             <span>{reply}</span>
                           </button>
@@ -938,7 +938,7 @@ export default function AssistantChat() {
 
                   {/* Text-to-Speech audio button */}
                   {message.role === 'assistant' && (
-                    <div className="mt-3 flex items-center justify-between border-t border-slate-200 dark:border-slate-800/60 pt-2">
+                    <div className="mt-3 flex items-center justify-between border-t border-line dark:border-slate-800/60 pt-2">
                       <button
                         onClick={() => playTTS(message.text)}
                         className="flex items-center gap-1.5 text-xs font-bold text-legalGold hover:text-yellow-500 transition-colors"
@@ -949,7 +949,7 @@ export default function AssistantChat() {
                       </button>
 
                       {message.provider && (
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-[10px] text-ink-subtle font-mono">
                           Router: {message.provider} ({message.model})
                         </span>
                       )}
@@ -967,7 +967,7 @@ export default function AssistantChat() {
                 </div>
 
                 {message.role === 'user' ? (
-                  <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-legalGold text-navy-950 font-bold">
+                  <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink text-paper font-bold">
                     <UserRound className="h-5 w-5" aria-hidden="true" />
                   </span>
                 ) : null}
@@ -998,10 +998,10 @@ export default function AssistantChat() {
           </div>
 
           {/* Prompt Form */}
-          <form className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-900 p-4" onSubmit={submit}>
+          <form className="border-t border-line dark:border-slate-800 bg-paper dark:bg-navy-900 p-4" onSubmit={submit}>
             <div className="flex items-center gap-2">
               <input
-                className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white outline-none focus:border-legalGold"
+                className="flex-1 rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white outline-none focus:border-legalGold"
                 placeholder={
                   isRecording
                     ? (isKn ? 'ಮಾತನಾಡಿ, ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ...' : 'Speaking... (recording audio)')
@@ -1016,7 +1016,7 @@ export default function AssistantChat() {
                 <button
                   type="button"
                   onClick={handleStopRecording}
-                  className="flex-shrink-0 flex flex-col items-center justify-center gap-0.5 p-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] animate-pulse shadow-lg min-w-[60px]"
+                  className="flex-shrink-0 flex flex-col items-center justify-center gap-0.5 p-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] animate-pulse min-w-[60px]"
                   title="Stop recording"
                 >
                   <MicOff className="h-5 w-5" />
@@ -1027,7 +1027,7 @@ export default function AssistantChat() {
                   type="button"
                   onClick={handleStartRecording}
                   disabled={transcribing || loading}
-                  className="p-3 rounded-xl bg-slate-200 dark:bg-navy-800 hover:bg-legalGold hover:text-navy-950 text-slate-700 dark:text-white font-bold text-xs flex items-center justify-center transition-all disabled:opacity-50"
+                  className="p-3 rounded-xl bg-slate-200 dark:bg-navy-800 hover:bg-ink hover:text-paper text-ink dark:text-white font-bold text-xs flex items-center justify-center transition-all disabled:opacity-50"
                   title={isKn ? 'Sarvam AI ಧ್ವನಿ ಇನ್‌ಪುಟ್' : 'Sarvam AI Voice Input'}
                 >
                   <Mic className="h-5 w-5" />
@@ -1043,18 +1043,18 @@ export default function AssistantChat() {
                 <span>{loading ? t('chat.asking') : t('chat.ask')}</span>
               </button>
             </div>
-            <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">{t('disclaimer')}</p>
+            <p className="mt-2 text-[11px] text-ink-subtle dark:text-ink-subtle">{t('disclaimer')}</p>
           </form>
         </div>
 
         {/* Right Column: Live Legal Strategy Board & Document Auto-Draft (Plan A) */}
         {isSplitView && activeLiveDraft && (
-          <aside className="border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-navy-900/80 p-4 flex flex-col justify-between overflow-y-auto max-h-[680px]">
+          <aside className="border-t lg:border-t-0 lg:border-l border-line dark:border-slate-800 bg-paper/80 dark:bg-navy-900/80 p-4 flex flex-col justify-between overflow-y-auto max-h-[680px]">
             <div className="space-y-4">
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5">
+              <div className="flex items-center justify-between border-b border-line dark:border-slate-800 pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-legalGold text-navy-950 font-bold text-xs">⚖️</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-ink text-paper font-bold text-xs">⚖️</span>
                   <h4 className="font-bold text-xs text-navy-900 dark:text-white uppercase tracking-wider">
                     {isKn ? 'ಲೈವ್ ಕಾರ್ಯತಂತ್ರ ಬೋರ್ಡ್' : 'Live Strategy Board'}
                   </h4>
@@ -1063,30 +1063,30 @@ export default function AssistantChat() {
               </div>
 
               {/* Case Standing & Fee HUD */}
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-950 p-3 shadow-sm space-y-2.5">
+              <div className="rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-950 p-3 shadow-sm space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-bold text-ink-subtle dark:text-ink-subtle">
                     {isKn ? 'ಪ್ರಕರಣದ ಸಾಮರ್ಥ್ಯ (Merit)' : 'Merit Assessment'}
                   </span>
                   <span className="rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[10px] font-bold">
                     {activeLiveDraft.merit_score || 78}% Strong
                   </span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-paper-alt dark:bg-navy-800 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-legalGold to-emerald-500 rounded-full transition-all duration-500"
                     style={{ width: `${activeLiveDraft.merit_score || 78}%` }}
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-line dark:border-slate-800/80">
                   <div>
-                    <span className="text-slate-400 block text-[10px]">{isKn ? 'ನ್ಯಾಯಾಲಯ ಮಟ್ಟ' : 'Forum'}</span>
+                    <span className="text-ink-subtle block text-[10px]">{isKn ? 'ನ್ಯಾಯಾಲಯ ಮಟ್ಟ' : 'Forum'}</span>
                     <strong className="text-navy-900 dark:text-white truncate block text-[11px]">
                       {activeLiveDraft.court_level || 'Jurisdictional Court'}
                     </strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">{isKn ? 'ಕಾಲಮಿತಿ' : 'Limitation'}</span>
+                    <span className="text-ink-subtle block text-[10px]">{isKn ? 'ಕಾಲಮಿತಿ' : 'Limitation'}</span>
                     <strong className="text-emerald-600 dark:text-emerald-400 block text-[11px]">
                       {activeLiveDraft.limitation || 'Within Limit'}
                     </strong>
@@ -1095,7 +1095,7 @@ export default function AssistantChat() {
               </div>
 
               {/* Live Document Auto-Draft */}
-              <div className="rounded-xl border border-legalGold/40 bg-white dark:bg-navy-950 p-3.5 shadow-md space-y-2">
+              <div className="rounded-xl border border-legalGold/40 bg-white dark:bg-navy-950 p-3.5 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-navy-900 dark:text-white flex items-center gap-1.5">
                     <FileText className="h-3.5 w-3.5 text-legalGold" />
@@ -1106,7 +1106,7 @@ export default function AssistantChat() {
                   </span>
                 </div>
 
-                <div className="bg-slate-50 dark:bg-navy-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-[11px] font-serif leading-relaxed text-slate-800 dark:text-slate-200 max-h-48 overflow-y-auto whitespace-pre-wrap select-text shadow-inner">
+                <div className="bg-paper dark:bg-navy-900 p-3 rounded-lg border border-line dark:border-slate-800 text-[11px] font-serif leading-relaxed text-ink dark:text-slate-200 max-h-48 overflow-y-auto whitespace-pre-wrap select-text shadow-inner">
                   {activeLiveDraft.preview_text}
                 </div>
 
@@ -1118,7 +1118,7 @@ export default function AssistantChat() {
                       setCopiedDraft(true);
                       setTimeout(() => setCopiedDraft(false), 2000);
                     }}
-                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 hover:bg-slate-100 dark:hover:bg-navy-800 px-2 py-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300 transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-line dark:border-slate-800 bg-white dark:bg-navy-900 hover:bg-paper-alt dark:hover:bg-navy-800 px-2 py-1.5 text-[11px] font-bold text-ink dark:text-slate-300 transition-colors"
                   >
                     {copiedDraft ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                     <span>{copiedDraft ? (isKn ? 'ನಕಲಿಸಲಾಗಿದೆ' : 'Copied!') : (isKn ? 'ಪ್ರತಿಮಾಡಿ' : 'Copy Draft')}</span>
@@ -1127,7 +1127,7 @@ export default function AssistantChat() {
                   <button
                     type="button"
                     onClick={() => navigate(`/document-generator?type=${activeLiveDraft.doc_type || 'legal_notice'}`)}
-                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-navy-900 dark:bg-legalGold hover:bg-navy-800 dark:hover:bg-yellow-500 px-2 py-1.5 text-[11px] font-bold text-white dark:text-navy-950 transition-colors shadow-sm"
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-navy-900 dark:bg-ink hover:bg-navy-800 dark:hover:bg-navy-800 px-2 py-1.5 text-[11px] font-bold text-white dark:text-paper transition-colors shadow-sm"
                   >
                     <span>{isKn ? 'ಸಂಪಾದಕ ತೆರೆಯಿರಿ ↗' : 'Full Editor ↗'}</span>
                   </button>
@@ -1135,7 +1135,7 @@ export default function AssistantChat() {
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[10px] text-slate-400 text-center">
+            <div className="mt-4 pt-3 border-t border-line dark:border-slate-800 text-[10px] text-ink-subtle text-center">
               <span>{isKn ? 'ಕರ್ನಾಟಕ ನ್ಯಾಯ ಮಿತ್ರ ಸ್ವಯಂ ದಾಖಲಾತಿ ಕೋ-ಪೈಲಟ್' : 'Karnataka Nyaya Mitra Real-Time Drafting Co-Pilot'}</span>
             </div>
           </aside>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Languages, Menu, Scale, X, LogOut, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -8,13 +8,12 @@ import { authApi } from '../services/api.js';
 import { getRoleBadge } from '../utils/roleUtils.js';
 
 export default function AdvocateHeader() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const navigate = useNavigate();
   const isKn = i18n.language === 'kn';
   const nextLang = i18n.language === 'en' ? 'kn' : 'en';
 
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   const role = localStorage.getItem('role');
   const roleBadge = getRoleBadge(role);
@@ -31,21 +30,13 @@ export default function AdvocateHeader() {
     displayName = 'Advocate';
   }
 
-  // Dedicated Advocate Navigation
   const navItems = [
-    { label: isKn ? 'ವಕೀಲರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್' : 'Advocate Dashboard', path: '/advocate/dashboard' },
-    { label: isKn ? 'ನೇರ ಕೋರಿಕೆಗಳು' : 'Direct Requests', path: '/consultations' },
-    { label: isKn ? 'ಪ್ರಸಾರ ಕೋರಿಕೆಗಳು' : 'Broadcast Requests', path: '/consultation-broadcasts' },
-    { label: isKn ? 'ನನ್ನ ಸಮಾಲೋಚನೆಗಳು' : 'My Consultations', path: '/consultations' },
+    { label: isKn ? 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್' : 'Dashboard', path: '/advocate/dashboard' },
+    { label: isKn ? 'ಸಮಾಲೋಚನೆಗಳು' : 'Consultations', path: '/consultations' },
+    { label: isKn ? 'ಪ್ರಸಾರ ಕೋರಿಕೆಗಳು' : 'Broadcasts', path: '/consultation-broadcasts' },
     { label: isKn ? 'ಲಭ್ಯತೆ' : 'Availability', path: '/advocate/availability' },
-    { label: isKn ? 'ವೃತ್ತಿಪರ ಪ್ರೊಫೈಲ್' : 'Professional Profile', path: '/advocate/profile' },
+    { label: isKn ? 'ಪ್ರೊಫೈಲ್' : 'Profile', path: '/advocate/profile' },
   ];
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const handleLogout = () => {
     authApi.logout();
@@ -54,131 +45,127 @@ export default function AdvocateHeader() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `text-sm font-semibold transition-colors duration-200 hover:text-legalGold ${isActive ? 'text-legalGold font-bold border-b-2 border-legalGold pb-1' : 'text-slate-100'}`;
+    `px-2.5 py-1.5 rounded-md text-sm transition-colors ${
+      isActive
+        ? 'font-medium text-ink bg-paper-alt'
+        : 'text-ink-muted hover:text-ink hover:bg-paper-alt/60'
+    }`;
 
   return (
-    <header
-      className={`relative z-50 text-white transition-all duration-500 ${
-        scrolled
-          ? 'header-glass shadow-lg shadow-navy-900/20'
-          : 'bg-navy-900 shadow-lg shadow-navy-900/15'
-      }`}
-    >
-      <div className="border-b border-white/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          <Link to="/advocate/dashboard" className="flex items-center gap-3 group">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-legalGold/60 text-legalGold transition-all duration-300 group-hover:border-legalGold group-hover:shadow-[0_0_20px_rgba(196,154,58,0.2)]">
-              <Scale className="h-6 w-6" aria-hidden="true" />
+    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-sm text-ink">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link to="/advocate/dashboard" className="flex items-center gap-2.5 shrink-0">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink">
+            <Scale className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="flex items-baseline gap-2">
+            <span className="font-serif text-lg font-medium tracking-tight text-ink">
+              {isKn ? 'ಸ್ಮಾರ್ಟ್ ಕರ್ನಾಟಕ ನ್ಯಾಯ' : 'Smart Karnataka Nyaya'}
             </span>
-            <span>
-              <span className="block font-serif text-xl font-bold leading-tight">
-                {isKn ? 'ಸ್ಮಾರ್ಟ್ ಕರ್ನಾಟಕ ನ್ಯಾಯ' : 'Smart Karnataka Nyaya'}
-              </span>
-              <span className="block text-xs uppercase tracking-[0.18em] text-legalGold font-semibold">
-                {isKn ? 'ವಕೀಲರ ಕಾರ್ಯಕ್ಷೇತ್ರ' : 'Advocate Workspace'}
-              </span>
+            <span className="hidden sm:inline text-xs text-ink-subtle">
+              {isKn ? 'ವಕೀಲರು' : 'Advocate'}
             </span>
+          </div>
+        </Link>
+
+        <nav className="hidden lg:flex items-center gap-1">
+          {navItems.map((item) => (
+            <NavLink key={item.path} to={item.path} className={navLinkClass}>
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <button
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-xs font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+            onClick={() => i18n.changeLanguage(nextLang)}
+            type="button"
+          >
+            <Languages className="h-3.5 w-3.5" aria-hidden="true" />
+            {i18n.language === 'en' ? 'ಕನ್ನಡ' : 'EN'}
+          </button>
+
+          <ErrorBoundary fallback={null}>
+            <NotificationBell />
+          </ErrorBoundary>
+
+          <Link
+            to="/advocate/profile"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-white px-3 text-xs font-medium text-ink transition-colors hover:border-line-strong"
+            title={displayName}
+          >
+            <User className="h-3.5 w-3.5 text-ink-muted" />
+            <span className="max-w-[120px] truncate">{displayName}</span>
+            {roleBadge && (
+              <span className="rounded bg-paper-alt px-1.5 py-0.5 text-[10px] font-medium uppercase text-ink-muted">
+                {roleBadge}
+              </span>
+            )}
           </Link>
 
-          {/* Desktop Actions */}
-          <div className="hidden items-center gap-3 lg:flex">
-            <button
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold transition-all duration-300 hover:border-legalGold hover:text-legalGold hover:shadow-[0_0_15px_rgba(196,154,58,0.15)]"
-              onClick={() => i18n.changeLanguage(nextLang)}
-              type="button"
-            >
-              <Languages className="h-4 w-4" aria-hidden="true" />
-              {i18n.language === 'en' ? 'ಕನ್ನಡ' : 'English'}
-            </button>
+          <button
+            onClick={handleLogout}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-ink-muted transition-colors hover:border-line-strong hover:text-alertRed"
+            title="Logout"
+            type="button"
+          >
+            <LogOut className="h-4 w-4" />
+          </button>
+        </div>
 
-            <div className="flex items-center gap-3">
-              <ErrorBoundary fallback={null}>
-                <NotificationBell />
-              </ErrorBoundary>
-
-              <Link
-                to="/advocate/profile"
-                className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-white/20 transition-all border border-white/20"
-                title={displayName}
-              >
-                <User className="h-3.5 w-3.5 text-legalGold" />
-                <span className="max-w-[140px] truncate">{displayName}</span>
-                {roleBadge && (
-                  <span className="rounded bg-legalGold px-1.5 py-0.5 text-[10px] uppercase font-black text-navy-950">
-                    {roleBadge}
-                  </span>
-                )}
-              </Link>
-
-              <button
-                onClick={handleLogout}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-slate-300 hover:text-alertRed hover:border-red-400/50 transition-all"
-                title="Logout"
-                type="button"
-              >
-                <LogOut className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <ErrorBoundary fallback={null}>
-              <NotificationBell />
-            </ErrorBoundary>
-            <button className="p-1" onClick={() => setOpen((v) => !v)} type="button" aria-label="Menu">
-              {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
-            </button>
-          </div>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ErrorBoundary fallback={null}>
+            <NotificationBell />
+          </ErrorBoundary>
+          <button
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-ink"
+            onClick={() => setOpen((v) => !v)}
+            type="button"
+            aria-label="Menu"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Navigation Bar */}
-      <nav className={`${open ? 'block' : 'hidden'} border-b border-white/10 bg-navy-800/95 backdrop-blur-md lg:block`}>
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <div className="grid gap-3 md:grid-cols-2 lg:flex lg:flex-wrap lg:gap-x-6 items-center">
-            {navItems.map((item) => (
-              <NavLink key={item.path} to={item.path} className={navLinkClass} onClick={() => setOpen(false)}>
-                {item.label}
-              </NavLink>
-            ))}
-          </div>
+      {open && (
+        <nav className="border-t border-line bg-paper lg:hidden">
+          <div className="mx-auto max-w-7xl px-4 py-4 space-y-3">
+            <div className="flex flex-col gap-1">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  className={navLinkClass}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
 
-          {/* Mobile Actions in Drawer */}
-          <div className="flex flex-col gap-3 lg:hidden pt-3 border-t border-white/10">
-            <div className="flex gap-2">
+            <div className="flex items-center justify-between pt-3 border-t border-line">
               <button
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/20 px-3 py-2 text-xs font-bold"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink-muted"
                 onClick={() => i18n.changeLanguage(nextLang)}
                 type="button"
               >
-                <Languages className="h-4 w-4" aria-hidden="true" />
+                <Languages className="h-3.5 w-3.5" aria-hidden="true" />
                 {i18n.language === 'en' ? 'ಕನ್ನಡ' : 'English'}
               </button>
-            </div>
 
-            <div className="flex items-center justify-between pt-2">
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-slate-300 truncate font-semibold">
-                  {displayName}
-                </span>
-                {roleBadge && (
-                  <span className="rounded bg-legalGold px-1.5 py-0.5 text-[9px] uppercase font-black text-navy-950">
-                    {roleBadge}
-                  </span>
-                )}
-              </div>
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-1 text-xs text-alertRed font-bold hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-alertRed"
                 type="button"
               >
                 <LogOut className="h-3.5 w-3.5" /> Logout
               </button>
             </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      )}
     </header>
   );
 }

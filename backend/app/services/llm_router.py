@@ -45,13 +45,86 @@ TRANSLATION_SYSTEM_PROMPT = """You are a professional Kannada-English legal tran
 Translate accurately, preserving legal meaning and terminology.
 For legal terms without direct translation, provide the term in the original language followed by a brief explanation in parentheses."""
 
+DOCUMENT_AUDIT_SYSTEM_PROMPT = """You are a senior legal reviewer auditing a draft legal document for a citizen in Karnataka.
+Compare the draft strictly against the provided facts and respond ONLY with a valid JSON object matching this exact schema:
+{
+  "completeness_score": 0,
+  "ready_to_send": false,
+  "missing_details": ["list of missing facts, dates, amounts, or placeholders still left as [TO BE FILLED]"],
+  "contradictions": ["any inconsistency between the facts and the draft"],
+  "legal_citations_check": ["notes on statutes/sections referenced or missing"],
+  "plain_language_summary": "2-3 simple sentences explaining what this document asks for and the next step"
+}
+Keep completeness_score as an integer from 0 to 100. Do not include markdown fences or extra text."""
+
+MULTIMODAL_ANALYSIS_SYSTEM_PROMPT = """You are a legal document analyst for Karnataka citizens.
+Carefully inspect the attached PDF or image (such as a rental agreement, FIR, legal notice, RTC/Pahani, court order, or receipt) and respond ONLY with a valid JSON object matching this exact schema:
+{
+  "document_type": "short name of the document",
+  "summary": "clear plain-language summary of what this document says",
+  "key_parties": ["names and roles of parties mentioned"],
+  "important_dates": ["dates and deadlines found, with context"],
+  "amounts": ["monetary amounts, deposits, rent, penalties, or claims"],
+  "key_clauses": ["3-6 most important clauses, charges, or obligations"],
+  "red_flags": ["risky terms, missing signatures/stamps, unfair clauses, or urgent deadlines"],
+  "recommended_actions": ["practical next steps under Indian/Karnataka law"]
+}
+If a field is unreadable or absent, use an empty array or brief note instead of guessing. Respond in the requested language for prose values."""
+
 
 class TaskType(StrEnum):
-    CHAT = "chat"                    # → Groq (fast)
-    DOCUMENT_DRAFT = "document"      # → Gemini (quality)
+    CHAT = "chat"                    # → Groq (fast, concise)
+    DOCUMENT_DRAFT = "document"      # → Gemini (long-form drafting)
     TRANSLATION = "translation"      # → Gemini (multilingual)
-    SUMMARIZATION = "summarization"  # → Gemini (long context)
-    CLASSIFICATION = "classification" # → Groq (fast)
+    SUMMARIZATION = "summarization"  # → Gemini (long-context analysis)
+    CLASSIFICATION = "classification" # → Groq (fast, strict JSON)
+    AUDIT = "audit"                  # → Groq (fast, strict JSON document review)
+
+
+TASK_CONFIGS: dict[TaskType, dict[str, Any]] = {
+    TaskType.CHAT: {
+        "temperature": 0.3,
+        "max_tokens": 512,
+        "json_mode": False,
+        "timeout": 20.0,
+        "providers": ("groq", "gemini", "openrouter"),
+    },
+    TaskType.CLASSIFICATION: {
+        "temperature": 0.0,
+        "max_tokens": 256,
+        "json_mode": True,
+        "timeout": 20.0,
+        "providers": ("groq", "gemini", "openrouter"),
+    },
+    TaskType.AUDIT: {
+        "temperature": 0.0,
+        "max_tokens": 1024,
+        "json_mode": True,
+        "timeout": 30.0,
+        "providers": ("groq", "gemini", "openrouter"),
+    },
+    TaskType.DOCUMENT_DRAFT: {
+        "temperature": 0.2,
+        "max_tokens": 4096,
+        "json_mode": False,
+        "timeout": 60.0,
+        "providers": ("gemini", "groq", "openrouter"),
+    },
+    TaskType.TRANSLATION: {
+        "temperature": 0.1,
+        "max_tokens": 2048,
+        "json_mode": False,
+        "timeout": 45.0,
+        "providers": ("gemini", "groq", "openrouter"),
+    },
+    TaskType.SUMMARIZATION: {
+        "temperature": 0.2,
+        "max_tokens": 2048,
+        "json_mode": False,
+        "timeout": 45.0,
+        "providers": ("gemini", "groq", "openrouter"),
+    },
+}
 
 
 class LLMRouter:
@@ -70,26 +143,31 @@ class LLMRouter:
         gemini_api_key: str | None = None,
         groq_api_key: str | None = None,
         openrouter_api_key: str | None = None,
+        groq_model: str | None = None,
+        gemini_model: str | None = None,
+        openrouter_fallback_model: str | None = None,
     ):
         self.gemini_key = gemini_api_key
         self.groq_key = groq_api_key
         self.openrouter_key = openrouter_api_key
+        if groq_model:
+            self.GROQ_MODEL = groq_model
+        if gemini_model:
+            self.GEMINI_MODEL = gemini_model
+        if openrouter_fallback_model:
+            self.OPENROUTER_FALLBACK_MODEL = openrouter_fallback_model
         self._client = httpx.Client(timeout=30.0)
 
     def route(self, task_type: TaskType, messages: list[dict], system_prompt: str | None = None) -> dict[str, Any]:
-        """Route request to best provider, with automatic fallback chain."""
-        if task_type in (TaskType.DOCUMENT_DRAFT, TaskType.TRANSLATION, TaskType.SUMMARIZATION):
-            # Primary: Gemini → Fallback: Groq → Fallback: OpenRouter
-            return self._try_providers(
-                [self._call_gemini, self._call_groq, self._call_openrouter],
-                messages, system_prompt
-            )
-        else:
-            # Primary: Groq → Fallback: Gemini → Fallback: OpenRouter
-            return self._try_providers(
-                [self._call_groq, self._call_gemini, self._call_openrouter],
-                messages, system_prompt
-            )
+        """Route request to best provider using task-specific config and fallback chain."""
+        config = TASK_CONFIGS.get(task_type, TASK_CONFIGS[TaskType.CHAT])
+        provider_map = {
+            "groq": self._call_groq,
+            "gemini": self._call_gemini,
+            "openrouter": self._call_openrouter,
+        }
+        providers = [provider_map[name] for name in config["providers"]]
+        return self._try_providers(providers, messages, system_prompt, config=config)
 
     def _build_intelligent_fallback(self, messages: list[dict]) -> str:
         """Generate a short, simple 4-5 sentence legal brief in everyday English/Kannada."""
@@ -245,11 +323,17 @@ class LLMRouter:
             '• If you need free advice or a free government lawyer, visit the DLSA legal aid office at your local court.'
         )
 
-    def _try_providers(self, providers: list, messages: list[dict], system_prompt: str | None) -> dict[str, Any]:
+    def _try_providers(
+        self,
+        providers: list,
+        messages: list[dict],
+        system_prompt: str | None,
+        config: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         last_error = None
         for provider_fn in providers:
             try:
-                result = provider_fn(messages, system_prompt)
+                result = provider_fn(messages, system_prompt, config=config)
                 if result:
                     return result
             except Exception as exc:
@@ -266,19 +350,28 @@ class LLMRouter:
             "model": "karnataka-legal-knowledgebase",
         }
 
-    def _call_groq(self, messages: list[dict], system_prompt: str | None) -> dict[str, Any] | None:
+    def _call_groq(
+        self,
+        messages: list[dict],
+        system_prompt: str | None,
+        config: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
         if not self.groq_key:
             return None
-        payload = {
+        cfg = config or TASK_CONFIGS[TaskType.CHAT]
+        payload: dict[str, Any] = {
             "model": self.GROQ_MODEL,
             "messages": self._build_openai_messages(messages, system_prompt),
-            "max_tokens": 1024,
-            "temperature": 0.2,
+            "max_tokens": cfg["max_tokens"],
+            "temperature": cfg["temperature"],
         }
+        if cfg.get("json_mode"):
+            payload["response_format"] = {"type": "json_object"}
         response = self._client.post(
             self.GROQ_URL,
             json=payload,
             headers={"Authorization": f"Bearer {self.groq_key}", "Content-Type": "application/json"},
+            timeout=cfg.get("timeout", 30.0),
         )
         if response.status_code == 429:
             raise Exception("Groq rate limit hit")
@@ -290,24 +383,40 @@ class LLMRouter:
             "model": self.GROQ_MODEL,
         }
 
-    def _call_gemini(self, messages: list[dict], system_prompt: str | None) -> dict[str, Any] | None:
+    def _call_gemini(
+        self,
+        messages: list[dict],
+        system_prompt: str | None,
+        config: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
         if not self.gemini_key:
             return None
+        cfg = config or TASK_CONFIGS[TaskType.CHAT]
         contents = []
-        if system_prompt:
-            contents.append({"role": "user", "parts": [{"text": system_prompt}]})
-            contents.append({"role": "model", "parts": [{"text": "Understood. I will keep responses strictly short (4-5 points), use very simple English with no jargon, and omit all disclaimers."}]})
         for msg in messages:
             role = "user" if msg["role"] == "user" else "model"
             contents.append({"role": role, "parts": [{"text": msg["content"]}]})
 
+        generation_config: dict[str, Any] = {
+            "temperature": cfg["temperature"],
+            "maxOutputTokens": cfg["max_tokens"],
+        }
+        if cfg.get("json_mode"):
+            generation_config["responseMimeType"] = "application/json"
+
+        payload: dict[str, Any] = {
+            "contents": contents,
+            "generationConfig": generation_config,
+        }
+        if system_prompt:
+            payload["systemInstruction"] = {"parts": [{"text": system_prompt}]}
+
         url = self.GEMINI_URL.format(model=self.GEMINI_MODEL)
         response = self._client.post(
-            f"{url}?key={self.gemini_key}",
-            json={
-                "contents": contents,
-                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1024},
-            },
+            url,
+            json=payload,
+            headers={"x-goog-api-key": self.gemini_key, "Content-Type": "application/json"},
+            timeout=cfg.get("timeout", 30.0),
         )
         if response.status_code == 429:
             raise Exception("Gemini rate limit hit")
@@ -316,22 +425,33 @@ class LLMRouter:
         text = data["candidates"][0]["content"]["parts"][0]["text"]
         return {"text": text, "provider": "gemini", "model": self.GEMINI_MODEL}
 
-    def _call_openrouter(self, messages: list[dict], system_prompt: str | None) -> dict[str, Any] | None:
+    def _call_openrouter(
+        self,
+        messages: list[dict],
+        system_prompt: str | None,
+        config: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
         if not self.openrouter_key:
             return None
+        cfg = config or TASK_CONFIGS[TaskType.CHAT]
+        payload: dict[str, Any] = {
+            "model": self.OPENROUTER_FALLBACK_MODEL,
+            "messages": self._build_openai_messages(messages, system_prompt),
+            "max_tokens": cfg["max_tokens"],
+            "temperature": cfg["temperature"],
+        }
+        if cfg.get("json_mode"):
+            payload["response_format"] = {"type": "json_object"}
         response = self._client.post(
             self.OPENROUTER_URL,
-            json={
-                "model": self.OPENROUTER_FALLBACK_MODEL,
-                "messages": self._build_openai_messages(messages, system_prompt),
-                "max_tokens": 1024,
-            },
+            json=payload,
             headers={
                 "Authorization": f"Bearer {self.openrouter_key}",
                 "Content-Type": "application/json",
                 "HTTP-Referer": "https://smart-ka-nyaya.onrender.com",
                 "X-Title": "Smart Karnataka Nyaya",
             },
+            timeout=cfg.get("timeout", 30.0),
         )
         if response.status_code == 429:
             raise Exception("OpenRouter rate limit hit")
@@ -378,6 +498,137 @@ class LLMRouter:
         result = self.route(TaskType.DOCUMENT_DRAFT, [{"role": "user", "content": prompt}], DOCUMENT_DRAFT_SYSTEM_PROMPT)
         return result
 
+    @staticmethod
+    def _parse_json_object(raw_text: str) -> dict[str, Any] | None:
+        import json, re
+        text = (raw_text or "").strip()
+        if text.startswith("```json"):
+            text = text[7:]
+        elif text.startswith("```"):
+            text = text[3:]
+        if text.endswith("```"):
+            text = text[:-3]
+        text = text.strip()
+        try:
+            parsed = json.loads(text)
+            return parsed if isinstance(parsed, dict) else None
+        except json.JSONDecodeError:
+            match = re.search(r"\{.*\}", text, re.DOTALL)
+            if match:
+                try:
+                    parsed = json.loads(match.group())
+                    return parsed if isinstance(parsed, dict) else None
+                except json.JSONDecodeError:
+                    return None
+        return None
+
+    def audit_draft(self, doc_type: str, facts: dict, draft_text: str, language: str = "English") -> dict[str, Any]:
+        """Audit a drafted legal document against citizen facts via Groq (strict JSON)."""
+        facts_str = "\n".join(f"- {k}: {v}" for k, v in facts.items() if v) or "- (none provided)"
+        prompt = (
+            f"Document Type: {doc_type}\n"
+            f"Language: {language}\n\n"
+            f"Citizen Facts:\n{facts_str}\n\n"
+            f"Draft Document:\n{draft_text}\n\n"
+            "Return the JSON audit now."
+        )
+        result = self.route(
+            TaskType.AUDIT,
+            [{"role": "user", "content": prompt}],
+            DOCUMENT_AUDIT_SYSTEM_PROMPT,
+        )
+        parsed = self._parse_json_object(result.get("text", ""))
+        if not parsed:
+            parsed = {
+                "completeness_score": 50,
+                "ready_to_send": False,
+                "missing_details": ["Review all [TO BE FILLED] placeholders before sending."],
+                "contradictions": [],
+                "legal_citations_check": ["Verify cited acts and sections with a qualified advocate."],
+                "plain_language_summary": "Draft generated. Automated JSON audit could not be parsed; please review manually.",
+            }
+        result["audit"] = parsed
+        return result
+
+    def draft_and_audit(self, doc_type: str, facts: dict, language: str = "English") -> dict[str, Any]:
+        """Two-model pipeline: Gemini drafts the document, Groq audits it in strict JSON."""
+        draft_result = self.generate_document(doc_type, facts, language=language)
+        audit_result = self.audit_draft(doc_type, facts, draft_result.get("text", ""), language=language)
+        return {
+            "doc_type": doc_type,
+            "content_text": draft_result.get("text", ""),
+            "draft_provider": draft_result.get("provider", "unknown"),
+            "draft_model": draft_result.get("model", "unknown"),
+            "audit": audit_result["audit"],
+            "audit_provider": audit_result.get("provider", "unknown"),
+            "audit_model": audit_result.get("model", "unknown"),
+        }
+
+    def analyze_document_bytes(
+        self,
+        file_bytes: bytes,
+        mime_type: str,
+        user_prompt: str | None = None,
+        language: str = "English",
+    ) -> dict[str, Any]:
+        """Analyze an uploaded PDF or image directly via Gemini native multimodal inline_data."""
+        import base64
+
+        if not self.gemini_key:
+            raise RuntimeError("Gemini API key is not configured for multimodal document analysis.")
+
+        instruction = (
+            f"Analyze the attached legal document. Respond in {language} for all prose fields."
+        )
+        if user_prompt and user_prompt.strip():
+            instruction += f"\n\nUser's specific question: {user_prompt.strip()}"
+
+        encoded = base64.b64encode(file_bytes).decode("ascii")
+        payload: dict[str, Any] = {
+            "systemInstruction": {"parts": [{"text": MULTIMODAL_ANALYSIS_SYSTEM_PROMPT}]},
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {"text": instruction},
+                        {"inline_data": {"mime_type": mime_type, "data": encoded}},
+                    ],
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.1,
+                "maxOutputTokens": 2048,
+                "responseMimeType": "application/json",
+            },
+        }
+        url = self.GEMINI_URL.format(model=self.GEMINI_MODEL)
+        response = self._client.post(
+            url,
+            json=payload,
+            headers={"x-goog-api-key": self.gemini_key, "Content-Type": "application/json"},
+            timeout=60.0,
+        )
+        if response.status_code == 429:
+            raise RuntimeError("Gemini rate limit hit")
+        response.raise_for_status()
+        data = response.json()
+        raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+        parsed = self._parse_json_object(raw_text) or {
+            "document_type": "Unknown",
+            "summary": raw_text,
+            "key_parties": [],
+            "important_dates": [],
+            "amounts": [],
+            "key_clauses": [],
+            "red_flags": [],
+            "recommended_actions": [],
+        }
+        return {
+            "analysis": parsed,
+            "provider": "gemini",
+            "model": self.GEMINI_MODEL,
+        }
+
     def translate(self, text: str, source_lang: str, target_lang: str) -> dict[str, Any]:
         """Translate legal text between Kannada and English via Gemini."""
         prompt = f"Translate the following legal text from {source_lang} to {target_lang}:\n\n{text}"
@@ -416,5 +667,8 @@ def get_llm_router() -> LLMRouter:
             gemini_api_key=s.gemini_api_key,
             groq_api_key=s.groq_api_key,
             openrouter_api_key=s.openrouter_api_key,
+            groq_model=s.groq_model,
+            gemini_model=s.gemini_model,
+            openrouter_fallback_model=s.openrouter_fallback_model,
         )
     return _router_instance

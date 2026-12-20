@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Bell, Check, Loader2, X, ExternalLink } from 'lucide-react';
+import { Bell, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { notificationApi } from '../services/api.js';
 
 export default function NotificationBell() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const isKn = i18n.language === 'kn';
 
   const [notifications, setNotifications] = useState([]);
@@ -29,7 +29,7 @@ export default function NotificationBell() {
           ? countData.unread_count
           : safeNotifs.filter((n) => !n.read_status).length
       );
-    } catch (err) {
+    } catch {
       // Fallback silently if unauthenticated or network hiccup
     }
   };
@@ -38,10 +38,7 @@ export default function NotificationBell() {
     if (!token) return;
     loadNotifications();
 
-    // Polling every 45s (NEAR_REAL_TIME)
     const interval = setInterval(loadNotifications, 45000);
-
-    // Refresh on window focus
     const onFocus = () => loadNotifications();
     window.addEventListener('focus', onFocus);
 
@@ -51,7 +48,6 @@ export default function NotificationBell() {
     };
   }, [token]);
 
-  // Click outside to close
   useEffect(() => {
     const handler = (e) => {
       if (panelRef.current && !panelRef.current.contains(e.target)) {
@@ -70,7 +66,7 @@ export default function NotificationBell() {
       );
       setUnreadCount((c) => Math.max(0, c - 1));
     } catch (err) {
-      console.error("Failed to mark notification read", err);
+      console.error('Failed to mark notification read', err);
     }
   };
 
@@ -81,7 +77,7 @@ export default function NotificationBell() {
       setNotifications((prev) => prev.map((n) => ({ ...n, read_status: true })));
       setUnreadCount(0);
     } catch (err) {
-      console.error("Failed to mark all notifications read", err);
+      console.error('Failed to mark all notifications read', err);
     } finally {
       setLoading(false);
     }
@@ -91,36 +87,33 @@ export default function NotificationBell() {
 
   return (
     <div className="relative inline-block" ref={panelRef}>
-      {/* ── Bell Icon Button ── */}
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-200 hover:border-legalGold hover:text-legalGold focus:outline-none focus:ring-2 focus:ring-legalGold/50"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
         aria-label="Notifications"
         title="Notifications"
       >
-        <Bell className="h-5 w-5" />
+        <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
           <span
             id="notification-badge"
-            className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 text-xs font-black text-white shadow-md animate-pulse"
+            className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-alertRed px-1 text-[10px] font-semibold text-white"
           >
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
       </button>
 
-      {/* ── Dropdown Panel ── */}
       {open && (
-        <div className="absolute right-0 mt-3 w-80 sm:w-96 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 shadow-2xl z-50 overflow-hidden text-slate-900 dark:text-white animate-scale-in">
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 p-4 bg-slate-50 dark:bg-navy-950">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl border border-line bg-white shadow-premium z-50 overflow-hidden text-ink animate-scale-in">
+          <div className="flex items-center justify-between border-b border-line px-4 py-3 bg-paper">
             <div className="flex items-center gap-2">
-              <Bell className="h-4 w-4 text-legalGold" />
-              <span className="text-sm font-bold text-navy-900 dark:text-white">
+              <span className="text-sm font-semibold text-ink">
                 {isKn ? 'ಅಧಿಸೂಚನೆಗಳು' : 'Notifications'}
               </span>
               {unreadCount > 0 && (
-                <span className="rounded-full bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400 px-2 py-0.5 text-xs font-bold">
+                <span className="rounded-full bg-paper-alt border border-line px-2 py-0.5 text-[11px] font-medium text-ink-muted">
                   {unreadCount} {isKn ? 'ಹೊಸ' : 'new'}
                 </span>
               )}
@@ -131,16 +124,16 @@ export default function NotificationBell() {
                 type="button"
                 onClick={handleMarkAll}
                 disabled={loading}
-                className="text-xs font-semibold text-legalGold hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors"
+                className="text-xs font-medium text-stoneAccent hover:text-ink transition-colors"
               >
                 {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : (isKn ? 'ಎಲ್ಲವನ್ನೂ ಓದಿದೆ ಎಂದು ಗುರುತಿಸಿ' : 'Mark all read')}
               </button>
             )}
           </div>
 
-          <div className="max-h-96 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60">
+          <div className="max-h-96 overflow-y-auto divide-y divide-line">
             {(!Array.isArray(notifications) || notifications.length === 0) ? (
-              <div className="p-8 text-center text-sm text-slate-400">
+              <div className="p-8 text-center text-sm text-ink-subtle">
                 {isKn ? 'ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ' : 'No notifications yet'}
               </div>
             ) : (
@@ -148,24 +141,24 @@ export default function NotificationBell() {
                 <div
                   key={notif.notification_id}
                   onClick={() => !notif.read_status && handleMarkOne(notif.notification_id)}
-                  className={`p-4 transition-colors cursor-pointer hover:bg-slate-50 dark:hover:bg-navy-800/50 ${
-                    !notif.read_status ? 'bg-amber-50/50 dark:bg-legalGold/5' : ''
+                  className={`p-4 transition-colors cursor-pointer hover:bg-paper ${
+                    !notif.read_status ? 'bg-paper-alt/60' : ''
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
                       {!notif.read_status && (
-                        <span className="h-2 w-2 rounded-full bg-legalGold shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-stoneAccent shrink-0" />
                       )}
-                      <p className="text-xs font-bold text-navy-900 dark:text-white">
+                      <p className="text-xs font-semibold text-ink">
                         {notif.title}
                       </p>
                     </div>
-                    <span className="text-[10px] text-slate-400 whitespace-nowrap">
+                    <span className="text-[11px] text-ink-subtle whitespace-nowrap">
                       {notif.created_at ? new Date(notif.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="mt-1 text-xs text-ink-muted leading-relaxed">
                     {notif.message}
                   </p>
                 </div>

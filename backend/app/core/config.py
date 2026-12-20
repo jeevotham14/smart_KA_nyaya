@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     gemini_api_key: str | None = None
     groq_api_key: str | None = None
     openrouter_api_key: str | None = None
+    groq_model: str = "openai/gpt-oss-120b"
+    gemini_model: str = "gemini-3.5-flash"
+    openrouter_fallback_model: str = "recursive/flint-v1.0:free"
 
     # Third-party Services
     web3forms_access_key: str | None = None
@@ -41,7 +44,7 @@ class Settings(BaseSettings):
     indian_kanoon_api_key: str | None = None
     maps_api_key: str | None = None
     sms_api_key: str | None = None
-    sarvam_api_key: str | None = "sk_dn271vgk_7oau1Ae1w3KFQ33Zt1HzQnpY"
+    sarvam_api_key: str | None = None
 
     # Legal Aid
     legal_aid_income_limit: int = 300000  # Karnataka DLSA threshold — update periodically
@@ -87,6 +90,14 @@ class Settings(BaseSettings):
                 return json.loads(value)
             return [item.strip() for item in value.split(",") if item.strip()]
         return value
+
+    @model_validator(mode="after")
+    def validate_production_secrets(self) -> "Settings":
+        if self.ENVIRONMENT.lower() == "production" and (
+            not self.jwt_secret or self.jwt_secret == "change-me-in-production"
+        ):
+            raise ValueError("JWT_SECRET must be set to a strong secret when ENVIRONMENT=production")
+        return self
 
 
 @lru_cache

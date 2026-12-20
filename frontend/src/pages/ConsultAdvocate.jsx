@@ -143,10 +143,10 @@ export default function ConsultAdvocate() {
         {/* Header Title */}
         <div className="mb-8 text-center sm:text-left">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-legalGold">Smart Karnataka Nyaya</p>
-          <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-white">
+          <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-navy-900 dark:text-white">
             {isKn ? 'ಕಾನೂನು ವೃತ್ತಿಪರರೊಂದಿಗೆ ಸಮಾಲೋಚನೆ' : 'Consult a Legal Professional'}
           </h1>
-          <p className="mt-2 text-slate-600 dark:text-slate-300 max-w-3xl">
+          <p className="mt-2 text-ink-muted dark:text-slate-300 max-w-3xl">
             {isKn
               ? 'ಪರಿಶೀಲಿತ ವಕೀಲರನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಕಾನೂನು ಸಮಸ್ಯೆಯನ್ನು ಖಾಸಗಿಯಾಗಿ ಪ್ರಸಾರ ಮಾಡಿ. ವಕೀಲರು ದೃಢೀಕರಿಸಿದ ನಂತರ ಮಾತ್ರ ದಾಖಲೆಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ.'
               : 'Browse verified advocates or submit a privacy-safe consultation request. Documents are only shared once an appointment is confirmed by your selected advocate.'}
@@ -168,13 +168,13 @@ export default function ConsultAdvocate() {
         )}
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-200 dark:border-slate-800 mb-8 overflow-x-auto">
+        <div className="flex border-b border-line dark:border-slate-800 mb-8 overflow-x-auto">
           <button
             onClick={() => setActiveTab('browse')}
             className={`pb-4 px-6 font-semibold text-sm border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'browse'
                 ? 'border-legalGold text-legalGold font-bold'
-                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white'
+                : 'border-transparent text-ink-subtle hover:text-ink dark:text-ink-subtle dark:hover:text-white'
             }`}
           >
             <Users className="h-4 w-4" />
@@ -185,7 +185,7 @@ export default function ConsultAdvocate() {
             className={`pb-4 px-6 font-semibold text-sm border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'broadcast'
                 ? 'border-legalGold text-legalGold font-bold'
-                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white'
+                : 'border-transparent text-ink-subtle hover:text-ink dark:text-ink-subtle dark:hover:text-white'
             }`}
           >
             <Radio className="h-4 w-4" />
@@ -199,7 +199,7 @@ export default function ConsultAdvocate() {
             className={`pb-4 px-6 font-semibold text-sm border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'my_consultations'
                 ? 'border-legalGold text-legalGold font-bold'
-                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white'
+                : 'border-transparent text-ink-subtle hover:text-ink dark:text-ink-subtle dark:hover:text-white'
             }`}
           >
             <Calendar className="h-4 w-4" />
@@ -216,23 +216,23 @@ export default function ConsultAdvocate() {
         {activeTab === 'browse' && (
           <div>
             {/* Filter Bar */}
-            <div className="mb-8 grid gap-4 sm:grid-cols-3 bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="mb-8 grid gap-4 sm:grid-cols-3 bg-white dark:bg-navy-900 p-4 rounded-xl border border-line dark:border-slate-800 shadow-sm">
               <div className="relative">
-                <Search className="absolute left-3 top-3.5 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3 top-3.5 h-4 w-4 text-ink-subtle" />
                 <input
                   type="text"
                   placeholder={isKn ? 'ವಕೀಲರ ಹೆಸರನ್ನು ಹುಡುಕಿ...' : 'Search advocate by name...'}
                   value={searchKeyword}
                   onChange={(e) => setSearchKeyword(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 text-sm focus:outline-none focus:border-legalGold dark:text-white"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 text-sm focus:outline-none focus:border-legalGold dark:text-white"
                 />
               </div>
               <div className="relative">
-                <Filter className="absolute left-3 top-3.5 h-4 w-4 text-slate-400" />
+                <Filter className="absolute left-3 top-3.5 h-4 w-4 text-ink-subtle" />
                 <select
                   value={selectedDistrict}
                   onChange={(e) => setSelectedDistrict(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 text-sm focus:outline-none focus:border-legalGold dark:text-white"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 text-sm focus:outline-none focus:border-legalGold dark:text-white"
                 >
                   <option value="">{isKn ? 'ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು' : 'All Districts'}</option>
                   {DISTRICT_NAMES.map((d) => (
@@ -240,7 +240,7 @@ export default function ConsultAdvocate() {
                   ))}
                 </select>
               </div>
-              <div className="flex items-center text-xs text-slate-500 dark:text-slate-400">
+              <div className="flex items-center text-xs text-ink-subtle dark:text-ink-subtle">
                 <ShieldCheck className="h-4 w-4 text-green-500 mr-2 shrink-0" />
                 <span>{isKn ? 'ಎಲ್ಲಾ ವಕೀಲರು ಕರ್ನಾಟಕ ಬಾರ್ ಕೌನ್ಸಿಲ್ ಪರಿಶೀಲನೆ ಹೊಂದಿದ್ದಾರೆ' : 'All advocates verified by Karnataka State Bar Council'}</span>
               </div>
@@ -249,12 +249,12 @@ export default function ConsultAdvocate() {
             {/* Advocate Cards Grid */}
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {advocates.length === 0 ? (
-                <div className="col-span-full text-center py-12 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
-                  <UserCheck className="mx-auto h-12 w-12 text-slate-400" />
+                <div className="col-span-full text-center py-12 rounded-xl bg-white dark:bg-navy-900 border border-line dark:border-slate-800">
+                  <UserCheck className="mx-auto h-12 w-12 text-ink-subtle" />
                   <h3 className="mt-4 font-bold text-navy-900 dark:text-white">
                     {isKn ? 'ಯಾವುದೇ ವಕೀಲರು ಕಂಡುಬಂದಿಲ್ಲ' : 'No advocates found'}
                   </h3>
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-sm text-ink-subtle dark:text-ink-subtle">
                     {isKn ? 'ಬೇರೆ ಜಿಲ್ಲೆಯನ್ನು ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಸಮಸ್ಯೆ ಪ್ರಸಾರ ಮಾಡಿ.' : 'Try changing your district filter or use the broadcast feature.'}
                   </p>
                 </div>
@@ -262,7 +262,7 @@ export default function ConsultAdvocate() {
                 advocates.map((adv) => (
                   <div
                     key={adv.user_id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 shadow-sm hover:shadow-md transition-all"
+                    className="flex flex-col justify-between rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 shadow-sm  transition-all"
                   >
                     <div>
                       <div className="flex items-start justify-between">
@@ -274,11 +274,11 @@ export default function ConsultAdvocate() {
                         </span>
                       </div>
                       <h3 className="mt-4 text-lg font-bold text-navy-900 dark:text-white">{adv.full_name}</h3>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                      <p className="text-sm text-ink-subtle dark:text-ink-subtle mt-1">
                         {adv.district || 'Karnataka'} {adv.taluk ? `• ${adv.taluk}` : ''}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-1.5">
-                        <span className="rounded-md bg-slate-100 dark:bg-navy-800 px-2 py-0.5 text-xs text-slate-600 dark:text-slate-300">
+                        <span className="rounded-md bg-paper-alt dark:bg-navy-800 px-2 py-0.5 text-xs text-ink-muted dark:text-slate-300">
                           {adv.language_pref || 'English, Kannada'}
                         </span>
                         <span className="rounded-md bg-legalGold/10 px-2 py-0.5 text-xs text-legalGold font-medium">
@@ -287,10 +287,10 @@ export default function ConsultAdvocate() {
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div className="mt-6 pt-4 border-t border-line dark:border-slate-800">
                       <button
                         onClick={() => handleOpenRequestModal(adv)}
-                        className="w-full rounded-xl bg-legalGold py-2.5 text-center text-sm font-bold text-navy-900 transition-all hover:bg-yellow-500 shadow-sm"
+                        className="w-full rounded-xl bg-ink py-2.5 text-center text-sm font-bold text-paper transition-all hover:bg-navy-800 shadow-sm"
                       >
                         {isKn ? 'ಸಮಾಲೋಚನೆ ವಿನಂತಿ' : 'Request Consultation'}
                       </button>
@@ -304,7 +304,7 @@ export default function ConsultAdvocate() {
 
         {/* TAB 2: DESCRIBE MY LEGAL PROBLEM (BROADCAST) */}
         {activeTab === 'broadcast' && (
-          <div className="max-w-2xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">
+          <div className="max-w-2xl mx-auto rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">
             <div className="mb-6">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-500">
@@ -314,14 +314,14 @@ export default function ConsultAdvocate() {
                   <h2 className="text-xl font-bold text-navy-900 dark:text-white">
                     {isKn ? 'ಗೌಪ್ಯ-ಸುರಕ್ಷಿತ ಪ್ರಸಾರ' : 'Privacy-Safe Legal Broadcast'}
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-ink-subtle dark:text-ink-subtle">
                     {isKn ? 'ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ; ಹೊಂದಾಣಿಕೆಯಾಗುವ ವಕೀಲರು ತಮ್ಮ ಆಸಕ್ತಿಯನ್ನು ವ್ಯಕ್ತಪಡಿಸುತ್ತಾರೆ.' : 'Post your issue anonymously; matching advocates express interest.'}
                   </p>
                 </div>
               </div>
 
               {/* Privacy Warning Banner (Task 15) */}
-              <div className="mt-4 rounded-xl bg-navy-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 p-4 text-xs text-slate-600 dark:text-slate-300">
+              <div className="mt-4 rounded-xl bg-navy-50 dark:bg-navy-800 border border-line dark:border-slate-700 p-4 text-xs text-ink-muted dark:text-slate-300">
                 <Shield className="h-4 w-4 text-legalGold inline-block mr-1.5" />
                 <strong>Privacy Guaranteed:</strong> No documents or private phone/Aadhaar numbers are attached to broadcast inquiries. You select one advocate from respondents before any documents can ever be shared.
               </div>
@@ -335,7 +335,7 @@ export default function ConsultAdvocate() {
                 <select
                   value={broadcastForm.legal_category}
                   onChange={(e) => setBroadcastForm({ ...broadcastForm, legal_category: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
+                  className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
                   required
                 >
                   {CATEGORIES.map((cat) => (
@@ -351,7 +351,7 @@ export default function ConsultAdvocate() {
                 <select
                   value={broadcastForm.district}
                   onChange={(e) => setBroadcastForm({ ...broadcastForm, district: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
+                  className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
                   required
                 >
                   {DISTRICT_NAMES.map((d) => (
@@ -369,7 +369,7 @@ export default function ConsultAdvocate() {
                   placeholder={isKn ? 'ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ಸಂಕ್ಷಿಪ್ತವಾಗಿ ವಿವರಿಸಿ (ಖಾಸಗಿ ಹೆಸರುಗಳನ್ನು ಸೇರಿಸಬೇಡಿ)...' : 'Briefly describe your situation without private Aadhaar or sensitive bank info...'}
                   value={broadcastForm.case_summary}
                   onChange={(e) => setBroadcastForm({ ...broadcastForm, case_summary: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
+                  className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
                   required
                 />
               </div>
@@ -382,7 +382,7 @@ export default function ConsultAdvocate() {
                   <select
                     value={broadcastForm.language}
                     onChange={(e) => setBroadcastForm({ ...broadcastForm, language: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
                   >
                     <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
                     <option value="English">English</option>
@@ -395,7 +395,7 @@ export default function ConsultAdvocate() {
                   <select
                     value={broadcastForm.consultation_mode}
                     onChange={(e) => setBroadcastForm({ ...broadcastForm, consultation_mode: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
                   >
                     <option value="online">Online Video Call</option>
                     <option value="in_person">In-Person Meeting</option>
@@ -413,7 +413,7 @@ export default function ConsultAdvocate() {
                   placeholder="e.g. Next Tuesday morning (10 AM)"
                   value={broadcastForm.preferred_date_time}
                   onChange={(e) => setBroadcastForm({ ...broadcastForm, preferred_date_time: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
+                  className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-3 text-sm focus:border-legalGold dark:text-white"
                   required
                 />
               </div>
@@ -424,16 +424,16 @@ export default function ConsultAdvocate() {
                   id="pro_bono_check"
                   checked={broadcastForm.pro_bono}
                   onChange={(e) => setBroadcastForm({ ...broadcastForm, pro_bono: e.target.checked })}
-                  className="rounded border-slate-300 text-legalGold focus:ring-legalGold"
+                  className="rounded border-line-strong text-legalGold focus:ring-legalGold"
                 />
-                <label htmlFor="pro_bono_check" className="text-sm text-slate-700 dark:text-slate-300">
+                <label htmlFor="pro_bono_check" className="text-sm text-ink dark:text-slate-300">
                   {isKn ? 'ಉಚಿತ / ಪ್ರೊ-ಬೋನೋ ಸೇವೆಗೆ ಆದ್ಯತೆ' : 'Prefer Free / Pro-Bono Legal Assistance if eligible'}
                 </label>
               </div>
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-navy-900 dark:bg-legalGold dark:text-navy-900 text-white font-bold py-3 text-sm hover:opacity-90 transition-all shadow-md mt-4"
+                className="w-full rounded-xl bg-navy-900 dark:bg-ink dark:text-paper text-white font-bold py-3 text-sm hover:opacity-90 transition-all mt-4"
               >
                 {isKn ? 'ಪ್ರಸಾರ ಸಲ್ಲಿಸಿ' : 'Broadcast Consultation Request'}
               </button>
@@ -445,17 +445,17 @@ export default function ConsultAdvocate() {
         {activeTab === 'my_consultations' && (
           <div className="space-y-4">
             {myConsultations.length === 0 ? (
-              <div className="text-center py-12 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
-                <Calendar className="mx-auto h-12 w-12 text-slate-400" />
+              <div className="text-center py-12 rounded-xl bg-white dark:bg-navy-900 border border-line dark:border-slate-800">
+                <Calendar className="mx-auto h-12 w-12 text-ink-subtle" />
                 <h3 className="mt-4 font-bold text-navy-900 dark:text-white">
                   {isKn ? 'ಯಾವುದೇ ಸಮಾಲೋಚನೆಗಳಿಲ್ಲ' : 'No active consultations found'}
                 </h3>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-sm text-ink-subtle dark:text-ink-subtle">
                   {isKn ? 'ವಕೀಲರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಸಮಸ್ಯೆಯನ್ನು ಪ್ರಸಾರ ಮಾಡಿ.' : 'Select an advocate from the directory or post a broadcast request.'}
                 </p>
                 <button
                   onClick={() => setActiveTab('browse')}
-                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-legalGold px-4 py-2 text-sm font-bold text-navy-900"
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-paper"
                 >
                   {isKn ? 'ವಕೀಲರನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ' : 'Browse Advocates'}
                 </button>
@@ -464,7 +464,7 @@ export default function ConsultAdvocate() {
               myConsultations.map((app) => (
                 <div
                   key={app.id}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                  className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-center gap-2.5">
@@ -481,7 +481,7 @@ export default function ConsultAdvocate() {
                       >
                         {app.status}
                       </span>
-                      <span className="text-xs font-semibold text-slate-400">
+                      <span className="text-xs font-semibold text-ink-subtle">
                         {app.legal_category}
                       </span>
                     </div>
@@ -489,10 +489,10 @@ export default function ConsultAdvocate() {
                     <h3 className="mt-2 text-lg font-bold text-navy-900 dark:text-white">
                       {app.advocate_name || 'Assigned Advocate'}
                     </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 line-clamp-1 mt-0.5">
+                    <p className="text-sm text-ink-muted dark:text-slate-300 line-clamp-1 mt-0.5">
                       {app.case_summary}
                     </p>
-                    <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mt-2">
+                    <div className="flex items-center gap-4 text-xs text-ink-subtle dark:text-ink-subtle mt-2">
                       <span className="flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5 text-legalGold" /> {app.preferred_date_time}
                       </span>
@@ -518,17 +518,17 @@ export default function ConsultAdvocate() {
         {/* MODAL: DIRECT CONSULTATION REQUEST */}
         {selectedAdvocate && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-navy-900 p-6 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div className="w-full max-w-lg rounded-xl bg-white dark:bg-navy-900 p-6 shadow-soft border border-line dark:border-slate-800 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between pb-3 border-b border-line dark:border-slate-800">
                 <div>
                   <h3 className="text-lg font-bold text-navy-900 dark:text-white">
                     {isKn ? 'ಸಮಾಲೋಚನೆ ವಿನಂತಿ ಸಲ್ಲಿಸಿ' : 'Request Consultation'}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-ink-subtle dark:text-ink-subtle">
                     {isKn ? 'ವಕೀಲರು:' : 'Advocate:'} <span className="font-semibold text-legalGold">{selectedAdvocate.full_name}</span>
                   </p>
                 </div>
-                <button onClick={handleCloseRequestModal} className="text-slate-400 hover:text-white">
+                <button onClick={handleCloseRequestModal} className="text-ink-subtle hover:text-white">
                   <X className="h-5 w-5" />
                 </button>
               </div>
@@ -541,13 +541,13 @@ export default function ConsultAdvocate() {
 
               <form onSubmit={handleSubmitDirectRequest} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-ink dark:text-slate-300 mb-1">
                     Legal Category
                   </label>
                   <select
                     value={requestForm.legal_category}
                     onChange={(e) => setRequestForm({ ...requestForm, legal_category: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-2.5 text-sm dark:text-white"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-2.5 text-sm dark:text-white"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -556,7 +556,7 @@ export default function ConsultAdvocate() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-ink dark:text-slate-300 mb-1">
                     Case Summary
                   </label>
                   <textarea
@@ -564,20 +564,20 @@ export default function ConsultAdvocate() {
                     placeholder="Briefly state your query..."
                     value={requestForm.case_summary}
                     onChange={(e) => setRequestForm({ ...requestForm, case_summary: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-2.5 text-sm dark:text-white"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-2.5 text-sm dark:text-white"
                     required
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-semibold text-ink dark:text-slate-300 mb-1">
                       Mode
                     </label>
                     <select
                       value={requestForm.consultation_mode}
                       onChange={(e) => setRequestForm({ ...requestForm, consultation_mode: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-2.5 text-sm dark:text-white"
+                      className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-2.5 text-sm dark:text-white"
                     >
                       <option value="online">Online Video</option>
                       <option value="in_person">In-Person</option>
@@ -585,13 +585,13 @@ export default function ConsultAdvocate() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-semibold text-ink dark:text-slate-300 mb-1">
                       Language
                     </label>
                     <select
                       value={requestForm.language}
                       onChange={(e) => setRequestForm({ ...requestForm, language: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-2.5 text-sm dark:text-white"
+                      className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-2.5 text-sm dark:text-white"
                     >
                       <option value="Kannada">Kannada</option>
                       <option value="English">English</option>
@@ -600,7 +600,7 @@ export default function ConsultAdvocate() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-ink dark:text-slate-300 mb-1">
                     Preferred Date / Time
                   </label>
                   <input
@@ -608,22 +608,22 @@ export default function ConsultAdvocate() {
                     placeholder="e.g. Wednesday 3:00 PM"
                     value={requestForm.preferred_date_time}
                     onChange={(e) => setRequestForm({ ...requestForm, preferred_date_time: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-2.5 text-sm dark:text-white"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-2.5 text-sm dark:text-white"
                     required
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-end gap-3 pt-4 border-t border-line dark:border-slate-800">
                   <button
                     type="button"
                     onClick={handleCloseRequestModal}
-                    className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800"
+                    className="rounded-xl px-4 py-2 text-sm font-semibold text-ink-muted dark:text-slate-300 hover:bg-paper-alt dark:hover:bg-navy-800"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="rounded-xl bg-legalGold px-5 py-2 text-sm font-bold text-navy-900 hover:bg-yellow-500"
+                    className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-paper hover:bg-navy-800"
                   >
                     Send Request
                   </button>

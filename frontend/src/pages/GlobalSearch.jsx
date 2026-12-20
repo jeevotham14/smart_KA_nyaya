@@ -75,7 +75,7 @@ export default function GlobalSearch() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 py-10 transition-colors duration-300">
+    <div className="min-h-screen bg-paper dark:bg-navy-950 py-10 transition-colors duration-300">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         
         {/* Header Section */}
@@ -83,10 +83,10 @@ export default function GlobalSearch() {
           <span className="inline-flex items-center gap-2 rounded-full border border-legalGold/30 bg-legalGold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-legalGold">
             <Sparkles className="h-3.5 w-3.5" /> {isKn ? 'AI ಕಾನೂನು ಪ್ರಶ್ನೋತ್ತರ & ಜಾಗತಿಕ ಹುಡುಕಾಟ' : 'AI Legal Answers & Global Search'}
           </span>
-          <h1 className="mt-4 font-display text-4xl font-extrabold text-navy-900 dark:text-white sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-semibold text-navy-900 dark:text-white sm:text-5xl">
             {isKn ? 'ನಿಮ್ಮ ಕಾನೂನು ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ' : 'Ask Any Legal Question'}
           </h1>
-          <p className="mt-3 text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+          <p className="mt-3 text-lg text-ink-muted dark:text-slate-300 max-w-2xl mx-auto">
             {isKn
               ? 'ಕರ್ನಾಟಕದ ಕಾನೂನುಗಳು, ಹಕ್ಕುಗಳು, ಪೋಲಿಸ್ ದೂರು, ಬಾಡಿಗೆ ಒಪ್ಪಂದಗಳು, ಅಥವಾ ಉಚಿತ ಕಾನೂನು ನೆರವಿನ ಬಗ್ಗೆ ನೇರ ಉತ್ತರ ಪಡೆಯಿರಿ.'
               : 'Get immediate AI legal answers, applicable acts, relevant courts, and legal document templates for any query.'}
@@ -95,19 +95,19 @@ export default function GlobalSearch() {
 
         {/* Search Input Bar */}
         <form onSubmit={handleSearchSubmit} className="relative mb-10 max-w-3xl mx-auto">
-          <div className="relative flex items-center shadow-xl rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 backdrop-blur-xl focus-within:ring-2 focus-within:ring-legalGold/50 transition-all">
+          <div className="relative flex items-center shadow-soft rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-900 backdrop-blur-xl focus-within:ring-2 focus-within:ring-legalGold/50 transition-all">
             <Search className="absolute left-4 h-6 w-6 text-legalGold" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={isKn ? "ಉದಾ: ಮನೆ ಬಾಡಿಗೆ ಕರಾರು ನಿಯಮಗಳು, ಚೆಕ್ ಬೌನ್ಸ್ ಶಿಕ್ಷೆ, ಅಥವಾ FIR ದೂರು..." : "E.g. What to do if employer refuses wages? How to file FIR for UPI fraud?"}
-              className="w-full bg-transparent py-4 pl-14 pr-36 text-base text-navy-900 dark:text-white placeholder-slate-400 outline-none"
+              className="w-full bg-transparent py-4 pl-14 pr-36 text-base text-navy-900 dark:text-white placeholder-ink-subtle outline-none"
             />
             <button
               type="submit"
               disabled={loading || !query.trim()}
-              className="absolute right-2.5 rounded-xl bg-legalGold px-6 py-2.5 text-sm font-bold text-navy-950 hover:bg-yellow-400 disabled:opacity-50 transition-all shadow"
+              className="absolute right-2.5 rounded-xl bg-ink px-6 py-2.5 text-sm font-bold text-paper hover:bg-navy-800 disabled:opacity-50 transition-all shadow"
             >
               {loading ? (
                 <span className="flex items-center gap-2">
@@ -123,12 +123,12 @@ export default function GlobalSearch() {
 
         {/* Results Container */}
         {loading && (
-          <div className="my-16 flex flex-col items-center justify-center p-12 text-center rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 shadow-sm glass-panel">
+          <div className="my-16 flex flex-col items-center justify-center p-12 text-center rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 shadow-sm glass-panel">
             <Loader2 className="h-10 w-10 animate-spin text-legalGold mb-4" />
             <p className="font-serif text-xl font-bold text-navy-900 dark:text-white">
               {isKn ? 'ನಿಮ್ಮ ಪ್ರಶ್ನೆಗೆ ಕಾನೂನು ಉತ್ತರವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…' : 'Consulting AI Legal Intelligence & Statutes…'}
             </p>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-ink-subtle">
               {isKn ? 'ಕರ್ನಾಟಕದ ಕಾಯ್ದೆಗಳು ಮತ್ತು ಮಾರ್ಗದರ್ಶಿ ಸೂತ್ರಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ.' : 'Searching Karnataka Police Acts, Court precedents, and document templates.'}
             </p>
           </div>
@@ -138,10 +138,9 @@ export default function GlobalSearch() {
           <div className="space-y-8 animate-scale-in">
             
             {/* AI Direct Answer Card */}
-            <div className="rounded-3xl border border-legalGold/40 bg-white dark:bg-navy-900 p-8 shadow-xl glass-panel relative overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-navy-800 via-legalGold to-yellow-300" />
+            <div className=" rounded-xl border border-legalGold/40 bg-white dark:bg-navy-900 p-8 shadow-soft glass-panel relative overflow-hidden">
               
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-5 mb-6">
+              <div className="flex items-center justify-between border-b border-line dark:border-slate-800 pb-5 mb-6">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-legalGold/20 text-legalGold">
                     <Bot className="h-6 w-6" />
@@ -150,7 +149,7 @@ export default function GlobalSearch() {
                     <h2 className="font-serif text-xl font-bold text-navy-900 dark:text-white">
                       {isKn ? 'AI ಕಾನೂನು ಸಲಹೆ & ಉತ್ತರ' : 'AI Legal Intelligence Answer'}
                     </h2>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-ink-subtle">
                       {aiAnswer.provider} • {aiAnswer.model}
                     </p>
                   </div>
@@ -164,12 +163,12 @@ export default function GlobalSearch() {
               </div>
 
               {/* Formatted Answer text */}
-              <div className="prose dark:prose-invert max-w-none text-base leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
+              <div className="prose dark:prose-invert max-w-none text-base leading-relaxed text-ink dark:text-slate-200 whitespace-pre-line">
                 {aiAnswer.answer}
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 dark:border-slate-800 pt-6">
-                <p className="text-xs text-slate-400 italic">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line dark:border-slate-800 pt-6">
+                <p className="text-xs text-ink-subtle italic">
                   ️ {aiAnswer.disclaimer || (isKn ? 'ಸೂಚನೆ: ಇದು ಸಾರ್ವಜನಿಕ ಕಾನೂನು ಅರಿವಿಗಾಗಿ ನೀಡಲಾದ ಮಾಹಿತಿಯಾಗಿದೆ.' : 'Legal Disclaimer: Provided for public legal awareness.')}
                 </p>
                 <Link
@@ -184,18 +183,18 @@ export default function GlobalSearch() {
 
             {/* Matching Document Templates */}
             {matchingDocs.length > 0 && (
-              <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-8 shadow-sm glass-panel">
+              <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-8 shadow-sm glass-panel">
                 <h3 className="mb-6 flex items-center gap-2 font-serif text-xl font-bold text-navy-900 dark:text-white">
                   <FolderOpen className="h-5 w-5 text-legalGold" />
                   {isKn ? 'ಸಂಬಂಧಿತ ಕಾನೂನು ದಾಖಲೆ ಕರಡುಗಳು' : 'Matching Document Draft Generators'}
                 </h3>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {matchingDocs.map((doc) => (
-                    <div key={doc.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-950 p-5 transition-all hover:border-legalGold hover:shadow-md">
+                    <div key={doc.id} className=" rounded-xl border border-line dark:border-slate-800 bg-paper dark:bg-navy-950 p-5 transition-all hover:border-legalGold ">
                       <h4 className="font-bold text-base text-navy-900 dark:text-white">
                         {isKn ? doc.titleKn : doc.title}
                       </h4>
-                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
+                      <p className="mt-1 text-xs text-ink-muted dark:text-ink-subtle line-clamp-2">
                         {isKn ? doc.shortDescKn : doc.shortDesc}
                       </p>
                       <Link
@@ -212,24 +211,24 @@ export default function GlobalSearch() {
 
             {/* Matching Directory Locations */}
             {matchingDirectory.length > 0 && (
-              <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-8 shadow-sm glass-panel">
+              <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-8 shadow-sm glass-panel">
                 <h3 className="mb-6 flex items-center gap-2 font-serif text-xl font-bold text-navy-900 dark:text-white">
                   <MapPin className="h-5 w-5 text-legalGold" />
                   {isKn ? 'ಸಂಬಂಧಿತ ನ್ಯಾಯಾಲಯಗಳು ಮತ್ತು ಕಾನೂನು ನೆರವು ಕೇಂದ್ರಗಳು' : 'Matching Court & Legal Directory Services'}
                 </h3>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {matchingDirectory.map((item, idx) => (
-                    <div key={idx} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-950 p-5">
+                    <div key={idx} className=" rounded-xl border border-line dark:border-slate-800 bg-paper dark:bg-navy-950 p-5">
                       <h4 className="font-bold text-base text-navy-900 dark:text-white">{item.name}</h4>
                       <p className="mt-1 text-xs font-semibold text-legalGold">
                         {item.service_type?.replaceAll('_', ' ')} • {item.district}
                       </p>
-                      <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 flex items-start gap-1">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400 mt-0.5" />
+                      <p className="mt-2 text-xs text-ink-muted dark:text-ink-subtle flex items-start gap-1">
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-ink-subtle mt-0.5" />
                         <span>{item.address}</span>
                       </p>
                       {item.phone && (
-                        <a href={`tel:${item.phone}`} className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-white bg-navy-800 px-3 py-1.5 rounded-lg hover:bg-legalGold hover:text-navy-950 transition-colors">
+                        <a href={`tel:${item.phone}`} className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-white bg-navy-800 px-3 py-1.5 rounded-lg hover:bg-ink hover:text-paper transition-colors">
                           <Phone className="h-3.5 w-3.5" /> Call: {item.phone}
                         </a>
                       )}

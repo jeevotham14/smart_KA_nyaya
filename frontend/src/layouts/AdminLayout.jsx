@@ -3,7 +3,7 @@ import AdminHeader from '../components/AdminHeader.jsx';
 
 export default function AdminLayout() {
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-paper text-ink flex flex-col">
       <AdminHeader />
       <main className="flex-1">
         <Outlet />

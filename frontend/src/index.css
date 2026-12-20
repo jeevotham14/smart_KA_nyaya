@@ -1,22 +1,36 @@
 /* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color: #172033;
-  background: #f7f9fc;
+  color: #1A1916;
+  background: #FAF9F6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --transition-base: 0.18s ease;
+  --glass-bg: #FFFFFF;
+  --glass-border: #E6E2D9;
+  --glass-shadow: none;
+  --radius-card: 12px;
+  --radius-lg: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF9F6;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family: Inter, Segoe UI, Arial, sans-serif;
+  background-color: #FAF9F6;
+  color: #1A1916;
+  font-family: Inter, 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -24,18 +38,16 @@ a {
   text-decoration: none;
 }
 
-.court-visual {
-  background:
-    linear-gradient(135deg, rgba(5, 28, 51, 0.86), rgba(9, 40, 70, 0.74)),
-    radial-gradient(circle at 18% 18%, rgba(196, 154, 58, 0.35), transparent 30%),
-    linear-gradient(150deg, #173a5c 0%, #081f37 58%, #f7f2df 58%, #f7f2df 100%);
+/* Restrained editorial focus indicator */
+*:focus-visible {
+  outline: 2px solid #6B5B45;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-.court-columns {
-  background-image:
-    linear-gradient(90deg, rgba(255,255,255,0.18) 0 10px, transparent 10px 42px),
-    linear-gradient(180deg, transparent 0 58%, rgba(255,255,255,0.16) 58% 61%, transparent 61%);
-  background-size: 52px 100%, 100% 100%;
+/* Clean minimalist form elements */
+input, textarea, select {
+  color: #1A1916;
 }
 
 .timeline-line::before {
@@ -44,117 +56,129 @@ a {
   left: 11px;
   top: 28px;
   bottom: -20px;
-  width: 2px;
-  background: #d6e0ea;
+  width: 1px;
+  background: #DCD6CA;
 }
 
-/* ── Smart Karnataka Nyaya V2.0 Design System ──────────────────────── */
-
-
-
-/* Design System Custom Properties */
-:root {
-  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.18);
-  --glass-shadow: 0 8px 32px rgba(5, 28, 51, 0.08);
-  --radius-card: 20px;
-  --radius-lg: 24px;
+/* ── Legacy class aliases mapped to flat warm-paper editorial design ── */
+.court-visual {
+  background: #F3F0EA;
+  border: 1px solid #E6E2D9;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+.court-columns {
+  background-image: none;
 }
 
-/* Premium focus styles */
-*:focus-visible {
-  outline: 2px solid #c49a3a;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* ── Glass Card ── */
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
+.glass-card,
+.glass-panel {
+  background: #FFFFFF;
+  border: 1px solid #E6E2D9;
   border-radius: var(--radius-card);
-  box-shadow: var(--glass-shadow);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: border-color var(--transition-base), background-color var(--transition-base);
 }
 
 .glass-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(5, 28, 51, 0.15);
+  border-color: #C4BCB0;
+  transform: none;
+  box-shadow: none;
 }
 
-/* ── Premium Button ── */
+.card-premium {
+  border-radius: var(--radius-card);
+  background: #FFFFFF;
+  border: 1px solid #E6E2D9;
+  box-shadow: none;
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.card-premium:hover {
+  border-color: #C4BCB0;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ── Minimalist Hero Band (flat warm paper, hairline divider) ── */
+.hero-gradient-bg {
+  background: #FAF9F6;
+  border-bottom: 1px solid #E6E2D9;
+  animation: none;
+}
+
+/* ── Header surface ── */
+.header-glass {
+  background: rgba(250, 249, 246, 0.96) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ── Minimalist Buttons ── */
 .premium-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 2rem;
-  border-radius: 980px;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  letter-spacing: -0.01em;
-  transition: all var(--transition-base);
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: -0.005em;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
   cursor: pointer;
-  border: none;
-  position: relative;
-  overflow: hidden;
+  border: 1px solid transparent;
 }
 
 .premium-btn-primary {
-  background: #092846;
-  color: #ffffff;
+  background: #1A1916;
+  color: #FAF9F6;
 }
 
 .premium-btn-primary:hover {
-  background: #11375b;
-  transform: scale(1.02);
-  box-shadow: 0 8px 25px rgba(9, 40, 70, 0.35);
+  background: #2E2C27;
+  transform: none;
+  box-shadow: none;
 }
 
 .premium-btn-secondary {
   background: transparent;
-  color: #092846;
-  border: 1.5px solid rgba(9, 40, 70, 0.2);
+  color: #1A1916;
+  border: 1px solid #D4CEC2;
 }
 
 .premium-btn-secondary:hover {
-  border-color: #c49a3a;
-  color: #c49a3a;
-  transform: scale(1.02);
+  background: #F3F0EA;
+  border-color: #B8B0A2;
+  color: #1A1916;
+  transform: none;
 }
 
 .premium-btn-gold {
-  background: linear-gradient(135deg, #c49a3a, #d4aa4a);
-  color: #051c33;
+  background: #1A1916;
+  color: #FAF9F6;
 }
 
 .premium-btn-gold:hover {
-  transform: scale(1.02);
-  box-shadow: 0 8px 25px rgba(196, 154, 58, 0.4);
+  background: #2E2C27;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ── Skeleton Loader ── */
 .skeleton {
-  background: linear-gradient(90deg, #edf3f8 25%, #d8e7f1 50%, #edf3f8 75%);
+  background: linear-gradient(90deg, #F3F0EA 25%, #E8E3D9 50%, #F3F0EA 75%);
   background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
-  border-radius: 8px;
+  animation: shimmer 1.8s linear infinite;
+  border-radius: 6px;
 }
 
-/* ── Section Fade Animation ── */
+/* ── Subtle Section Reveal ── */
 .section-fade {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
 }
 
 .section-fade.visible {
@@ -162,49 +186,22 @@ html {
   transform: translateY(0);
 }
 
-/* ── Hero gradient animation ── */
-@keyframes hero-gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.hero-gradient-bg {
-  background: linear-gradient(-45deg, #051c33, #092846, #11375b, #1f5175, #092846);
-  background-size: 400% 400%;
-  animation: hero-gradient 15s ease infinite;
-}
-
-/* ── Animated counter ── */
 .animate-counter {
-  animation: counter 0.4s ease-out forwards;
+  animation: counter 0.3s ease-out forwards;
 }
 
-/* ── Premium card styles ── */
-.card-premium {
-  border-radius: var(--radius-card);
-  background: #ffffff;
-  border: 1px solid rgba(5, 28, 51, 0.06);
-  box-shadow: 0 2px 15px rgba(5, 28, 51, 0.06);
-  transition: all var(--transition-base);
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
-
-.card-premium:hover {
-  border-color: rgba(196, 154, 58, 0.2);
-  box-shadow: 0 20px 60px rgba(5, 28, 51, 0.12);
-  transform: translateY(-2px);
+::-webkit-scrollbar-track {
+  background: #FAF9F6;
 }
-
-/* ── Glassmorphism header on scroll ── */
-.header-glass {
-  background: rgba(5, 28, 51, 0.85) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+::-webkit-scrollbar-thumb {
+  background: #D4CEC2;
+  border-radius: 4px;
 }
-
-/* ── Dark mode variables ── */
-.dark {
-  --glass-bg: rgba(5, 28, 51, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B0A2;
 }

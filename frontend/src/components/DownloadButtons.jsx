@@ -8,7 +8,7 @@ export default function DownloadButtons({ onPrint, onDownloadPdf, onDownloadDocx
     <div className="flex gap-2">
       {onSave && (
         <button
-          className="inline-flex h-10 px-3 items-center justify-center rounded-sm border border-slate-300 text-navy-800 hover:bg-slate-50 transition-colors"
+          className="inline-flex h-10 px-3 items-center justify-center rounded-sm border border-line-strong text-navy-800 hover:bg-paper transition-colors"
           onClick={onSave}
           title={t('docGen.saveDraft') || "Save Draft"}
           type="button"
@@ -18,7 +18,7 @@ export default function DownloadButtons({ onPrint, onDownloadPdf, onDownloadDocx
         </button>
       )}
       <button
-        className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-slate-300 text-navy-800 hover:bg-slate-50 transition-colors"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-line-strong text-navy-800 hover:bg-paper transition-colors"
         onClick={onPrint}
         title={t('docGen.printPlaceholder') || "Print"}
         type="button"
@@ -26,7 +26,7 @@ export default function DownloadButtons({ onPrint, onDownloadPdf, onDownloadDocx
         <Printer className="h-4 w-4" aria-hidden="true" />
       </button>
       <button
-        className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-legalGold text-navy-900 hover:bg-legalGold/90 transition-colors"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-ink text-paper hover:bg-legalGold/90 transition-colors"
         onClick={onDownloadPdf}
         title="Download PDF"
         type="button"

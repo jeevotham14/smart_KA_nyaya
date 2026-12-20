@@ -273,12 +273,15 @@ class TTSRequest(BaseModel):
 @router.post("/tts")
 async def text_to_speech(payload: TTSRequest):
     """Convert text to speech using Sarvam AI API."""
+    from fastapi import HTTPException
     import httpx
     from app.core.config import get_settings
     settings = get_settings()
+    if not settings.sarvam_api_key:
+        raise HTTPException(status_code=503, detail="Sarvam AI API key is not configured")
     url = "https://api.sarvam.ai/text-to-speech"
     headers = {
-        "api-subscription-key": settings.sarvam_api_key or "sk_dn271vgk_7oau1Ae1w3KFQ33Zt1HzQnpY",
+        "api-subscription-key": settings.sarvam_api_key,
         "Content-Type": "application/json"
     }
     target_lang = payload.target_language_code
@@ -326,7 +329,9 @@ async def speech_to_text(
     from app.core.config import get_settings
 
     settings = get_settings()
-    sarvam_key = settings.sarvam_api_key or "sk_dn271vgk_7oau1Ae1w3KFQ33Zt1HzQnpY"
+    if not settings.sarvam_api_key:
+        raise HTTPException(status_code=503, detail="Sarvam AI API key is not configured")
+    sarvam_key = settings.sarvam_api_key
 
     lang_map = {
         "kannada": "kn-IN",

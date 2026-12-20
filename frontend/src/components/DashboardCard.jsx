@@ -1,20 +1,20 @@
 const toneClasses = {
-  navy: 'bg-navy-50 text-navy-800',
-  red: 'bg-red-50 text-alertRed',
-  gold: 'bg-amber-50 text-amber-700',
-  green: 'bg-emerald-50 text-aidGreen',
+  navy: 'bg-paper-alt text-ink border-line',
+  red: 'bg-[#FAF3F2] text-alertRed border-[#E5CECB]',
+  gold: 'bg-paper-alt text-stoneAccent border-line',
+  green: 'bg-[#F1F6F3] text-aidGreen border-[#CEE0D5]',
 };
 
 export default function DashboardCard({ label, value, icon: Icon, tone = 'navy' }) {
   return (
-    <article className="rounded-md border border-slate-200 bg-white p-5 shadow-sm">
+    <article className="rounded-xl border border-line bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-slate-500">{label}</p>
-          <p className="mt-2 text-3xl font-bold text-navy-900">{value}</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-ink-subtle">{label}</p>
+          <p className="mt-2 font-serif text-3xl font-medium text-ink">{value}</p>
         </div>
-        <span className={`rounded-sm p-3 ${toneClasses[tone] || toneClasses.navy}`}>
-          <Icon className="h-6 w-6" aria-hidden="true" />
+        <span className={`rounded-lg border p-2.5 ${toneClasses[tone] || toneClasses.navy}`}>
+          <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
       </div>
     </article>

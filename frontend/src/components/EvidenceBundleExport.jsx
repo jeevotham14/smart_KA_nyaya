@@ -12,14 +12,14 @@ export default function EvidenceBundleExport({ onExport, isGenerating }) {
             </svg>
             Evidence Bundle
           </h3>
-          <p className="text-sm text-slate-600 max-w-2xl">
+          <p className="text-sm text-ink-muted max-w-2xl">
             Generate a court-ready indexed bundle of all uploaded evidence. The system automatically paginates, categorizes, and creates an interactive index sheet for easy navigation during hearings.
           </p>
         </div>
         <button
           onClick={onExport}
           disabled={isGenerating}
-          className="premium-btn premium-btn-gold whitespace-nowrap shadow-lg shadow-[#c49a3a]/20 shrink-0"
+          className="premium-btn premium-btn-gold whitespace-nowrap shadow-[#c49a3a]/20 shrink-0"
         >
           {isGenerating ? (
             <>

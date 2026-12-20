@@ -1,10 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Scale, LogOut, Shield } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { LogOut, Shield } from 'lucide-react';
 import { authApi } from '../services/api.js';
 
 export default function AdminHeader() {
-  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -13,26 +11,26 @@ export default function AdminHeader() {
   };
 
   return (
-    <header className="relative z-50 bg-slate-900 text-white shadow-md border-b border-slate-800">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/admin" className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-legalGold">
-            <Shield className="h-5 w-5" />
+    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-sm text-ink">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link to="/admin" className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink">
+            <Shield className="h-4 w-4" />
           </span>
-          <div>
-            <span className="block font-serif text-lg font-bold leading-tight">Smart Karnataka Nyaya</span>
-            <span className="block text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Admin Workspace</span>
+          <div className="flex items-baseline gap-2">
+            <span className="font-serif text-lg font-medium tracking-tight text-ink">Smart Karnataka Nyaya</span>
+            <span className="text-xs text-ink-subtle">Admin</span>
           </div>
         </Link>
 
-        <div className="flex items-center gap-4">
-          <span className="rounded bg-slate-700 border border-slate-600 px-2.5 py-1 text-xs uppercase font-black text-amber-400">
-            ADMIN
+        <div className="flex items-center gap-3">
+          <span className="rounded-md border border-line bg-paper-alt px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-ink-muted">
+            Admin
           </span>
 
           <button
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-red-950/40 hover:text-alertRed hover:border-red-800 transition-all"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-alertRed"
             type="button"
           >
             <LogOut className="h-3.5 w-3.5" />

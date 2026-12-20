@@ -1,13 +1,14 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from datetime import datetime
 
 from app.api.deps import audit
+from app.core.config import get_settings
 from app.db.session import get_db
 from app.models.domain import GeneratedDocument, DocumentDraft
 from app.schemas import DocumentGenerateRequest, GeneratedDocumentRead
@@ -16,6 +17,13 @@ from app.services.llm_router import get_llm_router, TaskType
 from app.services.doc_export import generate_pdf_buffer, generate_docx_buffer
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
+
+ALLOWED_MULTIMODAL_MIME_TYPES = {
+    "application/pdf",
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+}
 
 
 @router.post("/generate", response_model=GeneratedDocumentRead)
@@ -66,6 +74,8 @@ class DocumentDraftCreate(BaseModel):
 
 
 class DocumentDraftRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     draft_id: UUID
     user_id: UUID | None = None
     doc_type: str
@@ -73,9 +83,6 @@ class DocumentDraftRead(BaseModel):
     content_text: str
     created_at: datetime
     updated_at: datetime
-
-    class Config:
-        from_attributes = True
 
 
 @router.post("/generate-pdf")
@@ -135,7 +142,7 @@ def classify_document(payload: ClassifyRequest):
     )
     
     result = llm_router.route(
-        TaskType.CHAT,
+        TaskType.CLASSIFICATION,
         [{"role": "user", "content": payload.description}],
         system_prompt=system_prompt,
     )
@@ -165,4 +172,68 @@ def classify_document(payload: ClassifyRequest):
             ],
             "resources": [{"id": "dlsa"}]
         }
+
+
+class DraftAndAuditRequest(BaseModel):
+    doc_type: str
+    facts: dict
+    language: str = "English"
+
+
+@router.post("/draft-and-audit")
+def draft_and_audit_document(payload: DraftAndAuditRequest):
+    """Two-model pipeline: Gemini drafts the full legal document, Groq audits it in JSON."""
+    llm_router = get_llm_router()
+    return llm_router.draft_and_audit(
+        doc_type=payload.doc_type,
+        facts=payload.facts,
+        language=payload.language,
+    )
+
+
+@router.post("/analyze-upload")
+async def analyze_uploaded_document(
+    file: UploadFile = File(...),
+    prompt: str = Form(""),
+    language: str = Form("English"),
+):
+    """Analyze an uploaded PDF or image directly using Gemini native multimodal understanding."""
+    mime_type = (file.content_type or "").lower()
+    if mime_type not in ALLOWED_MULTIMODAL_MIME_TYPES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported file type '{mime_type}'. Allowed: PDF, JPEG, PNG, WEBP.",
+        )
+
+    settings = get_settings()
+    max_bytes = settings.max_document_size_mb * 1024 * 1024
+    file_bytes = await file.read()
+    if not file_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+    if len(file_bytes) > max_bytes:
+        raise HTTPException(
+            status_code=413,
+            detail=f"File exceeds maximum allowed size of {settings.max_document_size_mb} MB.",
+        )
+
+    llm_router = get_llm_router()
+    if not llm_router.gemini_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Gemini API key is not configured for multimodal document analysis.",
+        )
+
+    try:
+        return llm_router.analyze_document_bytes(
+            file_bytes=file_bytes,
+            mime_type=mime_type,
+            user_prompt=prompt or None,
+            language=language,
+        )
+    except RuntimeError as exc:
+        if "rate limit" in str(exc).lower():
+            raise HTTPException(status_code=429, detail=str(exc)) from exc
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Multimodal document analysis failed: {exc}") from exc
 

@@ -66,7 +66,7 @@ export default function UserDashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-surface">
         <Loader2 className="animate-spin text-legalGold h-12 w-12" />
-        <span className="ml-3 text-slate-500 font-semibold">Loading dashboard...</span>
+        <span className="ml-3 text-ink-subtle font-semibold">Loading dashboard...</span>
       </div>
     );
   }
@@ -86,7 +86,7 @@ export default function UserDashboard() {
                 .catch(() => setError(true))
                 .finally(() => setLoading(false));
             }}
-            className="mt-4 rounded-xl bg-legalGold px-4 py-2 text-sm font-bold text-navy-950 hover:bg-yellow-500 transition-colors"
+            className="mt-4 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-paper hover:bg-navy-800 transition-colors"
           >
             Retry
           </button>
@@ -110,24 +110,24 @@ export default function UserDashboard() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-legalGold">
               {role === "advocate" ? "Advocate Dashboard" : "Citizen Dashboard"}
             </p>
-            <h1 className="mt-2 font-display text-3xl font-extrabold text-navy-900 dark:text-white">
+            <h1 className="mt-2 font-display text-3xl font-semibold text-navy-900 dark:text-white">
               Welcome, {name}
             </h1>
-            <p className="mt-2 text-slate-500 dark:text-slate-400">{t("userDash.desc")}</p>
+            <p className="mt-2 text-ink-subtle dark:text-ink-subtle">{t("userDash.desc")}</p>
           </div>
         </AnimatedSection>
 
         <AnimatedSection delay={50}>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {cards.map((card) => (
-              <div key={card.label} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <div key={card.label} className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel transition-all duration-300 ">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-navy-50 dark:bg-navy-800">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-50 dark:bg-navy-800">
                     <card.icon className="h-5 w-5 text-legalGold" />
                   </div>
-                  <span className="text-2xl font-extrabold text-navy-900 dark:text-white">{card.value}</span>
+                  <span className="text-2xl font-semibold text-navy-900 dark:text-white">{card.value}</span>
                 </div>
-                <p className="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-400">{card.label}</p>
+                <p className="mt-3 text-sm font-semibold text-ink-muted dark:text-ink-subtle">{card.label}</p>
               </div>
             ))}
           </div>
@@ -141,16 +141,16 @@ export default function UserDashboard() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-4 shadow-sm glass-panel group flex items-center gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-4 shadow-sm glass-panel group flex items-center gap-3 transition-all duration-300 "
                 >
-                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-50 dark:bg-navy-800 transition-colors group-hover:bg-navy-50 dark:group-hover:bg-navy-700 ${link.color}`}>
+                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-paper dark:bg-navy-800 transition-colors group-hover:bg-navy-50 dark:group-hover:bg-navy-700 ${link.color}`}>
                     <link.icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-navy-900 dark:text-white">{link.label}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{link.desc}</p>
+                    <p className="text-xs text-ink-subtle dark:text-ink-subtle truncate">{link.desc}</p>
                   </div>
-                  <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-300 dark:text-slate-600 group-hover:text-legalGold transition-colors" />
+                  <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-300 dark:text-ink-muted group-hover:text-legalGold transition-colors" />
                 </Link>
               ))}
             </div>
@@ -158,28 +158,28 @@ export default function UserDashboard() {
         </AnimatedSection>
 
         <AnimatedSection delay={150}>
-          <div className="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
+          <div className="mt-8 rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
             <h3 className="font-display text-lg font-bold text-navy-900 dark:text-white mb-4">
               {t("userDash.recentActivity")}
             </h3>
             {!data?.recent_activity || data.recent_activity.length === 0 ? (
-              <p className="text-slate-500">No recent activity yet.</p>
+              <p className="text-ink-subtle">No recent activity yet.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800">
-                      <th className="pb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Type</th>
-                      <th className="pb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Subject</th>
-                      <th className="pb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Date</th>
+                    <tr className="border-b border-line dark:border-slate-800">
+                      <th className="pb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle dark:text-ink-subtle">Type</th>
+                      <th className="pb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle dark:text-ink-subtle">Subject</th>
+                      <th className="pb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle dark:text-ink-subtle">Date</th>
                     </tr>
                   </thead>
                   <tbody>
                     {data.recent_activity.map((act, i) => (
-                      <tr key={i} className="border-b border-slate-100 dark:border-slate-800/50 last:border-0">
+                      <tr key={i} className="border-b border-line dark:border-slate-800/50 last:border-0">
                         <td className="py-3 font-semibold text-navy-900 dark:text-white">{act.type}</td>
-                        <td className="py-3 text-slate-600 dark:text-slate-400">{act.subject}</td>
-                        <td className="py-3 text-slate-500 dark:text-slate-400">{act.date}</td>
+                        <td className="py-3 text-ink-muted dark:text-ink-subtle">{act.subject}</td>
+                        <td className="py-3 text-ink-subtle dark:text-ink-subtle">{act.date}</td>
                       </tr>
                     ))}
                   </tbody>

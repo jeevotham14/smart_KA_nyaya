@@ -4,12 +4,12 @@ export default function IntakeSummary({ steps, answers, onEdit, onSubmit, loadin
   return (
     <div className="animate-fade-in">
       <div className="mb-6 flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-aidGreen/10">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-aidGreen/10">
           <CheckCircle2 className="h-6 w-6 text-aidGreen" />
         </div>
         <div>
           <h3 className="font-display text-lg font-bold text-navy-900">Review Your Information</h3>
-          <p className="text-sm text-slate-500">Please verify the details before generating your legal guidance.</p>
+          <p className="text-sm text-ink-subtle">Please verify the details before generating your legal guidance.</p>
         </div>
       </div>
 
@@ -21,10 +21,10 @@ export default function IntakeSummary({ steps, answers, onEdit, onSubmit, loadin
           return (
             <div
               key={step.id}
-              className="flex items-start justify-between rounded-2xl border border-slate-100 bg-white p-4"
+              className="flex items-start justify-between rounded-xl border border-line bg-white p-4"
             >
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   {step.question.replace(/\?$/, '')}
                 </p>
                 <p className="mt-1 text-sm font-medium text-navy-900 break-words">{displayVal}</p>
@@ -32,7 +32,7 @@ export default function IntakeSummary({ steps, answers, onEdit, onSubmit, loadin
               <button
                 type="button"
                 onClick={() => onEdit(step.id)}
-                className="ml-3 shrink-0 rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-50 hover:text-legalGold"
+                className="ml-3 shrink-0 rounded-xl p-2 text-ink-subtle transition-colors hover:bg-paper hover:text-legalGold"
                 title="Edit this answer"
               >
                 <Edit3 className="h-4 w-4" />

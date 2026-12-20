@@ -59,17 +59,17 @@ function DocumentList({ caseId, refreshTrigger, externalDocs }) {
       .finally(() => setLoading(false));
   }, [caseId, refreshTrigger, externalDocs]);
 
-  if (loading) return <p className="text-xs text-slate-400 py-2">{isKn ? 'ದಾಖಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…' : 'Loading documents…'}</p>;
-  if (docs.length === 0) return <p className="text-xs text-slate-400 py-2">{isKn ? 'ಇನ್ನೂ ಯಾವುದೇ ದಾಖಲೆಗಳು ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ.' : 'No documents uploaded yet.'}</p>;
+  if (loading) return <p className="text-xs text-ink-subtle py-2">{isKn ? 'ದಾಖಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…' : 'Loading documents…'}</p>;
+  if (docs.length === 0) return <p className="text-xs text-ink-subtle py-2">{isKn ? 'ಇನ್ನೂ ಯಾವುದೇ ದಾಖಲೆಗಳು ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ.' : 'No documents uploaded yet.'}</p>;
 
   return (
     <div className="grid gap-1.5">
       {docs.map((doc, i) => (
-        <div key={doc.id || i} className="flex items-center gap-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-950 px-3 py-2">
+        <div key={doc.id || i} className="flex items-center gap-2 rounded border border-line dark:border-slate-800 bg-paper dark:bg-navy-950 px-3 py-2">
           <FileText className="h-4 w-4 shrink-0 text-legalGold" />
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold text-navy-900 dark:text-white">{doc.filename || doc.name || 'Document'}</p>
-            <p className="text-xs text-slate-400">{doc.size_kb ? `${doc.size_kb} KB` : (doc.uploaded_at || 'Uploaded')}</p>
+            <p className="text-xs text-ink-subtle">{doc.size_kb ? `${doc.size_kb} KB` : (doc.uploaded_at || 'Uploaded')}</p>
           </div>
           <ShieldCheck className="ml-auto h-4 w-4 shrink-0 text-aidGreen" title="Verified upload" />
         </div>
@@ -119,18 +119,18 @@ function UploadForm({ caseId, onUploadSuccess }) {
   };
 
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-950 p-4">
+    <div className="rounded-xl border border-dashed border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-950 p-4">
       <p className="text-xs font-bold text-navy-900 dark:text-white mb-2 flex items-center gap-1.5">
         <Paperclip className="h-3.5 w-3.5 text-legalGold" /> {isKn ? 'ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ' : 'Attach Supporting Document'}
       </p>
       <div
         onClick={() => fileInputRef.current?.click()}
-        className="cursor-pointer flex flex-col items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-4 text-center hover:border-legalGold transition-colors"
+        className="cursor-pointer flex flex-col items-center justify-center rounded-lg border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-4 text-center hover:border-legalGold transition-colors"
       >
-        <Upload className="h-5 w-5 text-slate-400" />
+        <Upload className="h-5 w-5 text-ink-subtle" />
         {file
           ? <p className="mt-1.5 text-sm font-semibold text-navy-900 dark:text-white">{file.name} ({(file.size / 1024).toFixed(1)} KB)</p>
-          : <p className="mt-1.5 text-xs text-slate-500">{isKn ? 'ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಲು ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ (PDF, Image)' : 'Click or drag & drop a file here'}</p>
+          : <p className="mt-1.5 text-xs text-ink-subtle">{isKn ? 'ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಲು ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ (PDF, Image)' : 'Click or drag & drop a file here'}</p>
         }
         <input ref={fileInputRef} type="file" accept={ACCEPTED} className="hidden" onChange={handleFile} />
       </div>
@@ -162,9 +162,9 @@ export default function CaseDetailPanel({
   // ── STATE 1: LOADING ──
   if (loading) {
     return (
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-8 text-center shadow-sm glass-panel">
+      <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-8 text-center shadow-sm glass-panel">
         <Loader2 className="mx-auto h-8 w-8 animate-spin text-legalGold" />
-        <p className="mt-3 text-sm font-semibold text-slate-500">
+        <p className="mt-3 text-sm font-semibold text-ink-subtle">
           {isKn ? 'ಪ್ರಕರಣದ ವಿವರಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...' : 'Loading case details...'}
         </p>
       </div>
@@ -174,12 +174,12 @@ export default function CaseDetailPanel({
   // ── STATE 2: ERROR ──
   if (error) {
     return (
-      <div className="rounded-2xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/20 p-6 text-center shadow-sm">
+      <div className=" rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/20 p-6 text-center shadow-sm">
         <AlertCircle className="mx-auto h-8 w-8 text-alertRed" />
         <p className="mt-2 text-base font-bold text-alertRed">
           {isKn ? 'ಪ್ರಕರಣದ ವಿವರಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.' : 'Unable to load case details.'}
         </p>
-        {typeof error === 'string' && <p className="mt-1 text-xs text-slate-500">{error}</p>}
+        {typeof error === 'string' && <p className="mt-1 text-xs text-ink-subtle">{error}</p>}
         {onRetry && (
           <button
             onClick={onRetry}
@@ -195,12 +195,12 @@ export default function CaseDetailPanel({
   // ── STATE 3: NO CASE SELECTED ──
   if (!caseData) {
     return (
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-8 text-center shadow-sm glass-panel">
+      <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-8 text-center shadow-sm glass-panel">
         <Scale className="mx-auto h-10 w-10 text-legalGold" />
         <p className="mt-3 text-base font-bold text-navy-900 dark:text-white">
           {isKn ? 'ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಲು ಪ್ರಕರಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ.' : 'Select a case to view details.'}
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-ink-subtle">
           {isKn
             ? 'ಪ್ರಕರಣದ ಸ್ಥಿತಿ ಮತ್ತು ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಪ್ರಕರಣ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.'
             : 'Enter a case number or FIR number above to view its detailed status.'}
@@ -255,8 +255,7 @@ export default function CaseDetailPanel({
   return (
     <div className="grid gap-4">
       {/* ── Case Header Card ── */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 overflow-hidden shadow-sm glass-panel">
-        <div className="h-1.5 w-full bg-gradient-to-r from-navy-800 via-legalGold to-aidGreen" />
+      <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 overflow-hidden shadow-sm glass-panel">
         <div className="p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -268,11 +267,11 @@ export default function CaseDetailPanel({
                   <MapPin className="h-3 w-3" /> {districtDisplay}
                 </span>
               </div>
-              <p className="mt-1 font-mono text-2xl font-black tracking-widest text-navy-900 dark:text-white">
+              <p className="mt-1 font-mono text-2xl font-semibold tracking-widest text-navy-900 dark:text-white">
                 {caseNumber}
               </p>
               {courtType && (
-                <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300">
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-muted dark:text-slate-300">
                   <Gavel className="h-3.5 w-3.5 text-legalGold" />
                   {courtType}
                 </p>
@@ -283,7 +282,7 @@ export default function CaseDetailPanel({
                 status === 'resolved'     ? 'bg-emerald-100 text-aidGreen' :
                 status === 'routed'       ? 'bg-blue-100 text-blue-700'   :
                 status === 'under_review' ? 'bg-amber-100 text-amber-700' :
-                'bg-slate-100 text-slate-600'
+                'bg-paper-alt text-ink-muted'
               }`}>
                 {isKn
                   ? (STATUS_STEPS.find((s) => s.key === status)?.labelKn || status)
@@ -298,23 +297,23 @@ export default function CaseDetailPanel({
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 dark:border-slate-800 pt-4 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line dark:border-slate-800 pt-4 sm:grid-cols-4">
             <div>
-              <p className="text-xs text-slate-400">{isKn ? 'ಜಿಲ್ಲೆ (District)' : 'District'}</p>
+              <p className="text-xs text-ink-subtle">{isKn ? 'ಜಿಲ್ಲೆ (District)' : 'District'}</p>
               <p className="mt-0.5 text-sm font-semibold text-navy-900 dark:text-white">{districtDisplay}</p>
             </div>
             <div>
-              <p className="text-xs text-slate-400">{isKn ? 'ಸಲ್ಲಿಸಿದ ದಿನಾಂಕ' : 'Filing Date'}</p>
+              <p className="text-xs text-ink-subtle">{isKn ? 'ಸಲ್ಲಿಸಿದ ದಿನಾಂಕ' : 'Filing Date'}</p>
               <p className="mt-0.5 text-sm font-semibold text-navy-900 dark:text-white">{formatDate(createdDate)}</p>
             </div>
             <div>
-              <p className="text-xs text-slate-400">{isKn ? 'ಮುಂದಿನ ವಿಚಾರಣೆ' : 'Next Hearing'}</p>
+              <p className="text-xs text-ink-subtle">{isKn ? 'ಮುಂದಿನ ವಿಚಾರಣೆ' : 'Next Hearing'}</p>
               <p className="mt-0.5 text-sm font-semibold text-navy-900 dark:text-white">
                 {status === 'resolved' ? (isKn ? 'ಪ್ರಕರಣ ಮುಕ್ತಾಯಗೊಂಡಿದೆ' : 'Case Closed') : formatDate(nextHearing)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-slate-400">{isKn ? 'ಅಂದಾಜು ಅವಧಿ' : 'Est. Duration'}</p>
+              <p className="text-xs text-ink-subtle">{isKn ? 'ಅಂದಾಜು ಅವಧಿ' : 'Est. Duration'}</p>
               <p className="mt-0.5 text-sm font-semibold text-navy-900 dark:text-white">
                 {caseData.estimated_duration_days || '—'} {isKn ? 'ದಿನಗಳು' : 'days'}
               </p>
@@ -325,35 +324,35 @@ export default function CaseDetailPanel({
 
       {/* ── Parties and Timeline ── */}
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
           <p className="flex items-center gap-2 text-sm font-bold text-navy-900 dark:text-white">
             <User className="h-4 w-4 text-legalGold" /> {isKn ? 'ಪಕ್ಷಗಳ ವಿವರಗಳು (Parties)' : 'Party Details'}
           </p>
           <div className="mt-3 grid gap-3">
-            <div className="rounded bg-slate-50 dark:bg-navy-950 p-3">
+            <div className="rounded bg-paper dark:bg-navy-950 p-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-legalGold">
                 {isKn ? 'ಅರ್ಜಿದಾರರು / ಫಿರ್ಯಾದಿ' : 'Petitioner'}
               </p>
               <p className="mt-0.5 text-sm font-bold text-navy-900 dark:text-white">{petitioner}</p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-ink-subtle">
                 {isKn ? 'ಮೂಲಕ: ಸ್ವತಃ / ಉಚಿತ ಕಾನೂನು ನೆರವು' : 'Through: Self / Legal Aid'}
               </p>
             </div>
-            <div className="rounded bg-slate-50 dark:bg-navy-950 p-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <div className="rounded bg-paper dark:bg-navy-950 p-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 {isKn ? 'ಎದುರು ಪಕ್ಷ / ಪ್ರತಿವಾದಿ' : 'Respondent'}
               </p>
               <p className="mt-0.5 text-sm font-bold text-navy-900 dark:text-white">
                 {isKn ? 'ಕರ್ನಾಟಕ ಸರ್ಕಾರ' : 'State of Karnataka'}
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-ink-subtle">
                 {isKn ? 'ಪ್ರತಿನಿಧಿ: ಸರ್ಕಾರಿ ಅಭಿಯೋಜಕರು / ವಕೀಲರು' : 'Represented by: Government Pleader'}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel h-full">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel h-full">
           <p className="flex items-center gap-2 text-sm font-bold text-navy-900 dark:text-white">
             <Scale className="h-4 w-4 text-legalGold" /> {isKn ? 'ಪ್ರಕರಣದ ಹಂತಗಳ ಟೈಮ್‌ಲೈನ್' : 'Detailed Case Timeline'}
           </p>
@@ -364,14 +363,14 @@ export default function CaseDetailPanel({
       </div>
 
       {/* ── Hearing History ── */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
+      <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
         <p className="flex items-center gap-2 text-sm font-bold text-navy-900 dark:text-white">
           <Calendar className="h-4 w-4 text-legalGold" /> {isKn ? 'ವಿಚಾರಣೆ ಇತಿಹಾಸ (Hearing History)' : 'Hearing History'}
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-100 dark:border-slate-800 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <tr className="border-b border-line dark:border-slate-800 text-left text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                 <th className="pb-2 pr-4">{isKn ? 'ದಿನಾಂಕ' : 'Date'}</th>
                 <th className="pb-2 pr-4">{isKn ? 'ಉದ್ದೇಶ / ವಿಷಯ' : 'Purpose'}</th>
                 <th className="pb-2">{isKn ? 'ಫಲಿತಾಂಶ / ಆದೇಶ' : 'Result / Order'}</th>
@@ -381,9 +380,9 @@ export default function CaseDetailPanel({
               {hearingHistory.map((row, i) => (
                 <tr key={i} className="border-b border-slate-50 dark:border-slate-800/50 last:border-0">
                   <td className="py-2 pr-4 font-mono text-xs text-navy-900 dark:text-white whitespace-nowrap">{row.date}</td>
-                  <td className="py-2 pr-4 text-xs text-slate-700 dark:text-slate-300">{row.purpose}</td>
+                  <td className="py-2 pr-4 text-xs text-ink dark:text-slate-300">{row.purpose}</td>
                   <td className="py-2">
-                    <span className="rounded bg-slate-100 dark:bg-navy-800 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300">{row.result}</span>
+                    <span className="rounded bg-paper-alt dark:bg-navy-800 px-2 py-0.5 text-xs font-semibold text-ink-muted dark:text-slate-300">{row.result}</span>
                   </td>
                 </tr>
               ))}
@@ -394,13 +393,13 @@ export default function CaseDetailPanel({
 
       {/* ── Optional Tasks and Notes if provided ── */}
       {tasks.length > 0 && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
           <p className="text-sm font-bold text-navy-900 dark:text-white mb-3">Tasks</p>
           <div className="grid gap-2">
             {tasks.map((task, i) => (
               <div key={task.id || i} className="flex items-center gap-2 text-xs">
                 <CheckCircle2 className="h-4 w-4 text-aidGreen" />
-                <span className="text-slate-800 dark:text-slate-200">{task.title || task.description || 'Task'}</span>
+                <span className="text-ink dark:text-slate-200">{task.title || task.description || 'Task'}</span>
               </div>
             ))}
           </div>
@@ -408,13 +407,13 @@ export default function CaseDetailPanel({
       )}
 
       {notes.length > 0 && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
           <p className="text-sm font-bold text-navy-900 dark:text-white mb-3">Case Notes</p>
           <div className="grid gap-2">
             {notes.map((note, i) => (
-              <div key={note.id || i} className="rounded bg-slate-50 dark:bg-navy-950 p-3 text-xs">
-                <p className="text-slate-700 dark:text-slate-300">{note.content || note.text}</p>
-                {note.created_at && <span className="text-[10px] text-slate-400">{note.created_at}</span>}
+              <div key={note.id || i} className="rounded bg-paper dark:bg-navy-950 p-3 text-xs">
+                <p className="text-ink dark:text-slate-300">{note.content || note.text}</p>
+                {note.created_at && <span className="text-[10px] text-ink-subtle">{note.created_at}</span>}
               </div>
             ))}
           </div>
@@ -423,13 +422,13 @@ export default function CaseDetailPanel({
 
       {/* ── Documents & Upload ── */}
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
           <p className="text-sm font-bold text-navy-900 dark:text-white mb-3">
             {isKn ? 'ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಪ್ರಕರಣದ ದಾಖಲೆಗಳು' : 'Uploaded Case Documents'}
           </p>
           <DocumentList caseId={caseNumber} refreshTrigger={docRefresh} externalDocs={documents} />
         </div>
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
           <UploadForm caseId={caseNumber} onUploadSuccess={() => setDocRefresh && setDocRefresh((r) => r + 1)} />
         </div>
       </div>

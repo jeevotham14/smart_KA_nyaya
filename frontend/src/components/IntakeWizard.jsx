@@ -55,7 +55,7 @@ export default function IntakeWizard({ category, steps, onSubmit, onBack, loadin
         <button
           type="button"
           onClick={handlePrev}
-          className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-navy-900"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-subtle transition-colors hover:text-navy-900"
         >
           <ChevronLeft className="h-4 w-4" />
           {currentStep === 0 && !showSummary ? 'Back to Categories' : 'Previous'}
@@ -64,14 +64,14 @@ export default function IntakeWizard({ category, steps, onSubmit, onBack, loadin
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-legalGold">{category.label}</p>
-            <h2 className="mt-1 font-display text-2xl font-extrabold text-navy-900">
+            <h2 className="mt-1 font-display text-2xl font-semibold text-navy-900">
               {showSummary ? 'Review & Submit' : `Step ${currentStep + 1} of ${totalSteps}`}
             </h2>
           </div>
         </div>
 
         {/* Progress bar */}
-        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-paper-alt">
           <div
             className="h-full rounded-full bg-gradient-to-r from-legalGold to-aidGreen transition-all duration-500"
             style={{ width: `${progress}%` }}

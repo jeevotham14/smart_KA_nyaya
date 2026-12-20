@@ -57,15 +57,15 @@ function SentenceManager({ draft, setDraft, isKn }) {
 
   return (
     <div className="flex-1 flex flex-col gap-3 overflow-y-auto max-h-[600px] pr-1 custom-scrollbar">
-      <div className="flex items-center justify-between bg-slate-100 dark:bg-navy-800/80 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700/60">
-        <span className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider flex items-center gap-2">
+      <div className="flex items-center justify-between bg-paper-alt dark:bg-navy-800/80 p-3.5 rounded-xl border border-line dark:border-slate-700/60">
+        <span className="text-xs font-bold text-ink dark:text-slate-200 uppercase tracking-wider flex items-center gap-2">
           <Sliders className="h-4 w-4 text-legalGold" />
           {isKn ? `ವಾಕ್ಯ & ಶರತ್ತು ನಿರ್ವಾಹಕ (${activeCount} ಶರತ್ತುಗಳು)` : `Sentence & Clause Manager (${activeCount} clauses)`}
         </span>
         <button
           type="button"
           onClick={() => setDraft(draft + '\n' + (isKn ? 'ಹೊಸ ಶರತ್ತು / ಹೇಳಿಕೆ.' : 'New clause / statement.'))}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-white dark:text-navy-900 bg-navy-800 dark:bg-legalGold hover:bg-navy-700 dark:hover:bg-yellow-500 px-3.5 py-1.5 rounded-lg transition-all shadow-sm"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-white dark:text-navy-900 bg-navy-800 dark:bg-ink hover:bg-navy-700 dark:hover:bg-navy-800 px-3.5 py-1.5 rounded-lg transition-all shadow-sm"
         >
           <Plus className="h-3.5 w-3.5" /> {isKn ? 'ವಾಕ್ಯ ಸೇರಿಸಿ' : 'Add Sentence'}
         </button>
@@ -74,13 +74,13 @@ function SentenceManager({ draft, setDraft, isKn }) {
       {lines.map((line, idx) => {
         if (!line.trim()) return null;
         return (
-          <div key={idx} className="group relative flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-950 p-3 shadow-sm hover:border-legalGold/60 transition-all">
+          <div key={idx} className="group relative flex items-center gap-2 rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-950 p-3 shadow-sm hover:border-legalGold/60 transition-all">
             <div className="flex-1">
               <input
                 type="text"
                 value={line}
                 onChange={(e) => updateLine(idx, e.target.value)}
-                className="w-full bg-transparent text-sm text-slate-800 dark:text-slate-200 outline-none focus:text-navy-900 dark:focus:text-white font-serif leading-relaxed"
+                className="w-full bg-transparent text-sm text-ink dark:text-slate-200 outline-none focus:text-navy-900 dark:focus:text-white font-serif leading-relaxed"
               />
             </div>
             <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity shrink-0">
@@ -89,7 +89,7 @@ function SentenceManager({ draft, setDraft, isKn }) {
                 onClick={() => moveLine(idx, -1)}
                 title="Move Up"
                 disabled={idx === 0}
-                className="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-navy-800 text-slate-400 hover:text-navy-900 dark:hover:text-white disabled:opacity-30"
+                className="p-1.5 rounded hover:bg-paper-alt dark:hover:bg-navy-800 text-ink-subtle hover:text-navy-900 dark:hover:text-white disabled:opacity-30"
               >
                 <ArrowUp className="h-3.5 w-3.5" />
               </button>
@@ -98,7 +98,7 @@ function SentenceManager({ draft, setDraft, isKn }) {
                 onClick={() => moveLine(idx, 1)}
                 title="Move Down"
                 disabled={idx === lines.length - 1}
-                className="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-navy-800 text-slate-400 hover:text-navy-900 dark:hover:text-white disabled:opacity-30"
+                className="p-1.5 rounded hover:bg-paper-alt dark:hover:bg-navy-800 text-ink-subtle hover:text-navy-900 dark:hover:text-white disabled:opacity-30"
               >
                 <ArrowDown className="h-3.5 w-3.5" />
               </button>
@@ -106,7 +106,7 @@ function SentenceManager({ draft, setDraft, isKn }) {
                 type="button"
                 onClick={() => addLineAfter(idx)}
                 title="Insert Sentence Below"
-                className="p-1.5 rounded hover:bg-slate-100 dark:hover:bg-navy-800 text-slate-400 hover:text-legalGold"
+                className="p-1.5 rounded hover:bg-paper-alt dark:hover:bg-navy-800 text-ink-subtle hover:text-legalGold"
               >
                 <PlusCircle className="h-3.5 w-3.5" />
               </button>
@@ -114,7 +114,7 @@ function SentenceManager({ draft, setDraft, isKn }) {
                 type="button"
                 onClick={() => removeLine(idx)}
                 title="Remove Sentence"
-                className="p-1.5 rounded hover:bg-red-50 dark:hover:bg-red-900/30 text-slate-400 hover:text-alertRed transition-colors"
+                className="p-1.5 rounded hover:bg-red-50 dark:hover:bg-red-900/30 text-ink-subtle hover:text-alertRed transition-colors"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -295,42 +295,28 @@ export default function DocumentGenerator() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-paper dark:bg-navy-950 text-ink dark:text-white transition-colors duration-300">
       
       {/* ── SECTION 1: HERO & SEARCH BAR ── */}
-      <section className="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-20 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-navy-900/60 backdrop-blur-xl">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-legalGold/10 rounded-full blur-[140px]" />
-          <div className="absolute top-10 -right-20 w-80 h-80 bg-blue-500/10 rounded-full blur-[100px]" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-legalGold/30 bg-legalGold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-legalGold shadow-sm">
-              <Sparkles className="h-3.5 w-3.5" /> {isKn ? 'AI ಶಾಸನಬದ್ಧ ಕಾನೂನು ದಾಖಲೆ ಸ್ಟುಡಿಯೋ' : 'AI Legal Document Studio'}
+      <section className="border-b border-line bg-paper pt-12 pb-14 md:pt-16 md:pb-16">
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-subtle">
+              <Sparkles className="h-3.5 w-3.5" /> {isKn ? 'AI ಶಾಸನಬದ್ಧ ಕಾನೂನು ದಾಖಲೆ ಸ್ಟುಡಿಯೋ' : 'Legal Document Studio'}
             </span>
-            <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-navy-900 dark:text-white sm:text-5xl md:text-6xl">
+            <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
               {isKn ? 'ಕಾನೂನು ದಾಖಲೆಗಳು' : 'Documents'}
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300">
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-ink-muted">
               {isKn
                 ? 'AI ತಂತ್ರಜ್ಞಾನ ಬಳಸಿ ನಿಮಿಷಗಳಲ್ಲಿ ಶಾಸನಬದ್ಧ ಕಾನೂನು ದಾಖಲೆಗಳನ್ನು ರಚಿಸಿ.'
-                : 'Generate legally formatted documents in minutes using AI.'}
+                : 'Generate legally formatted documents in minutes.'}
             </p>
-          </motion.div>
+          </div>
 
           {/* AI Situation Classification Box */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-8 mx-auto max-w-3xl"
-          >
-            <div className="relative flex flex-col sm:flex-row items-center gap-3 shadow-lg rounded-3xl border border-legalGold/30 bg-white/80 dark:bg-navy-900/90 backdrop-blur-xl p-3 focus-within:ring-2 focus-within:ring-legalGold/50 transition-all">
+          <div className="mt-8 mx-auto max-w-2xl">
+            <div className="relative flex flex-col sm:flex-row items-center gap-2 rounded-xl border border-line-strong bg-white p-2 focus-within:border-ink transition-colors">
               <div className="flex-1 w-full relative">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-legalGold" />
                 <textarea
@@ -347,35 +333,35 @@ export default function DocumentGenerator() {
                       ? 'ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿ (ಉದಾ: ನನ್ನ ಮಾಲೀಕರು ನನ್ನ ವೇತನವನ್ನು ನೀಡುತ್ತಿಲ್ಲ...)'
                       : 'Describe your situation (e.g. My landlord refuses to return my security deposit...)'
                   }
-                  className="w-full bg-transparent pl-12 pr-4 py-4 text-sm sm:text-base text-navy-900 dark:text-white placeholder-slate-400 outline-none resize-none h-14 custom-scrollbar"
+                  className="w-full bg-transparent pl-12 pr-4 py-4 text-sm sm:text-base text-navy-900 dark:text-white placeholder-ink-subtle outline-none resize-none h-14 custom-scrollbar"
                   rows={1}
                 />
               </div>
               <button
                 onClick={handleClassify}
                 disabled={classifying || !situationText.trim()}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-legalGold px-6 py-4 text-sm font-bold text-navy-950 hover:bg-yellow-400 disabled:opacity-50 transition-all shadow-md shrink-0"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-navy-800 disabled:opacity-40 transition-colors shrink-0"
               >
                 {classifying ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <Sparkles className="h-5 w-5" />
+                  <Sparkles className="h-4 w-4" />
                 )}
                 {isKn ? 'ದಾಖಲೆ ಹುಡುಕಿ' : 'Find Documents'}
               </button>
             </div>
             {/* Regular Search / fallback */}
             <div className="mt-4 flex justify-center items-center gap-2">
-               <span className="text-xs text-slate-500">Or search by name:</span>
+               <span className="text-xs text-ink-subtle">Or search by name:</span>
                <input 
                   type="text" 
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="e.g. Police Complaint"
-                  className="bg-transparent border-b border-slate-300 dark:border-slate-700 text-sm outline-none px-2 py-1"
+                  className="bg-transparent border-b border-line-strong text-sm text-ink outline-none px-2 py-1 focus:border-ink"
                />
             </div>
-          </motion.div>
+          </div>
 
           {/* Quick Filter Pills */}
           <motion.div
@@ -394,8 +380,8 @@ export default function DocumentGenerator() {
                 onClick={() => setQuickFilter(filter.id)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                   quickFilter === filter.id
-                    ? 'bg-navy-900 dark:bg-legalGold text-white dark:text-navy-950 shadow'
-                    : 'bg-white/80 dark:bg-navy-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-700'
+                    ? 'bg-navy-900 dark:bg-ink text-white dark:text-paper shadow'
+                    : 'bg-white/80 dark:bg-navy-800/80 text-ink-muted dark:text-slate-300 border border-line dark:border-slate-700 hover:bg-paper-alt dark:hover:bg-navy-700'
                 }`}
               >
                 {filter.label}
@@ -412,7 +398,7 @@ export default function DocumentGenerator() {
 
           {/* GENERATING SHIMMER SKELETON */}
           {generating && (
-            <div className="mb-12 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-12 text-center shadow-lg glass-panel animate-pulse">
+            <div className="mb-12 rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-12 text-center glass-panel animate-pulse">
               <div className="flex justify-center">
                 <div className="h-16 w-16 rounded-full bg-legalGold/20 flex items-center justify-center">
                   <Sparkles className="h-8 w-8 text-legalGold animate-spin" />
@@ -421,13 +407,13 @@ export default function DocumentGenerator() {
               <h3 className="mt-6 font-serif text-2xl font-bold text-navy-900 dark:text-white">
                 {isKn ? 'ಶಾಸನಬದ್ಧ ಕಾನೂನು ದಾಖಲೆ ಕರಡು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…' : 'Drafting Legally Formatted Document…'}
               </h3>
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-ink-subtle">
                 {isKn
                   ? 'ಕರ್ನಾಟಕ ಹೈಕೋರ್ಟ್ ಮತ್ತು ಶಾಸನಬದ್ಧ ಕಾನೂನು ಮಾನದಂಡಗಳನ್ನು ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ.'
                   : 'Applying Karnataka High Court formatting guidelines and statutory clauses.'}
               </p>
               <div className="mt-6 max-w-md mx-auto h-2 bg-slate-200 dark:bg-navy-800 rounded-full overflow-hidden">
-                <div className="h-full bg-legalGold w-2/3 animate-shimmer" />
+                <div className="h-full bg-ink w-2/3 animate-shimmer" />
               </div>
             </div>
           )}
@@ -437,10 +423,10 @@ export default function DocumentGenerator() {
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="mb-14 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 shadow-xl glass-panel overflow-hidden"
+              className="mb-14 rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 shadow-soft glass-panel overflow-hidden"
             >
               {/* Header Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-800/80 px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line dark:border-slate-800 bg-paper dark:bg-navy-800/80 px-6 py-4">
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-legalGold/10 text-legalGold">
                     <FileText className="h-5 w-5" />
@@ -458,7 +444,7 @@ export default function DocumentGenerator() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setGeneratedDoc(null)}
-                    className="text-xs font-bold text-slate-500 hover:text-navy-900 dark:hover:text-white px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700"
+                    className="text-xs font-bold text-ink-subtle hover:text-navy-900 dark:hover:text-white px-3 py-2 rounded-lg border border-line dark:border-slate-700"
                   >
                     ← {isKn ? 'ದಾಖಲೆಗಳ ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗಿ' : 'Back to Catalog'}
                   </button>
@@ -466,24 +452,24 @@ export default function DocumentGenerator() {
               </div>
 
               {/* Floating Action Toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 px-6 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line dark:border-slate-800 bg-white dark:bg-navy-900 px-6 py-3">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-ink dark:text-slate-200 hover:bg-paper-alt dark:hover:bg-navy-800 transition-colors"
                   >
                     {copied ? <Check className="h-3.5 w-3.5 text-aidGreen" /> : <Copy className="h-3.5 w-3.5" />}
                     {copied ? (isKn ? 'ನಕಲಿಸಲಾಗಿದೆ!' : 'Copied!') : (isKn ? 'ನಕಲಿಸಿ' : 'Copy')}
                   </button>
                   <button
                     onClick={handlePrint}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-ink dark:text-slate-200 hover:bg-paper-alt dark:hover:bg-navy-800 transition-colors"
                   >
                     <Printer className="h-3.5 w-3.5" /> {isKn ? 'ಮುದ್ರಿಸಿ' : 'Print'}
                   </button>
                   <button
                     onClick={() => saveDraft(draft)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-ink dark:text-slate-200 hover:bg-paper-alt dark:hover:bg-navy-800 transition-colors"
                   >
                     <Save className="h-3.5 w-3.5" /> {saved ? (isKn ? 'ಉಳಿಸಲಾಗಿದೆ!' : 'Saved!') : (isKn ? 'ಕರಡು ಉಳಿಸಿ' : 'Save Draft')}
                   </button>
@@ -492,7 +478,7 @@ export default function DocumentGenerator() {
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
                       isKn
                         ? 'border-legalGold bg-legalGold/10 text-legalGold'
-                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800'
+                        : 'border-line dark:border-slate-700 text-ink dark:text-slate-200 hover:bg-paper-alt dark:hover:bg-navy-800'
                     }`}
                   >
                     <Globe className="h-3.5 w-3.5" /> {isKn ? 'English Version' : 'ಕನ್ನಡ ಆವೃತ್ತಿ'}
@@ -512,13 +498,13 @@ export default function DocumentGenerator() {
 
               {/* Editor Tabs */}
               <div className="p-6">
-                <div className="flex gap-4 border-b border-slate-200 dark:border-slate-800 mb-6">
+                <div className="flex gap-4 border-b border-line dark:border-slate-800 mb-6">
                   <button
                     onClick={() => setEditorTab('sentences')}
                     className={`pb-3 text-sm font-bold transition-all border-b-2 flex items-center gap-1.5 ${
                       editorTab === 'sentences'
                         ? 'border-legalGold text-navy-900 dark:text-legalGold'
-                        : 'border-transparent text-slate-500 hover:text-navy-900 dark:hover:text-white'
+                        : 'border-transparent text-ink-subtle hover:text-navy-900 dark:hover:text-white'
                     }`}
                   >
                     <Sliders className="h-3.5 w-3.5 text-legalGold" /> {isKn ? 'ವಾಕ್ಯ & ಶರತ್ತು ನಿರ್ವಾಹಕ' : 'Add / Remove Sentences'}
@@ -528,7 +514,7 @@ export default function DocumentGenerator() {
                     className={`pb-3 text-sm font-bold transition-all border-b-2 ${
                       editorTab === 'editor'
                         ? 'border-legalGold text-navy-900 dark:text-legalGold'
-                        : 'border-transparent text-slate-500 hover:text-navy-900 dark:hover:text-white'
+                        : 'border-transparent text-ink-subtle hover:text-navy-900 dark:hover:text-white'
                     }`}
                   >
                     {isKn ? 'ಉಚಿತ ಪಠ್ಯ ಸಂಪಾದಕ' : 'Free Text Editor'}
@@ -538,7 +524,7 @@ export default function DocumentGenerator() {
                     className={`pb-3 text-sm font-bold transition-all border-b-2 ${
                       editorTab === 'preview'
                         ? 'border-legalGold text-navy-900 dark:text-legalGold'
-                        : 'border-transparent text-slate-500 hover:text-navy-900 dark:hover:text-white'
+                        : 'border-transparent text-ink-subtle hover:text-navy-900 dark:hover:text-white'
                     }`}
                   >
                     {isKn ? 'ಮುದ್ರಣ ಪೂರ್ವವೀಕ್ಷಣೆ' : 'Print Preview'}
@@ -549,12 +535,12 @@ export default function DocumentGenerator() {
                   <SentenceManager draft={draft} setDraft={setDraft} isKn={isKn} />
                 ) : editorTab === 'editor' ? (
                   <textarea
-                    className="w-full min-h-[500px] resize-y rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-950 p-6 text-sm leading-7 text-slate-800 dark:text-slate-200 outline-none focus:border-legalGold font-mono custom-scrollbar"
+                    className="w-full min-h-[500px] resize-y rounded-xl border border-line dark:border-slate-700 bg-paper dark:bg-navy-950 p-6 text-sm leading-7 text-ink dark:text-slate-200 outline-none focus:border-legalGold font-mono custom-scrollbar"
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                   />
                 ) : (
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-950 p-4 min-h-[500px]">
+                  <div className="rounded-xl border border-line dark:border-slate-700 bg-paper dark:bg-navy-950 p-4 min-h-[500px]">
                     <DocumentPreview content={draft} />
                   </div>
                 )}
@@ -567,7 +553,7 @@ export default function DocumentGenerator() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-14 rounded-2xl border border-legalGold/30 bg-legalGold/5 p-6 shadow-sm"
+              className="mb-14 rounded-xl border border-legalGold/30 bg-legalGold/5 p-6 shadow-sm"
             >
               <h3 className="font-serif text-xl font-bold text-navy-900 dark:text-white flex items-center gap-2 mb-6">
                 <Sparkles className="h-5 w-5 text-legalGold" />
@@ -577,11 +563,11 @@ export default function DocumentGenerator() {
               <div className="grid lg:grid-cols-2 gap-8">
                 {/* Recommended Documents */}
                 <div className="space-y-4">
-                  <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
+                  <h4 className="text-sm font-bold text-ink dark:text-slate-300 uppercase tracking-wide">
                     {isKn ? 'ದಾಖಲೆಗಳು' : 'Documents to File'}
                   </h4>
                   {suggestions.length === 0 ? (
-                    <p className="text-sm text-slate-500">No specific documents found. Try browsing below.</p>
+                    <p className="text-sm text-ink-subtle">No specific documents found. Try browsing below.</p>
                   ) : (
                     suggestions.map((sug, i) => {
                       const docObj = DOCUMENT_CATALOG.find(d => d.id === sug.id || d.title === sug.id || d.id.includes(sug.id));
@@ -598,11 +584,11 @@ export default function DocumentGenerator() {
                                 {sug.confidence || 95}% Match
                               </span>
                             </div>
-                            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{sug.reason}</p>
+                            <p className="text-xs text-ink-muted dark:text-ink-subtle mt-1">{sug.reason}</p>
                           </div>
                           <button
                             onClick={() => startInterview(docObj)}
-                            className="shrink-0 flex items-center justify-center gap-1.5 rounded-lg bg-navy-900 dark:bg-legalGold px-4 py-2 text-xs font-bold text-white dark:text-navy-950 hover:bg-navy-800 dark:hover:bg-yellow-500 transition-colors"
+                            className="shrink-0 flex items-center justify-center gap-1.5 rounded-lg bg-navy-900 dark:bg-ink px-4 py-2 text-xs font-bold text-white dark:text-paper hover:bg-navy-800 dark:hover:bg-navy-800 transition-colors"
                           >
                             <Sparkles className="h-3 w-3" /> {isKn ? 'ರಚಿಸಿ' : 'Generate'}
                           </button>
@@ -615,7 +601,7 @@ export default function DocumentGenerator() {
                 {/* Recommended Resources */}
                 {resourceSuggestions && resourceSuggestions.length > 0 && (
                   <div className="space-y-4">
-                    <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
+                    <h4 className="text-sm font-bold text-ink dark:text-slate-300 uppercase tracking-wide">
                       {isKn ? 'ಕಾನೂನು ಮಾರ್ಗದರ್ಶಿ' : 'Learn Your Rights'}
                     </h4>
                     <div className="grid gap-4">
@@ -632,15 +618,15 @@ export default function DocumentGenerator() {
           )}
 
           {/* Category Tabs */}
-          <div className="flex overflow-x-auto gap-2 border-b border-slate-200 dark:border-slate-800 pb-4 mb-10 custom-scrollbar whitespace-nowrap">
+          <div className="flex overflow-x-auto gap-2 border-b border-line dark:border-slate-800 pb-4 mb-10 custom-scrollbar whitespace-nowrap">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`rounded-full px-5 py-2 text-xs font-bold transition-all ${
                   activeCategory === cat.id
-                    ? 'bg-navy-900 dark:bg-legalGold text-white dark:text-navy-950 shadow-md'
-                    : 'bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-legalGold'
+                    ? 'bg-navy-900 dark:bg-ink text-white dark:text-paper'
+                    : 'bg-white dark:bg-navy-900 text-ink-muted dark:text-slate-300 border border-line dark:border-slate-800 hover:border-legalGold'
                 }`}
               >
                 {isKn && cat.labelKn ? cat.labelKn : cat.label}
@@ -650,12 +636,12 @@ export default function DocumentGenerator() {
 
           {/* Empty Search Result State */}
           {Object.keys(groupedCatalog).length === 0 && (
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-12 text-center shadow-sm">
-              <FileText className="mx-auto h-12 w-12 text-slate-300 dark:text-slate-600" />
+            <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-12 text-center shadow-sm">
+              <FileText className="mx-auto h-12 w-12 text-slate-300 dark:text-ink-muted" />
               <h3 className="mt-4 font-serif text-xl font-bold text-navy-900 dark:text-white">
                 {isKn ? `"${searchQuery}" ಗೆ ಹೊಂದುವ ಯಾವುದೇ ದಾಖಲೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ` : `No documents found matching "${searchQuery}"`}
               </h3>
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-ink-subtle">
                 {isKn ? 'ಪೊಲೀಸ್, ಆರ್‌ಟಿಐ, ಅಥವಾ ದೂರು ಎಂಬ ಸಾಮಾನ್ಯ ಪದಗಳನ್ನು ಹುಡುಕಿ ನೋಡಬಹುದು.' : 'Try searching for general terms like "Complaint", "Notice", "Police", or clear your filter.'}
               </p>
               <button
@@ -676,10 +662,10 @@ export default function DocumentGenerator() {
               return (
                 <div key={categoryName}>
                   <div className="flex items-center gap-3 mb-6">
-                    <h2 className="font-serif text-2xl font-extrabold text-navy-900 dark:text-white">
+                    <h2 className="font-serif text-2xl font-semibold text-navy-900 dark:text-white">
                       {displayCatName}
                     </h2>
-                    <span className="rounded-full bg-slate-200 dark:bg-navy-800 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+                    <span className="rounded-full bg-slate-200 dark:bg-navy-800 px-2.5 py-0.5 text-xs font-bold text-ink dark:text-slate-300">
                       {docs.length}
                     </span>
                   </div>
@@ -699,7 +685,7 @@ export default function DocumentGenerator() {
                           whileHover={{ y: -4, scale: 1.01 }}
                           transition={{ duration: 0.2 }}
                           onClick={() => setSelectedDoc(doc)}
-                          className="group relative cursor-pointer flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-navy-900/90 p-6 shadow-sm hover:shadow-xl hover:border-legalGold/50 glass-panel transition-all"
+                          className="group relative cursor-pointer flex flex-col justify-between rounded-xl border border-line/80 dark:border-slate-800 bg-white dark:bg-navy-900/90 p-6 shadow-sm  shadow-soft hover:border-legalGold/50 glass-panel transition-all"
                         >
                           <div>
                             {/* Card Header & Badge */}
@@ -726,13 +712,13 @@ export default function DocumentGenerator() {
                               {title}
                               {doc.popular && <span className="text-xs text-amber-500"></span>}
                             </h3>
-                            <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-2">
+                            <p className="mt-2 text-xs leading-relaxed text-ink-muted dark:text-ink-subtle line-clamp-2">
                               {shortDesc}
                             </p>
                           </div>
 
                           {/* Footer Details */}
-                          <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                          <div className="mt-6 pt-4 border-t border-line dark:border-slate-800/80 flex items-center justify-between text-xs text-ink-subtle dark:text-ink-subtle">
                             <span className="flex items-center gap-1">
                               <Clock className="h-3.5 w-3.5 text-legalGold" /> {estTime}
                             </span>
@@ -769,13 +755,13 @@ export default function DocumentGenerator() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-white dark:bg-navy-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl overflow-y-auto flex flex-col justify-between"
+              className="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-white dark:bg-navy-900 border-l border-line dark:border-slate-800 shadow-soft overflow-y-auto flex flex-col justify-between"
             >
               <div>
                 {/* Drawer Header */}
-                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 p-6 bg-slate-50 dark:bg-navy-800/60">
+                <div className="flex items-center justify-between border-b border-line dark:border-slate-800 p-6 bg-paper dark:bg-navy-800/60">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 dark:bg-legalGold text-white dark:text-navy-950 font-bold">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 dark:bg-ink text-white dark:text-paper font-bold">
                       {selectedDoc.icon && <selectedDoc.icon className="h-5 w-5" />}
                     </span>
                     <div>
@@ -789,7 +775,7 @@ export default function DocumentGenerator() {
                   </div>
                   <button
                     onClick={() => setSelectedDoc(null)}
-                    className="rounded-full p-2 text-slate-400 hover:bg-slate-200 dark:hover:bg-navy-700 hover:text-navy-900 dark:hover:text-white"
+                    className="rounded-full p-2 text-ink-subtle hover:bg-slate-200 dark:hover:bg-navy-700 hover:text-navy-900 dark:hover:text-white"
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -798,7 +784,7 @@ export default function DocumentGenerator() {
                 {/* Drawer Content */}
                 <div className="p-6 space-y-6">
                   <div>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p className="text-sm text-ink-muted dark:text-slate-300 leading-relaxed">
                       {isKn && selectedDoc.shortDescKn ? selectedDoc.shortDescKn : selectedDoc.shortDesc}
                     </p>
                     <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-legalGold/10 border border-legalGold/30 px-3 py-1 text-xs font-bold text-legalGold">
@@ -807,11 +793,11 @@ export default function DocumentGenerator() {
                   </div>
 
                   {/* Purpose */}
-                  <div className="rounded-xl bg-slate-50 dark:bg-navy-950 p-4 border border-slate-200 dark:border-slate-800">
+                  <div className="rounded-xl bg-paper dark:bg-navy-950 p-4 border border-line dark:border-slate-800">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-legalGold mb-1">
                       {isKn ? 'ಉದ್ದೇಶ' : 'Purpose'}
                     </h4>
-                    <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                    <p className="text-xs leading-relaxed text-ink dark:text-slate-300">
                       {isKn && selectedDoc.purposeKn ? selectedDoc.purposeKn : selectedDoc.purpose}
                     </p>
                   </div>
@@ -823,7 +809,7 @@ export default function DocumentGenerator() {
                     </h4>
                     <ul className="space-y-2">
                       {(isKn && selectedDoc.useCasesKn ? selectedDoc.useCasesKn : selectedDoc.useCases)?.map((uc, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300">
+                        <li key={i} className="flex items-start gap-2 text-xs text-ink-muted dark:text-slate-300">
                           <CheckCircle2 className="h-4 w-4 text-aidGreen shrink-0 mt-0.5" />
                           <span>{uc}</span>
                         </li>
@@ -838,8 +824,8 @@ export default function DocumentGenerator() {
                     </h4>
                     <div className="grid grid-cols-2 gap-2">
                       {(isKn && selectedDoc.requiredInfoKn ? selectedDoc.requiredInfoKn : selectedDoc.requiredInfo)?.map((req, i) => (
-                        <div key={i} className="rounded-lg bg-slate-100 dark:bg-navy-800/80 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 font-medium flex items-center gap-1.5">
-                          <span className="h-1.5 w-1.5 rounded-full bg-legalGold" />
+                        <div key={i} className="rounded-lg bg-paper-alt dark:bg-navy-800/80 px-3 py-2 text-xs text-ink dark:text-slate-300 font-medium flex items-center gap-1.5">
+                          <span className="h-1.5 w-1.5 rounded-full bg-ink" />
                           <span>{req}</span>
                         </div>
                       ))}
@@ -849,10 +835,10 @@ export default function DocumentGenerator() {
               </div>
 
               {/* Drawer Footer CTA */}
-              <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900">
+              <div className="p-6 border-t border-line dark:border-slate-800 bg-white dark:bg-navy-900">
                 <button
                   onClick={() => startInterview(selectedDoc)}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-navy-900 dark:bg-legalGold py-3.5 px-6 text-sm font-extrabold text-white dark:text-navy-950 shadow-lg hover:shadow-xl hover:bg-navy-800 dark:hover:bg-yellow-500 transition-all"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-navy-900 dark:bg-ink py-3.5 px-6 text-sm font-semibold text-white dark:text-paper  shadow-soft hover:bg-navy-800 dark:hover:bg-navy-800 transition-all"
                 >
                   <Sparkles className="h-4 w-4" /> {isKn ? 'ದಾಖಲೆ ರಚಿಸಿ (AI ಮಾರ್ಗದರ್ಶನ)' : 'Generate Document (AI Guided)'}
                 </button>
@@ -877,10 +863,10 @@ export default function DocumentGenerator() {
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 shadow-2xl overflow-hidden glass-panel"
+                className="w-full max-w-xl rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 shadow-soft overflow-hidden glass-panel"
               >
                 {/* Progress Header */}
-                <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-800/60">
+                <div className="p-6 border-b border-line dark:border-slate-800 bg-paper dark:bg-navy-800/60">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-legalGold/10 text-legalGold font-bold text-xs">
@@ -897,7 +883,7 @@ export default function DocumentGenerator() {
 
                   <div className="w-full h-2 bg-slate-200 dark:bg-navy-950 rounded-full overflow-hidden">
                     <motion.div
-                      className="h-full bg-legalGold"
+                      className="h-full bg-ink"
                       initial={{ width: 0 }}
                       animate={{ width: `${((currentStep + 1) / interviewDoc.questions.length) * 100}%` }}
                       transition={{ duration: 0.3 }}
@@ -925,7 +911,7 @@ export default function DocumentGenerator() {
                             <select
                               value={answers[q.key] || DISTRICT_NAMES[0]}
                               onChange={(e) => handleAnswerChange(q.key, e.target.value)}
-                              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white outline-none focus:border-legalGold focus:ring-2 focus:ring-legalGold/20"
+                              className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white outline-none focus:border-legalGold focus:ring-2 focus:ring-legalGold/20"
                             >
                               {DISTRICT_NAMES.map((d) => (
                                 <option key={d} value={d}>{d}</option>
@@ -937,7 +923,7 @@ export default function DocumentGenerator() {
                               value={answers[q.key] || ''}
                               onChange={(e) => handleAnswerChange(q.key, e.target.value)}
                               placeholder={placeholder || (isKn ? 'ಇಲ್ಲಿ ವಿವರಗಳನ್ನು ಬರೆಯಿರಿ...' : 'Type details here...')}
-                              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white outline-none focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 font-serif leading-relaxed"
+                              className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white outline-none focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 font-serif leading-relaxed"
                             />
                           ) : (
                             <input
@@ -945,7 +931,7 @@ export default function DocumentGenerator() {
                               value={answers[q.key] || ''}
                               onChange={(e) => handleAnswerChange(q.key, e.target.value)}
                               placeholder={placeholder || ''}
-                              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white outline-none focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 font-serif"
+                              className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white outline-none focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 font-serif"
                             />
                           )}
                         </div>
@@ -955,13 +941,13 @@ export default function DocumentGenerator() {
                 </div>
 
                 {/* Footer Controls */}
-                <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-800/60 flex items-center justify-between">
+                <div className="p-6 border-t border-line dark:border-slate-800 bg-paper dark:bg-navy-800/60 flex items-center justify-between">
                   <button
                     onClick={() => {
                       if (currentStep > 0) setCurrentStep((s) => s - 1);
                       else setInterviewDoc(null);
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-navy-900 dark:hover:text-white"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-subtle hover:text-navy-900 dark:hover:text-white"
                   >
                     <ArrowLeft className="h-4 w-4" /> {currentStep === 0 ? (isKn ? 'ರದ್ದುಮಾಡಿ' : 'Cancel') : (isKn ? 'ಹಿಂದಿನ' : 'Previous')}
                   </button>
@@ -969,14 +955,14 @@ export default function DocumentGenerator() {
                   {currentStep < interviewDoc.questions.length - 1 ? (
                     <button
                       onClick={() => setCurrentStep((s) => s + 1)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-navy-900 dark:bg-legalGold px-6 py-2.5 text-xs font-bold text-white dark:text-navy-950 hover:bg-navy-800 dark:hover:bg-yellow-500 transition-all shadow"
+                      className="inline-flex items-center gap-2 rounded-xl bg-navy-900 dark:bg-ink px-6 py-2.5 text-xs font-bold text-white dark:text-paper hover:bg-navy-800 dark:hover:bg-navy-800 transition-all shadow"
                     >
                       {isKn ? 'ಮುಂದಿನ ಪ್ರಶ್ನೆ' : 'Next Question'} <ArrowRight className="h-4 w-4" />
                     </button>
                   ) : (
                     <button
                       onClick={handleCompleteInterview}
-                      className="inline-flex items-center gap-2 rounded-xl bg-legalGold px-6 py-2.5 text-xs font-extrabold text-navy-950 hover:bg-yellow-500 transition-all shadow-lg"
+                      className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-2.5 text-xs font-semibold text-paper hover:bg-navy-800 transition-all"
                     >
                       <Sparkles className="h-4 w-4" /> {isKn ? 'ದಾಖಲೆ ರಚಿಸಿ' : 'Generate Document'}
                     </button>

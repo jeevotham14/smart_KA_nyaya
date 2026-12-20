@@ -18,7 +18,7 @@ export default function LawyerReferral({ caseSummary, complexityScore }) {
   if (!isHighComplexity) return null;
 
   return (
-    <div className="mt-8 rounded-2xl border border-orange-500/30 bg-orange-500/10 p-6 backdrop-blur-sm">
+    <div className="mt-8 rounded-xl border border-orange-500/30 bg-orange-500/10 p-6 backdrop-blur-sm">
       <div className="mb-4 flex items-start gap-4">
         <div className="rounded-full bg-orange-500/20 p-3">
           <UserPlus className="h-6 w-6 text-orange-400" />
@@ -43,7 +43,7 @@ export default function LawyerReferral({ caseSummary, complexityScore }) {
         <div className="flex flex-col items-start justify-center gap-3">
           <button
             onClick={handleExportSummary}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-legalGold px-4 py-3 font-semibold text-navy-900 transition-all hover:bg-yellow-500"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 py-3 font-semibold text-paper transition-all hover:bg-navy-800"
           >
             <Download className="h-5 w-5" />
             Export Summary for Lawyer

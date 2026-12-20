@@ -79,8 +79,8 @@ export const RequestAdvocateMatches = ({ onSuccess }) => {
     return (
       <div className="flex flex-col items-center gap-3 py-8 text-center">
         <CheckCircle2 className="h-12 w-12 text-emerald-500" />
-        <h3 className="text-lg font-bold text-slate-800">{isKn ? 'ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ!' : 'Request Sent!'}</h3>
-        <p className="text-sm text-slate-500">
+        <h3 className="text-lg font-bold text-ink">{isKn ? 'ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ!' : 'Request Sent!'}</h3>
+        <p className="text-sm text-ink-subtle">
           Matching advocates have been notified. You will receive a notification when an advocate responds.
         </p>
         <button
@@ -95,8 +95,8 @@ export const RequestAdvocateMatches = ({ onSuccess }) => {
 
   return (
     <div>
-      <h2 className="text-lg font-bold text-slate-800 mb-1">{isKn ? 'ವಕೀಲರ ಹೊಂದಾಣಿಕೆಗೆ ವಿನಂತಿಸಿ' : 'Request Advocate Matches'}</h2>
-      <p className="text-sm text-slate-500 mb-4">
+      <h2 className="text-lg font-bold text-ink mb-1">{isKn ? 'ವಕೀಲರ ಹೊಂದಾಣಿಕೆಗೆ ವಿನಂತಿಸಿ' : 'Request Advocate Matches'}</h2>
+      <p className="text-sm text-ink-subtle mb-4">
         Describe your issue and matching advocates in your district will be notified.
       </p>
       <PrivacyWarning />
@@ -111,9 +111,9 @@ export const RequestAdvocateMatches = ({ onSuccess }) => {
       <form onSubmit={submit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">{isKn ? 'ಕಾನೂನು ವರ್ಗ *' : 'Legal Category *'}</label>
+            <label className="block text-sm font-medium text-ink mb-1">{isKn ? 'ಕಾನೂನು ವರ್ಗ *' : 'Legal Category *'}</label>
             <select
-              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white"
+              className="w-full border border-line rounded-lg px-3 py-2 text-sm bg-white"
               value={formData.legal_category} onChange={set('legal_category')} required
             >
               <option value="">Select category...</option>
@@ -121,9 +121,9 @@ export const RequestAdvocateMatches = ({ onSuccess }) => {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">{isKn ? 'ಜಿಲ್ಲೆ *' : 'District *'}</label>
+            <label className="block text-sm font-medium text-ink mb-1">{isKn ? 'ಜಿಲ್ಲೆ *' : 'District *'}</label>
             <select
-              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white"
+              className="w-full border border-line rounded-lg px-3 py-2 text-sm bg-white"
               value={formData.district} onChange={set('district')} required
             >
               <option value="">Select district...</option>
@@ -134,14 +134,14 @@ export const RequestAdvocateMatches = ({ onSuccess }) => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">{isKn ? 'ಆದ್ಯತೆಯ ಭಾಷೆ' : 'Preferred Language'}</label>
-            <select className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white" value={formData.preferred_language} onChange={set('preferred_language')}>
+            <label className="block text-sm font-medium text-ink mb-1">{isKn ? 'ಆದ್ಯತೆಯ ಭಾಷೆ' : 'Preferred Language'}</label>
+            <select className="w-full border border-line rounded-lg px-3 py-2 text-sm bg-white" value={formData.preferred_language} onChange={set('preferred_language')}>
               {LANGUAGES.map(l => <option key={l}>{l}</option>)}
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">{isKn ? 'ಸಮಾಲೋಚನೆ ವಿಧಾನ' : 'Consultation Mode'}</label>
-            <select className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white" value={formData.consultation_mode} onChange={set('consultation_mode')}>
+            <label className="block text-sm font-medium text-ink mb-1">{isKn ? 'ಸಮಾಲೋಚನೆ ವಿಧಾನ' : 'Consultation Mode'}</label>
+            <select className="w-full border border-line rounded-lg px-3 py-2 text-sm bg-white" value={formData.consultation_mode} onChange={set('consultation_mode')}>
               <option value="ONLINE">Online</option>
               <option value="OFFLINE">In-Person</option>
             </select>
@@ -150,26 +150,26 @@ export const RequestAdvocateMatches = ({ onSuccess }) => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">{isKn ? 'ಆದ್ಯತೆಯ ದಿನಾಂಕ' : 'Preferred Date'}</label>
-            <input type="date" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm" value={formData.preferred_date} onChange={set('preferred_date')} min={new Date().toISOString().split('T')[0]} />
+            <label className="block text-sm font-medium text-ink mb-1">{isKn ? 'ಆದ್ಯತೆಯ ದಿನಾಂಕ' : 'Preferred Date'}</label>
+            <input type="date" className="w-full border border-line rounded-lg px-3 py-2 text-sm" value={formData.preferred_date} onChange={set('preferred_date')} min={new Date().toISOString().split('T')[0]} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">{isKn ? 'ಆದ್ಯತೆಯ ಸಮಯ' : 'Preferred Time'}</label>
-            <input type="time" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm" value={formData.preferred_time} onChange={set('preferred_time')} />
+            <label className="block text-sm font-medium text-ink mb-1">{isKn ? 'ಆದ್ಯತೆಯ ಸಮಯ' : 'Preferred Time'}</label>
+            <input type="time" className="w-full border border-line rounded-lg px-3 py-2 text-sm" value={formData.preferred_time} onChange={set('preferred_time')} />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">{isKn ? 'ಪ್ರಕರಣದ ಸಾರಾಂಶ *' : 'Short Case Summary *'}</label>
+          <label className="block text-sm font-medium text-ink mb-1">{isKn ? 'ಪ್ರಕರಣದ ಸಾರಾಂಶ *' : 'Short Case Summary *'}</label>
           <textarea
-            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm min-h-[100px] resize-none"
+            className="w-full border border-line rounded-lg px-3 py-2 text-sm min-h-[100px] resize-none"
             placeholder="Briefly describe your legal issue. Do not include sensitive personal identifiers."
             value={formData.short_summary} onChange={set('short_summary')} required maxLength={800}
           />
-          <p className="text-xs text-slate-400 mt-1">{formData.short_summary.length}/800 characters</p>
+          <p className="text-xs text-ink-subtle mt-1">{formData.short_summary.length}/800 characters</p>
         </div>
 
-        <label className="flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+        <label className="flex items-center gap-2 cursor-pointer text-sm text-ink">
           <input type="checkbox" checked={formData.pro_bono_requested} onChange={set('pro_bono_requested')} className="rounded" />
           I am requesting pro-bono (free) legal assistance
         </label>
@@ -239,30 +239,30 @@ export const MyBroadcastRequests = ({ refreshTrigger }) => {
 
   if (loading) return <div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-legalGold" /></div>;
   if (error) return <div className="text-sm text-red-600 bg-red-50 p-3 rounded-lg">{error}</div>;
-  if (broadcasts.length === 0) return <p className="text-sm text-slate-500 py-4 text-center">{isKn ? 'ಯಾವುದೇ ವಿನಂತಿಗಳಿಲ್ಲ.' : 'No broadcast requests yet.'}</p>;
+  if (broadcasts.length === 0) return <p className="text-sm text-ink-subtle py-4 text-center">{isKn ? 'ಯಾವುದೇ ವಿನಂತಿಗಳಿಲ್ಲ.' : 'No broadcast requests yet.'}</p>;
 
   const statusColor = (s) => ({
     OPEN: 'bg-emerald-100 text-emerald-700',
     MATCHED: 'bg-blue-100 text-blue-700',
-    EXPIRED: 'bg-slate-100 text-slate-500',
+    EXPIRED: 'bg-paper-alt text-ink-subtle',
     CANCELLED: 'bg-red-100 text-red-600',
-  }[s] || 'bg-slate-100 text-slate-600');
+  }[s] || 'bg-paper-alt text-ink-muted');
 
   return (
     <div className="space-y-3">
       {broadcasts.map(b => (
-        <div key={b.id} className="border border-slate-200 rounded-lg p-4 bg-white">
+        <div key={b.id} className="border border-line rounded-lg p-4 bg-white">
           <div className="flex items-start justify-between gap-2 mb-2">
             <div>
               <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${statusColor(b.status)}`}>{b.status}</span>
-              <span className="ml-2 text-sm font-medium text-slate-800">{b.legal_category}</span>
+              <span className="ml-2 text-sm font-medium text-ink">{b.legal_category}</span>
             </div>
             {b.status === 'OPEN' && (
               <button onClick={() => handleCancel(b.id)} className="text-xs text-red-500 hover:underline flex items-center gap-1"><X className="h-3 w-3" />{isKn ? 'ರದ್ದುಮಾಡಿ' : 'Cancel'}</button>
             )}
           </div>
-          <p className="text-xs text-slate-500 mb-2 line-clamp-2">{b.short_summary}</p>
-          <div className="flex gap-3 text-xs text-slate-500 mb-3">
+          <p className="text-xs text-ink-subtle mb-2 line-clamp-2">{b.short_summary}</p>
+          <div className="flex gap-3 text-xs text-ink-subtle mb-3">
             <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{b.district}</span>
             <span className="flex items-center gap-1"><Globe className="h-3 w-3" />{b.preferred_language}</span>
           </div>
@@ -278,13 +278,13 @@ export const MyBroadcastRequests = ({ refreshTrigger }) => {
           {expandedId === b.id && responses[b.id] !== undefined && (
             <div className="mt-3 space-y-2">
               {responses[b.id].length === 0 ? (
-                <p className="text-xs text-slate-400">{isKn ? 'ಇನ್ನೂ ಯಾವುದೇ ವಕೀಲರು ಪ್ರತಿಕ್ರಿಯಿಸಿಲ್ಲ.' : 'No advocates have responded yet.'}</p>
+                <p className="text-xs text-ink-subtle">{isKn ? 'ಇನ್ನೂ ಯಾವುದೇ ವಕೀಲರು ಪ್ರತಿಕ್ರಿಯಿಸಿಲ್ಲ.' : 'No advocates have responded yet.'}</p>
               ) : responses[b.id].map(r => (
-                <div key={r.id} className="flex items-center justify-between gap-3 bg-slate-50 rounded-lg p-3">
+                <div key={r.id} className="flex items-center justify-between gap-3 bg-paper rounded-lg p-3">
                   <div>
-                    <p className="text-sm font-semibold text-slate-800">{r.advocate_name}</p>
-                    <p className="text-xs text-slate-500">{r.district} · {(r.specializations || []).join(', ')}</p>
-                    {r.proposed_fee != null && <p className="text-xs text-slate-600">Fee: ₹{r.proposed_fee}</p>}
+                    <p className="text-sm font-semibold text-ink">{r.advocate_name}</p>
+                    <p className="text-xs text-ink-subtle">{r.district} · {(r.specializations || []).join(', ')}</p>
+                    {r.proposed_fee != null && <p className="text-xs text-ink-muted">Fee: ₹{r.proposed_fee}</p>}
                   </div>
                   <button
                     onClick={() => handleSelect(b.id, r.advocate_id)}
@@ -351,24 +351,24 @@ export const AdvocateBroadcastInbox = () => {
 
   return (
     <div>
-      <h2 className="text-xl font-bold text-slate-800 mb-4">{isKn ? 'ವಿನಂತಿಗಳು' : 'Broadcast Requests'}</h2>
+      <h2 className="text-xl font-bold text-ink mb-4">{isKn ? 'ವಿನಂತಿಗಳು' : 'Broadcast Requests'}</h2>
       {requests.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-xl border border-slate-200">
+        <div className="text-center py-12 bg-white rounded-xl border border-line">
           <Scale className="h-10 w-10 text-slate-300 mx-auto mb-3" />
-          <p className="text-slate-500">{isKn ? 'ಈ ಸಮಯದಲ್ಲಿ ಯಾವುದೇ ವಿನಂತಿಗಳಿಲ್ಲ.' : 'No matching broadcast requests at this time.'}</p>
+          <p className="text-ink-subtle">{isKn ? 'ಈ ಸಮಯದಲ್ಲಿ ಯಾವುದೇ ವಿನಂತಿಗಳಿಲ್ಲ.' : 'No matching broadcast requests at this time.'}</p>
         </div>
       ) : (
         <div className="space-y-4">
           {requests.map(req => (
-            <div key={req.id} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+            <div key={req.id} className="bg-white border border-line rounded-xl p-5 shadow-sm">
               <div className="flex items-start justify-between mb-3">
                 <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">{req.legal_category}</span>
                 {req.preferred_date && (
-                  <span className="text-xs text-slate-400 flex items-center gap-1"><Calendar className="h-3 w-3" />{req.preferred_date}</span>
+                  <span className="text-xs text-ink-subtle flex items-center gap-1"><Calendar className="h-3 w-3" />{req.preferred_date}</span>
                 )}
               </div>
-              <p className="text-sm text-slate-700 mb-3 line-clamp-3">{req.short_summary}</p>
-              <div className="flex flex-wrap gap-3 text-xs text-slate-500 mb-4">
+              <p className="text-sm text-ink mb-3 line-clamp-3">{req.short_summary}</p>
+              <div className="flex flex-wrap gap-3 text-xs text-ink-subtle mb-4">
                 <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{req.district}</span>
                 <span className="flex items-center gap-1"><Globe className="h-3 w-3" />{req.preferred_language}</span>
                 <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{req.consultation_mode}</span>
@@ -386,7 +386,7 @@ export const AdvocateBroadcastInbox = () => {
                 <button
                   onClick={() => handleDecline(req)}
                   disabled={!!acting[req.id]}
-                  className="flex-1 py-2 border border-slate-200 text-slate-600 text-sm font-semibold rounded-lg hover:bg-slate-50 disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="flex-1 py-2 border border-line text-ink-muted text-sm font-semibold rounded-lg hover:bg-paper disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {acting[req.id] === 'declining' ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}
                   Decline

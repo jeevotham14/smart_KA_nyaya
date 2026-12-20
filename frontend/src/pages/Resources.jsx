@@ -200,15 +200,15 @@ export function ResourceCard({ resourceKey, data }) {
   };
 
   return (
-    <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 shadow-sm glass-panel transition-all duration-300 hover:border-legalGold overflow-hidden">
+    <article className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 shadow-sm glass-panel transition-all duration-300 hover:border-legalGold overflow-hidden">
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-navy-800">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-paper-alt dark:bg-navy-800">
               <Icon className={`h-6 w-6 ${data.color}`} />
             </div>
             <div>
-              <span className="inline-block rounded-full bg-slate-100 dark:bg-navy-800 px-3 py-0.5 text-xs font-semibold text-legalGold">
+              <span className="inline-block rounded-full bg-paper-alt dark:bg-navy-800 px-3 py-0.5 text-xs font-semibold text-legalGold">
                 {isKn ? data.tagKn : data.tag}
               </span>
               <h2 className="mt-1 font-serif text-xl font-bold text-navy-900 dark:text-white">
@@ -219,7 +219,7 @@ export function ResourceCard({ resourceKey, data }) {
 
           <button
             onClick={() => setExpanded((v) => !v)}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:border-legalGold transition-colors"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line dark:border-slate-700 bg-paper dark:bg-navy-800 text-ink-muted dark:text-slate-300 hover:border-legalGold transition-colors"
             aria-label="Toggle details"
             type="button"
           >
@@ -227,21 +227,21 @@ export function ResourceCard({ resourceKey, data }) {
           </button>
         </div>
 
-        <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-3 text-sm text-ink-muted dark:text-ink-subtle">
           {isKn ? data.descKn : data.desc}
         </p>
 
         {expanded && (
-          <div className="mt-6 space-y-6 border-t border-slate-100 dark:border-slate-800 pt-6 animate-scale-in">
+          <div className="mt-6 space-y-6 border-t border-line dark:border-slate-800 pt-6 animate-scale-in">
             {data.steps.map((step, idx) => (
-              <div key={idx} className="rounded-xl bg-slate-50 dark:bg-navy-950 p-4 border border-slate-100 dark:border-slate-800">
+              <div key={idx} className="rounded-xl bg-paper dark:bg-navy-950 p-4 border border-line dark:border-slate-800">
                 <h3 className="font-bold text-sm text-navy-900 dark:text-white flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-legalGold text-[11px] font-extrabold text-navy-950">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-paper">
                     {idx + 1}
                   </span>
                   {isKn ? step.headingKn : step.heading}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line pl-7">
+                <p className="mt-2 text-xs leading-relaxed text-ink dark:text-slate-300 whitespace-pre-line pl-7">
                   {isKn ? step.bodyKn : step.body}
                 </p>
               </div>
@@ -254,7 +254,7 @@ export function ResourceCard({ resourceKey, data }) {
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-900 px-3 py-1.5 text-xs font-semibold text-navy-900 dark:text-white hover:border-legalGold transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-slate-700 bg-white dark:bg-navy-900 px-3 py-1.5 text-xs font-semibold text-navy-900 dark:text-white hover:border-legalGold transition-colors"
                 >
                   <ExternalLink className="h-3.5 w-3.5 text-legalGold" />
                   {isKn ? link.labelKn : link.label}
@@ -271,7 +271,7 @@ export function ResourceCard({ resourceKey, data }) {
                 <button
                   onClick={handleAskAI}
                   disabled={aiLoading}
-                  className="flex items-center gap-1 rounded bg-legalGold px-3 py-1 text-xs font-bold text-navy-950 disabled:opacity-50 hover:bg-yellow-400 transition-colors"
+                  className="flex items-center gap-1 rounded bg-ink px-3 py-1 text-xs font-bold text-paper disabled:opacity-50 hover:bg-navy-800 transition-colors"
                   type="button"
                 >
                   {aiLoading ? (
@@ -300,19 +300,15 @@ export default function Resources() {
 
   return (
     <>
-      <section className="hero-gradient-bg relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-legalGold/5 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-white/5 blur-3xl" />
-        </div>
-        <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8 text-center animate-scale-in">
-          <p className="inline-flex items-center gap-2 rounded-full border border-legalGold/30 bg-legalGold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-legalGold">
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-16 lg:px-8 text-center">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-subtle">
             <BookOpen className="h-3.5 w-3.5" /> {t('resources.eyebrow')}
           </p>
-          <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
             {t('resources.title')}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-ink-muted">
             {t('resources.desc')}
           </p>
         </div>

@@ -97,7 +97,7 @@ export default function LimitationForm({ onSubmit, loading }) {
         <select 
           value={category}
           onChange={handleCategoryChange}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
+          className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
         >
           {Object.entries(LIMITATION_CATEGORIES).map(([key, val]) => (
             <option key={key} value={key}>{val.label}</option>
@@ -110,7 +110,7 @@ export default function LimitationForm({ onSubmit, loading }) {
         <select 
           value={proceeding}
           onChange={handleProceedingChange}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
+          className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
         >
           {currentCategoryObj && Object.entries(currentCategoryObj.proceedings).map(([key, val]) => (
             <option key={key} value={key}>{val.label}</option>
@@ -123,7 +123,7 @@ export default function LimitationForm({ onSubmit, loading }) {
         <select 
           value={relief}
           onChange={(e) => setRelief(e.target.value)}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
+          className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
         >
           {currentProceedingObj && Object.entries(currentProceedingObj.reliefs).map(([key, val]) => (
             <option key={key} value={key}>{val.label}</option>
@@ -140,7 +140,7 @@ export default function LimitationForm({ onSubmit, loading }) {
           value={triggerDate}
           onChange={(e) => setTriggerDate(e.target.value)}
           required
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
+          className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm focus:border-legalGold focus:outline-none focus:ring-1 focus:ring-legalGold"
         />
       </div>
 
@@ -150,9 +150,9 @@ export default function LimitationForm({ onSubmit, loading }) {
           id="exceptions"
           checked={hasExceptions}
           onChange={(e) => setHasExceptions(e.target.checked)}
-          className="mt-1 rounded border-slate-300 text-legalGold focus:ring-legalGold"
+          className="mt-1 rounded border-line-strong text-legalGold focus:ring-legalGold"
         />
-        <label htmlFor="exceptions" className="text-xs text-slate-600">
+        <label htmlFor="exceptions" className="text-xs text-ink-muted">
           Are there special facts? (e.g. acknowledgment of liability, continuing wrong, fraud, or minority). Selecting this will mark the result as uncertain.
         </label>
       </div>

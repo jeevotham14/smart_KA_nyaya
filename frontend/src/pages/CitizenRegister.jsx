@@ -72,25 +72,25 @@ export default function CitizenRegister() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 py-16 px-4 sm:px-6 lg:px-8 flex items-center justify-center transition-colors">
+    <div className="min-h-screen bg-paper dark:bg-navy-950 py-16 px-4 sm:px-6 lg:px-8 flex items-center justify-center transition-colors">
       <div className="max-w-xl w-full">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 mb-4 border border-blue-200 dark:border-blue-800">
+          <div className="inline-flex items-center justify-center h-14 w-14 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 mb-4 border border-blue-200 dark:border-blue-800">
             <User className="h-7 w-7" />
           </div>
-          <h1 className="text-3xl font-serif font-black text-navy-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl font-serif font-semibold text-navy-900 dark:text-white tracking-tight">
             {isKn ? 'ನಾಗರಿಕ ಖಾತೆ ನೋಂದಣಿ' : 'Create Citizen Account'}
           </h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-sm text-ink-muted dark:text-ink-subtle">
             {isKn ? 'ಉಚಿತ ಕಾನೂನು ಸೇವೆಗಳು, AI ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಸಮಾಲೋಚನೆಗಾಗಿ ಸೈನ್ ಅಪ್ ಮಾಡಿ' : 'Sign up for free legal aid, AI guidance, and advocate consultations'}
           </p>
         </div>
 
         {/* Card */}
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-8 shadow-sm glass-panel">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-8 shadow-sm glass-panel">
           {error && (
-            <div className="mb-6 rounded-2xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/20 p-4 text-xs sm:text-sm font-semibold text-alertRed dark:text-red-400 flex items-center gap-2">
+            <div className="mb-6 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/20 p-4 text-xs sm:text-sm font-semibold text-alertRed dark:text-red-400 flex items-center gap-2">
               <AlertCircle className="h-5 w-5 shrink-0" />
               <span>{error}</span>
             </div>
@@ -98,11 +98,11 @@ export default function CitizenRegister() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                 {isKn ? 'ಪೂರ್ಣ ಹೆಸರು *' : 'Full Name *'}
               </label>
               <div className="relative flex items-center">
-                <User className="absolute left-3.5 h-4 w-4 text-slate-400" />
+                <User className="absolute left-3.5 h-4 w-4 text-ink-subtle" />
                 <input
                   type="text"
                   name="name"
@@ -110,18 +110,18 @@ export default function CitizenRegister() {
                   onChange={handleChange}
                   required
                   placeholder={isKn ? "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು" : "e.g. Ramesh Kumar"}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white pl-10 pr-4 py-3 text-sm focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 outline-none transition-all"
+                  className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white pl-10 pr-4 py-3 text-sm focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 outline-none transition-all"
                 />
               </div>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                   {isKn ? 'ಇಮೇಲ್ ವಿಳಾಸ *' : 'Email Address *'}
                 </label>
                 <div className="relative flex items-center">
-                  <Mail className="absolute left-3.5 h-4 w-4 text-slate-400" />
+                  <Mail className="absolute left-3.5 h-4 w-4 text-ink-subtle" />
                   <input
                     type="email"
                     name="email"
@@ -129,35 +129,35 @@ export default function CitizenRegister() {
                     onChange={handleChange}
                     required
                     placeholder="name@example.com"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white pl-10 pr-4 py-3 text-sm focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 outline-none transition-all"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white pl-10 pr-4 py-3 text-sm focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 outline-none transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                   {isKn ? 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ' : 'Phone Number'}
                 </label>
                 <div className="relative flex items-center">
-                  <Phone className="absolute left-3.5 h-4 w-4 text-slate-400" />
+                  <Phone className="absolute left-3.5 h-4 w-4 text-ink-subtle" />
                   <input
                     type="tel"
                     name="phone"
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="+91 98765 43210"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white pl-10 pr-4 py-3 text-sm focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 outline-none transition-all"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white pl-10 pr-4 py-3 text-sm focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 outline-none transition-all"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                 {isKn ? 'ಪಾಸ್‌ವರ್ಡ್ *' : 'Password *'}
               </label>
               <div className="relative flex items-center">
-                <Lock className="absolute left-3.5 h-4 w-4 text-slate-400" />
+                <Lock className="absolute left-3.5 h-4 w-4 text-ink-subtle" />
                 <input
                   type="password"
                   name="password"
@@ -165,21 +165,21 @@ export default function CitizenRegister() {
                   onChange={handleChange}
                   required
                   placeholder="Minimum 6 characters"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white pl-10 pr-4 py-3 text-sm focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 outline-none transition-all"
+                  className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white pl-10 pr-4 py-3 text-sm focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 outline-none transition-all"
                 />
               </div>
             </div>
 
             <div className="grid sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                   {isKn ? 'ಭಾಷೆ' : 'Language'}
                 </label>
                 <select
                   name="language_pref"
                   value={form.language_pref}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-3 py-3 text-sm focus:border-legalGold outline-none"
+                  className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-3 py-3 text-sm focus:border-legalGold outline-none"
                 >
                   <option value="English">English</option>
                   <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
@@ -188,14 +188,14 @@ export default function CitizenRegister() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                   {isKn ? 'ಜಿಲ್ಲೆ' : 'District'}
                 </label>
                 <select
                   name="district"
                   value={form.district}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-3 py-3 text-sm focus:border-legalGold outline-none"
+                  className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-3 py-3 text-sm focus:border-legalGold outline-none"
                 >
                   {DISTRICT_NAMES.map((d) => (
                     <option key={d} value={d}>{d}</option>
@@ -204,14 +204,14 @@ export default function CitizenRegister() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-1.5">
                   {isKn ? 'ತಾಲೂಕು' : 'Taluk'}
                 </label>
                 <select
                   name="taluk"
                   value={form.taluk}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-3 py-3 text-sm focus:border-legalGold outline-none"
+                  className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 text-navy-900 dark:text-white px-3 py-3 text-sm focus:border-legalGold outline-none"
                 >
                   {availableTaluks.map((t) => (
                     <option key={t} value={t}>{t}</option>
@@ -223,14 +223,14 @@ export default function CitizenRegister() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-legalGold dark:hover:bg-yellow-500 text-white dark:text-navy-950 py-3.5 text-sm font-bold shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+              className="w-full mt-2 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-ink dark:hover:bg-navy-800 text-white dark:text-paper py-3.5 text-sm font-bold transition-all disabled:opacity-60 flex items-center justify-center gap-2"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : (isKn ? 'ನೋಂದಣಿ ಪೂರ್ಣಗೊಳಿಸಿ' : 'Register & Enter Dashboard')}
             </button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 text-center space-y-3">
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+          <div className="mt-6 pt-6 border-t border-line dark:border-slate-800 text-center space-y-3">
+            <p className="text-xs text-ink-muted dark:text-ink-subtle">
               {isKn ? 'ಈಗಾಗಲೇ ಖಾತೆ ಹೊಂದಿದ್ದೀರಾ?' : 'Already have a citizen account?'}{' '}
               <Link
                 to="/citizen/login"
@@ -243,7 +243,7 @@ export default function CitizenRegister() {
             <div>
               <Link
                 to="/login"
-                className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                className="text-xs text-ink-subtle hover:text-ink-muted dark:hover:text-slate-200 transition-colors"
               >
                 {isKn ? '← ಪೋರ್ಟಲ್ ಆಯ್ಕೆಗೆ ಹಿಂತಿರುಗಿ' : '← Back to Portal Selection'}
               </Link>

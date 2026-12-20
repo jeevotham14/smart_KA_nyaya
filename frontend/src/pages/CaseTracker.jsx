@@ -80,7 +80,7 @@ function NotificationPanel({ userId }) {
     <div className="relative" ref={panelRef}>
       <button
         onClick={() => { setOpen((o) => !o); if (!open) load(); }}
-        className="relative flex items-center gap-2 rounded border border-slate-300 bg-white dark:bg-navy-900 px-3 py-2 text-sm font-semibold text-navy-900 dark:text-white hover:border-legalGold transition-colors"
+        className="relative flex items-center gap-2 rounded border border-line-strong bg-white dark:bg-navy-900 px-3 py-2 text-sm font-semibold text-navy-900 dark:text-white hover:border-legalGold transition-colors"
         type="button"
       >
         <Bell className="h-4 w-4 text-legalGold" />
@@ -93,16 +93,16 @@ function NotificationPanel({ userId }) {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-12 z-50 w-80 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 shadow-xl">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-4 py-3">
+        <div className="absolute right-0 top-12 z-50 w-80 rounded-md border border-line dark:border-slate-800 bg-white dark:bg-navy-900 shadow-soft">
+          <div className="flex items-center justify-between border-b border-line dark:border-slate-800 px-4 py-3">
             <p className="font-bold text-navy-900 dark:text-white">{isKn ? 'ಅಧಿಸೂಚನೆಗಳು' : 'Notifications'}</p>
             <div className="flex items-center gap-2">
               {unreadCount > 0 && (
-                <button onClick={markAll} className="flex items-center gap-1 text-xs text-slate-500 hover:text-navy-900 dark:hover:text-white" type="button">
+                <button onClick={markAll} className="flex items-center gap-1 text-xs text-ink-subtle hover:text-navy-900 dark:hover:text-white" type="button">
                   <CheckCheck className="h-3.5 w-3.5" /> {isKn ? 'ಎಲ್ಲವನ್ನೂ ಓದಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ' : 'Mark all read'}
                 </button>
               )}
-              <button onClick={() => setOpen(false)} className="text-slate-400 hover:text-navy-900 dark:hover:text-white" type="button">
+              <button onClick={() => setOpen(false)} className="text-ink-subtle hover:text-navy-900 dark:hover:text-white" type="button">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -110,10 +110,10 @@ function NotificationPanel({ userId }) {
           <div className="max-h-80 overflow-y-auto">
             {loading ? (
               <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-5 w-5 animate-spin text-slate-400" />
+                <Loader2 className="h-5 w-5 animate-spin text-ink-subtle" />
               </div>
             ) : notifications.length === 0 ? (
-              <div className="flex flex-col items-center py-8 text-slate-400">
+              <div className="flex flex-col items-center py-8 text-ink-subtle">
                 <BellOff className="h-8 w-8" />
                 <p className="mt-2 text-sm">{isKn ? 'ಯಾವುದೇ ಹೊಸ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ' : 'No notifications yet'}</p>
               </div>
@@ -122,11 +122,11 @@ function NotificationPanel({ userId }) {
                 <button
                   key={n.notification_id}
                   onClick={() => markOne(n.notification_id)}
-                  className={`w-full border-b border-slate-100 dark:border-slate-800 px-4 py-3 text-left last:border-0 hover:bg-slate-50 dark:hover:bg-navy-800 ${!n.read_status ? 'bg-navy-50 dark:bg-navy-950' : ''}`}
+                  className={`w-full border-b border-line dark:border-slate-800 px-4 py-3 text-left last:border-0 hover:bg-paper dark:hover:bg-navy-800 ${!n.read_status ? 'bg-navy-50 dark:bg-navy-950' : ''}`}
                   type="button"
                 >
                   <p className="text-xs font-semibold text-navy-900 dark:text-white">{n.message}</p>
-                  <p className="mt-1 text-[10px] text-slate-400">
+                  <p className="mt-1 text-[10px] text-ink-subtle">
                     {new Date(n.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </p>
                 </button>
@@ -182,18 +182,18 @@ function UploadForm({ caseId, onUploadSuccess }) {
   };
 
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-950 p-4">
+    <div className="rounded-xl border border-dashed border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-950 p-4">
       <p className="text-xs font-bold text-navy-900 dark:text-white mb-2 flex items-center gap-1.5">
         <Paperclip className="h-3.5 w-3.5 text-legalGold" /> {isKn ? 'ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ' : 'Attach Supporting Document'}
       </p>
       <div
         onClick={() => fileInputRef.current?.click()}
-        className="cursor-pointer flex flex-col items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-4 text-center hover:border-legalGold transition-colors"
+        className="cursor-pointer flex flex-col items-center justify-center rounded-lg border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-4 text-center hover:border-legalGold transition-colors"
       >
-        <Upload className="h-5 w-5 text-slate-400" />
+        <Upload className="h-5 w-5 text-ink-subtle" />
         {file
           ? <p className="mt-1.5 text-sm font-semibold text-navy-900 dark:text-white">{file.name} ({(file.size / 1024).toFixed(1)} KB)</p>
-          : <p className="mt-1.5 text-xs text-slate-500">{isKn ? 'ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಲು ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ (PDF, Image)' : 'Click or drag & drop a file here'}</p>
+          : <p className="mt-1.5 text-xs text-ink-subtle">{isKn ? 'ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಲು ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ (PDF, Image)' : 'Click or drag & drop a file here'}</p>
         }
         <input ref={fileInputRef} type="file" accept={ACCEPTED} className="hidden" onChange={handleFile} />
       </div>
@@ -227,17 +227,17 @@ function DocumentList({ caseId, refreshTrigger }) {
       .finally(() => setLoading(false));
   }, [caseId, refreshTrigger]);
 
-  if (loading) return <p className="text-xs text-slate-400 py-2">{isKn ? 'ದಾಖಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…' : 'Loading documents…'}</p>;
-  if (docs.length === 0) return <p className="text-xs text-slate-400 py-2">{isKn ? 'ಇನ್ನೂ ಯಾವುದೇ ದಾಖಲೆಗಳು ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ.' : 'No documents uploaded yet.'}</p>;
+  if (loading) return <p className="text-xs text-ink-subtle py-2">{isKn ? 'ದಾಖಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…' : 'Loading documents…'}</p>;
+  if (docs.length === 0) return <p className="text-xs text-ink-subtle py-2">{isKn ? 'ಇನ್ನೂ ಯಾವುದೇ ದಾಖಲೆಗಳು ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ.' : 'No documents uploaded yet.'}</p>;
 
   return (
     <div className="grid gap-1.5">
       {docs.map((doc, i) => (
-        <div key={i} className="flex items-center gap-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-950 px-3 py-2">
+        <div key={i} className="flex items-center gap-2 rounded border border-line dark:border-slate-800 bg-paper dark:bg-navy-950 px-3 py-2">
           <FileText className="h-4 w-4 shrink-0 text-legalGold" />
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold text-navy-900 dark:text-white">{doc.filename}</p>
-            <p className="text-xs text-slate-400">{doc.size_kb} KB</p>
+            <p className="text-xs text-ink-subtle">{doc.size_kb} KB</p>
           </div>
           <ShieldCheck className="ml-auto h-4 w-4 shrink-0 text-aidGreen" title="Verified upload" />
         </div>
@@ -308,32 +308,32 @@ export default function CaseTracker() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 text-slate-900 dark:text-white transition-colors duration-300">
-      <section className="hero-gradient-bg relative overflow-hidden">
-        <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8 text-center animate-scale-in">
+    <div className="min-h-screen bg-paper text-ink">
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-16 lg:px-8 text-center">
           <div className="flex items-center justify-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-legalGold/30 bg-legalGold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-legalGold">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-subtle">
               <Search className="h-3.5 w-3.5" /> {t('caseTracker.eyebrow')}
             </span>
             <NotificationPanel userId="demo-user-id" />
           </div>
 
-          <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
             {t('caseTracker.title')}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-ink-muted">
             {t('caseTracker.desc')}
           </p>
 
-          <div className="mt-8 flex justify-center gap-2">
+          <div className="mt-8 inline-flex flex-wrap justify-center gap-1 rounded-lg border border-line bg-paper-alt p-1">
             {SEARCH_TABS.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => { setSearchTab(tab.id); setQuery(''); setCaseData(null); setError(''); }}
-                className={`rounded-full px-5 py-2 text-xs font-bold transition-all ${
+                className={`rounded-md px-4 py-1.5 text-xs font-medium transition-colors ${
                   searchTab === tab.id
-                    ? 'bg-legalGold text-navy-950 shadow-md'
-                    : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                    ? 'bg-white text-ink border border-line shadow-soft'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
                 type="button"
               >
@@ -343,7 +343,7 @@ export default function CaseTracker() {
           </div>
 
           <form onSubmit={handleSearch} className="mt-6 mx-auto max-w-2xl">
-            <div className="grid gap-3 sm:grid-cols-[1fr_2fr_auto] items-center p-2 shadow-lg rounded-2xl border border-white/20 bg-white dark:bg-navy-900/90 backdrop-blur-xl focus-within:ring-2 focus-within:ring-legalGold/50 transition-all">
+            <div className="grid gap-2 sm:grid-cols-[1fr_2fr_auto] items-center p-1.5 rounded-xl border border-line-strong bg-white focus-within:border-ink transition-colors">
               
               {/* Mandatory District Dropdown */}
               <select
@@ -352,8 +352,8 @@ export default function CaseTracker() {
                   setDistrict(e.target.value);
                   if (e.target.value) setError('');
                 }}
-                className={`w-full bg-slate-100 dark:bg-navy-800 text-xs sm:text-sm font-semibold text-navy-900 dark:text-white px-3 py-2.5 rounded-xl border ${
-                  !district ? 'border-amber-400 dark:border-amber-500/50' : 'border-slate-200 dark:border-slate-700'
+                className={`w-full bg-paper-alt dark:bg-navy-800 text-xs sm:text-sm font-semibold text-navy-900 dark:text-white px-3 py-2.5 rounded-xl border ${
+                  !district ? 'border-amber-400 dark:border-amber-500/50' : 'border-line dark:border-slate-700'
                 } outline-none focus:border-legalGold`}
               >
                 <option value="">{isKn ? '-- ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ (Required) * --' : '-- Choose District (Required) * --'}</option>
@@ -366,13 +366,13 @@ export default function CaseTracker() {
 
               {/* Case Number / FIR Query input */}
               <div className="relative flex items-center w-full">
-                <Search className="absolute left-3 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3 h-4 w-4 text-ink-subtle" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={isKn && activeTabObj?.placeholderKn ? activeTabObj.placeholderKn : activeTabObj?.placeholder}
-                  className="w-full bg-transparent pl-9 pr-3 py-2.5 text-xs sm:text-sm text-navy-900 dark:text-white placeholder-slate-400 outline-none font-mono"
+                  className="w-full bg-transparent pl-9 pr-3 py-2.5 text-xs sm:text-sm text-navy-900 dark:text-white placeholder-ink-subtle outline-none font-mono"
                 />
               </div>
 
@@ -380,7 +380,7 @@ export default function CaseTracker() {
               <button
                 type="submit"
                 disabled={loading || !district || !query.trim()}
-                className="w-full sm:w-auto rounded-xl bg-navy-900 dark:bg-legalGold px-5 py-2.5 text-xs font-bold text-white dark:text-navy-950 hover:bg-navy-800 dark:hover:bg-yellow-500 disabled:opacity-50 transition-all shadow"
+                className="w-full sm:w-auto rounded-xl bg-navy-900 dark:bg-ink px-5 py-2.5 text-xs font-bold text-white dark:text-paper hover:bg-navy-800 dark:hover:bg-navy-800 disabled:opacity-50 transition-all shadow"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : (isKn ? 'ಟ್ರ್ಯಾಕ್ ಮಾಡಿ' : 'Track Status')}
               </button>

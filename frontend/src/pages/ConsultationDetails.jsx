@@ -144,7 +144,7 @@ export default function ConsultationDetails() {
       <div className="min-h-screen bg-surface flex items-center justify-center">
         <div className="text-center">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-legalGold border-t-transparent mx-auto" />
-          <p className="mt-3 text-sm text-slate-500">Loading consultation workspace...</p>
+          <p className="mt-3 text-sm text-ink-subtle">Loading consultation workspace...</p>
         </div>
       </div>
     );
@@ -153,13 +153,13 @@ export default function ConsultationDetails() {
   if (error || !appointment) {
     return (
       <div className="min-h-screen bg-surface py-12 px-4">
-        <div className="max-w-md mx-auto text-center bg-white dark:bg-navy-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div className="max-w-md mx-auto text-center bg-white dark:bg-navy-900 p-8 rounded-xl border border-line dark:border-slate-800">
           <AlertTriangle className="h-12 w-12 text-amber-500 mx-auto" />
           <h2 className="mt-4 font-bold text-lg text-navy-900 dark:text-white">Unable to Access Consultation</h2>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{error || 'Consultation record not found'}</p>
+          <p className="mt-2 text-sm text-ink-subtle dark:text-ink-subtle">{error || 'Consultation record not found'}</p>
           <Link
             to="/consult-advocate"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-navy-900 dark:bg-legalGold dark:text-navy-900 text-white px-4 py-2 text-sm font-bold"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-navy-900 dark:bg-ink dark:text-paper text-white px-4 py-2 text-sm font-bold"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Consultations
           </Link>
@@ -181,7 +181,7 @@ export default function ConsultationDetails() {
         <div className="mb-6">
           <Link
             to="/consult-advocate"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-legalGold transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-ink-subtle hover:text-legalGold transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             {isKn ? 'ಸಮಾಲೋಚನೆಗಳ ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗಿ' : 'Back to Consultations'}
@@ -202,8 +202,8 @@ export default function ConsultationDetails() {
         )}
 
         {/* Main Consultation Card */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-line dark:border-slate-800">
             <div>
               <div className="flex items-center gap-3">
                 <span
@@ -219,11 +219,11 @@ export default function ConsultationDetails() {
                 >
                   {appointment.status}
                 </span>
-                <span className="text-xs font-semibold text-slate-400">
+                <span className="text-xs font-semibold text-ink-subtle">
                   Ref ID: {appointment.id.substring(0, 8)}
                 </span>
               </div>
-              <h1 className="mt-3 font-serif text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
+              <h1 className="mt-3 font-serif text-2xl sm:text-3xl font-semibold text-navy-900 dark:text-white">
                 {appointment.legal_category} Consultation
               </h1>
             </div>
@@ -252,33 +252,33 @@ export default function ConsultationDetails() {
           {/* Consultation Meta Grid */}
           <div className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
             <div>
-              <p className="text-xs font-medium text-slate-400">Assigned Advocate</p>
+              <p className="text-xs font-medium text-ink-subtle">Assigned Advocate</p>
               <p className="mt-1 font-bold text-sm text-navy-900 dark:text-white">{appointment.advocate_name || 'Advocate'}</p>
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-400">District & Language</p>
+              <p className="text-xs font-medium text-ink-subtle">District & Language</p>
               <p className="mt-1 font-bold text-sm text-navy-900 dark:text-white">{appointment.district} • {appointment.language}</p>
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-400">Mode</p>
+              <p className="text-xs font-medium text-ink-subtle">Mode</p>
               <p className="mt-1 font-bold text-sm text-navy-900 dark:text-white capitalize">{appointment.consultation_mode}</p>
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-400">Appointment Time</p>
+              <p className="text-xs font-medium text-ink-subtle">Appointment Time</p>
               <p className="mt-1 font-bold text-sm text-legalGold">{appointment.scheduled_date_time || appointment.preferred_date_time}</p>
             </div>
           </div>
 
           {/* Case Summary */}
-          <div className="mt-6 rounded-xl bg-slate-50 dark:bg-navy-800 p-4 border border-slate-200 dark:border-slate-700">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Case Summary</p>
-            <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">{appointment.case_summary}</p>
+          <div className="mt-6 rounded-xl bg-paper dark:bg-navy-800 p-4 border border-line dark:border-slate-700">
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1">Case Summary</p>
+            <p className="text-sm text-ink dark:text-slate-200 leading-relaxed">{appointment.case_summary}</p>
           </div>
         </div>
 
         {/* SECURE DOCUMENTS WORKSPACE (Tasks 2, 7, 8, 9, 10, 12, 13) */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line dark:border-slate-800">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-xl bg-legalGold/10 flex items-center justify-center text-legalGold">
                 <FileText className="h-5 w-5" />
@@ -287,7 +287,7 @@ export default function ConsultationDetails() {
                 <h2 className="text-xl font-bold text-navy-900 dark:text-white">
                   {isKn ? 'ಖಾಸಗಿ ದಾಖಲೆಗಳ ಹಂಚಿಕೆ' : 'Private Consultation Documents'}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-ink-subtle dark:text-ink-subtle">
                   {isKn ? 'ವಕೀಲರಿಗೆ ಮಾತ್ರ ಲಭ್ಯವಿರುವ ಸುರಕ್ಷಿತ ದಾಖಲೆಗಳು' : 'Accessible strictly by you and your assigned advocate'}
                 </p>
               </div>
@@ -298,7 +298,7 @@ export default function ConsultationDetails() {
               <button
                 id="upload-doc-btn"
                 onClick={() => setShowUploadModal(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-legalGold px-4 py-2.5 text-sm font-bold text-navy-900 hover:bg-yellow-500 transition-all shadow-sm"
+                className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-bold text-paper hover:bg-navy-800 transition-all shadow-sm"
               >
                 <Upload className="h-4 w-4" />
                 {isKn ? 'ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ' : 'Upload Document'}
@@ -308,7 +308,7 @@ export default function ConsultationDetails() {
 
           {/* Privacy Access Policy Notice (Tasks 2, 13, 16) */}
           {!allowsDocuments && (
-            <div className="my-6 rounded-2xl bg-amber-500/10 border border-amber-500/30 p-5 flex items-start gap-4">
+            <div className="my-6 rounded-xl bg-amber-500/10 border border-amber-500/30 p-5 flex items-start gap-4">
               <Lock className="h-6 w-6 text-amber-500 shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-sm text-amber-900 dark:text-amber-200">
@@ -327,12 +327,12 @@ export default function ConsultationDetails() {
           {allowsDocuments && (
             <div className="mt-6">
               {documents.length === 0 ? (
-                <div className="text-center py-10 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
-                  <FileCheck className="mx-auto h-10 w-10 text-slate-400" />
+                <div className="text-center py-10 border-2 border-dashed border-line dark:border-slate-800 rounded-xl">
+                  <FileCheck className="mx-auto h-10 w-10 text-ink-subtle" />
                   <p className="mt-3 text-sm font-medium text-navy-900 dark:text-white">
                     {isKn ? 'ಯಾವುದೇ ದಾಖಲೆಗಳನ್ನು ಹಂಚಿಕೊಂಡಿಲ್ಲ' : 'No documents shared yet'}
                   </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                  <p className="mt-1 text-xs text-ink-subtle dark:text-ink-subtle max-w-md mx-auto">
                     {isKn
                       ? 'ನಿಮ್ಮ ವಕೀಲರ ಪರಿಶೀಲನೆಗಾಗಿ ಸಂಬಂಧಿತ ಲೀಗಲ್ ನೋಟಿಸ್, ಎಫ್‌ಐಆರ್ ಅಥವಾ ಆದೇಶಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.'
                       : 'Upload supporting legal notices, FIR copies, or court orders to share with your assigned advocate.'}
@@ -343,7 +343,7 @@ export default function ConsultationDetails() {
                   {documents.map((doc) => (
                     <div
                       key={doc.id}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-800/60 hover:bg-slate-100 dark:hover:bg-navy-800 transition-all gap-3"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-line dark:border-slate-800 bg-paper dark:bg-navy-800/60 hover:bg-paper-alt dark:hover:bg-navy-800 transition-all gap-3"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="h-10 w-10 rounded-lg bg-navy-100 dark:bg-navy-700 flex items-center justify-center text-legalGold shrink-0">
@@ -353,7 +353,7 @@ export default function ConsultationDetails() {
                           <p className="font-bold text-sm text-navy-900 dark:text-white truncate">
                             {doc.filename}
                           </p>
-                          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle dark:text-ink-subtle mt-0.5">
                             <span className="rounded bg-legalGold/10 px-1.5 py-0.5 text-legalGold font-semibold text-[10px]">
                               {doc.document_type}
                             </span>
@@ -361,7 +361,7 @@ export default function ConsultationDetails() {
                             <span>•</span>
                             <span>{new Date(doc.uploaded_at).toLocaleDateString()}</span>
                             {doc.description && (
-                              <span className="italic text-slate-400">"{doc.description}"</span>
+                              <span className="italic text-ink-subtle">"{doc.description}"</span>
                             )}
                           </div>
                         </div>
@@ -370,14 +370,14 @@ export default function ConsultationDetails() {
                       <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                         <button
                           onClick={() => handleDownload(doc)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 dark:bg-navy-700 text-white px-3 py-1.5 text-xs font-semibold hover:bg-legalGold hover:text-navy-900 transition-all"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 dark:bg-navy-700 text-white px-3 py-1.5 text-xs font-semibold hover:bg-ink hover:text-paper transition-all"
                         >
                           <Download className="h-3.5 w-3.5" />
                           View / Download
                         </button>
                         <button
                           onClick={() => handleDelete(doc.id)}
-                          className="p-1.5 text-slate-400 hover:text-red-500 transition-colors"
+                          className="p-1.5 text-ink-subtle hover:text-red-500 transition-colors"
                           title="Delete file"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -394,18 +394,18 @@ export default function ConsultationDetails() {
         {/* UPLOAD MODAL (Task 13) */}
         {showUploadModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-navy-900 p-6 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div className="w-full max-w-lg rounded-xl bg-white dark:bg-navy-900 p-6 shadow-soft border border-line dark:border-slate-800 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between pb-3 border-b border-line dark:border-slate-800">
                 <h3 className="text-lg font-bold text-navy-900 dark:text-white">
                   {isKn ? 'ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ' : 'Upload Legal Document'}
                 </h3>
-                <button onClick={() => setShowUploadModal(false)} className="text-slate-400 hover:text-white">
+                <button onClick={() => setShowUploadModal(false)} className="text-ink-subtle hover:text-white">
                   <XCircle className="h-5 w-5" />
                 </button>
               </div>
 
               {/* Privacy Warning Notice (Task 13) */}
-              <div className="my-4 rounded-xl bg-navy-50 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700 p-4 text-xs text-slate-600 dark:text-slate-300">
+              <div className="my-4 rounded-xl bg-navy-50 dark:bg-navy-800/80 border border-line dark:border-slate-700 p-4 text-xs text-ink-muted dark:text-slate-300">
                 <Shield className="h-4 w-4 text-legalGold inline-block mr-1.5" />
                 <strong>Privacy Notice:</strong> "Only upload documents relevant to this consultation. Avoid unnecessary Aadhaar numbers, bank details, passwords, or unrelated personal information."
               </div>
@@ -426,26 +426,26 @@ export default function ConsultationDetails() {
 
               <form onSubmit={handleFileUpload} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-ink dark:text-slate-300 mb-1">
                     Choose File (PDF, JPG, JPEG, PNG, DOCX - max 10MB)
                   </label>
                   <input
                     type="file"
                     accept=".pdf,.jpg,.jpeg,.png,.docx"
                     onChange={(e) => setSelectedFile(e.target.files[0])}
-                    className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-navy-100 dark:file:bg-navy-800 file:text-navy-900 dark:file:text-legalGold hover:file:bg-navy-200 cursor-pointer"
+                    className="w-full text-xs text-ink-subtle file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-navy-100 dark:file:bg-navy-800 file:text-navy-900 dark:file:text-legalGold hover:file:bg-navy-200 cursor-pointer"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-ink dark:text-slate-300 mb-1">
                     Document Type
                   </label>
                   <select
                     value={documentType}
                     onChange={(e) => setDocumentType(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-2.5 text-sm dark:text-white"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-2.5 text-sm dark:text-white"
                   >
                     {DOCUMENT_TYPES.map((dt) => (
                       <option key={dt.value} value={dt.value}>{dt.label}</option>
@@ -454,7 +454,7 @@ export default function ConsultationDetails() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-ink dark:text-slate-300 mb-1">
                     Description (Optional)
                   </label>
                   <input
@@ -462,22 +462,22 @@ export default function ConsultationDetails() {
                     placeholder="e.g. Legal notice copy served on July 10"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 p-2.5 text-sm dark:text-white"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-paper dark:bg-navy-800 p-2.5 text-sm dark:text-white"
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-end gap-3 pt-4 border-t border-line dark:border-slate-800">
                   <button
                     type="button"
                     onClick={() => setShowUploadModal(false)}
-                    className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800"
+                    className="rounded-xl px-4 py-2 text-sm font-semibold text-ink-muted dark:text-slate-300 hover:bg-paper-alt dark:hover:bg-navy-800"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={uploading}
-                    className="rounded-xl bg-legalGold px-5 py-2 text-sm font-bold text-navy-900 hover:bg-yellow-500 disabled:opacity-50"
+                    className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-paper hover:bg-navy-800 disabled:opacity-50"
                   >
                     {uploading ? 'Uploading...' : 'Upload Document'}
                   </button>

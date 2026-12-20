@@ -139,19 +139,15 @@ Signature: __________________________
 
   return (
     <>
-      <section className="hero-gradient-bg relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-legalGold/5 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-white/5 blur-3xl" />
-        </div>
-        <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8 text-center animate-scale-in">
-          <p className="inline-flex items-center gap-2 rounded-full border border-legalGold/30 bg-legalGold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-legalGold">
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-16 lg:px-8 text-center">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-subtle">
             <Scale className="h-3.5 w-3.5" /> {isKn ? 'ಸೆಕ್ಷನ್ 12 ಕಾನೂನು ಸೇವೆಗಳ ಪ್ರಾಧಿಕಾರ ಕಾಯ್ದೆ 1987' : 'Section 12 Legal Services Authorities Act 1987'}
           </p>
-          <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
             {t('legalAid.title')}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-ink-muted">
             {isKn
               ? 'ಕರ್ನಾಟಕದ ಪ್ರತಿಯೊಬ್ಬ ಅರ್ಹ ನಾಗರಿಕನಿಗೆ ವಕೀಲರ ಉಚಿತ ಸೇವೆ, ಕೋರ್ಟ್ ಫೀ ಮನ್ನಾ ಮತ್ತು ಉಚಿತ ಕಾನೂನು ನೆರವು.'
               : 'Free advocate representation, court fee exemption, and document assistance for Karnataka citizens.'}
@@ -162,14 +158,14 @@ Signature: __________________________
       <section className="bg-surface dark:bg-navy-950 py-12 md:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Section 12 Explainer Box */}
-          <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-navy-900 to-slate-900 border border-legalGold/40 text-white shadow-lg">
-            <div className="flex items-start gap-4">
-              <ShieldCheck className="h-8 w-8 text-legalGold shrink-0 mt-1" />
+          <div className="mb-8 p-6 rounded-xl bg-white border border-line text-ink">
+            <div className="flex items-start gap-3.5">
+              <ShieldCheck className="h-5 w-5 text-aidGreen shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-serif text-lg font-bold text-legalGold">
+                <h3 className="font-serif text-lg font-medium text-ink">
                   {isKn ? 'ಉಚಿತ ಕಾನೂನು ನೆರವು ಪಡೆಯಲು ಯಾರು ಅರ್ಹರು?' : 'What Free Legal Aid Covers (Section 12)'}
                 </h3>
-                <p className="mt-1 text-sm text-slate-300 leading-relaxed">
+                <p className="mt-1 text-sm text-ink-muted leading-relaxed">
                   {isKn
                     ? 'ಮಹಿಳೆಯರು, ಮಕ್ಕಳು, SC/ST, ವಿಕಲಚೇತನರು, ಹಿರಿಯ ನಾಗರಿಕರು, ತೃತೀಯ ಲಿಂಗಿಗಳು ಮತ್ತು ವಾರ್ಷಿಕ ಆದಾಯ ರೂ. 3 ಲಕ್ಷಕ್ಕಿಂತ ಕಡಿಮೆಯಿರುವ ವ್ಯಕ್ತಿಗಳು ವಕೀಲರ ಉಚಿತ ಸೇವೆ ಮತ್ತು ಕೋರ್ಟ್ ವೆಚ್ಚಗಳಿಗೆ ಅರ್ಹರಾಗಿದ್ದಾರೆ.'
                     : 'Covers: Free panel advocate services, court fee exemption, legal document drafting, paper book preparation, and translated court records.'}
@@ -180,14 +176,14 @@ Signature: __________________________
 
           <div className="grid gap-6 lg:grid-cols-[1fr_0.85fr]">
             {/* Form */}
-            <form className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel" onSubmit={handleSubmit(onSubmit)}>
-              <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-5">
+            <form className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel" onSubmit={handleSubmit(onSubmit)}>
+              <div className="flex items-center gap-3 border-b border-line dark:border-slate-800 pb-5">
                 <span className="flex h-11 w-11 items-center justify-center rounded-sm bg-emerald-50 dark:bg-emerald-900/30 text-aidGreen dark:text-emerald-400">
                   <UserCheck className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
                   <h3 className="font-serif text-2xl font-bold text-navy-900 dark:text-white">{t('legalAid.applicantDetails')}</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">{t('legalAid.applicantDetailsDesc')}</p>
+                  <p className="text-sm text-ink-muted dark:text-ink-subtle">{t('legalAid.applicantDetailsDesc')}</p>
                 </div>
               </div>
 
@@ -201,7 +197,7 @@ Signature: __________________________
                   </label>
                   <select
                     {...register('category')}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white focus:border-legalGold focus:ring-1 focus:ring-legalGold"
+                    className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white focus:border-legalGold focus:ring-1 focus:ring-legalGold"
                   >
                     {CATEGORY_OPTIONS.map((c) => (
                       <option key={c.value} value={c.value}>{c.label}</option>
@@ -219,9 +215,9 @@ Signature: __________________________
                       type="number"
                       placeholder="300000"
                       {...register('income', { valueAsNumber: true })}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white focus:border-legalGold"
+                      className="w-full rounded-xl border border-line-strong dark:border-slate-700 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-navy-900 dark:text-white focus:border-legalGold"
                     />
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-ink-subtle mt-1">
                       {isKn ? 'ಕರ್ನಾಟಕ ಡಿಎಲ್‌ಎಸ್‌ಎ ಆದಾಯ ಮಿತಿ: ರೂ. 3,00,000 / ವರ್ಷ' : 'Karnataka DLSA income limit threshold: Rs. 3,00,000 per annum'}
                     </p>
                   </div>
@@ -245,15 +241,15 @@ Signature: __________________________
                   type="checkbox"
                   id="urgent_safety_concern"
                   {...register('urgent_safety_concern')}
-                  className="h-4 w-4 rounded border-slate-300 text-alertRed focus:ring-alertRed"
+                  className="h-4 w-4 rounded border-line-strong text-alertRed focus:ring-alertRed"
                 />
                 <label htmlFor="urgent_safety_concern" className="text-sm font-semibold text-alertRed">
                   {isKn ? 'ಇದು ತುರ್ತು ಸುರಕ್ಷತಾ ಕಾಳಜಿಯಾಗಿದೆ (ಉದಾ: ಗೃಹ ಹಿಂಸೆ)' : 'This is an urgent safety concern (e.g., domestic violence)'}
                 </label>
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 border-t border-slate-200 dark:border-slate-800 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{t('legalAid.indicativeNote')}</p>
+              <div className="mt-6 flex flex-col gap-3 border-t border-line dark:border-slate-800 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs leading-5 text-ink-subtle dark:text-ink-subtle">{t('legalAid.indicativeNote')}</p>
                 <button className="premium-btn premium-btn-gold text-sm disabled:opacity-60" disabled={loading} type="submit">
                   {loading ? t('legalAid.checking') : t('legalAid.checkEligibility')}
                 </button>
@@ -262,7 +258,7 @@ Signature: __________________________
 
             {/* Results Sidebar */}
             <aside className="grid gap-5">
-              <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
+              <section className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm glass-panel">
                 <h3 className="font-serif text-2xl font-bold text-navy-900 dark:text-white">{t('legalAid.eligibilityResult')}</h3>
                 {error ? <p className="mt-5 rounded-lg bg-red-50 dark:bg-red-900/30 p-3 text-sm font-semibold text-alertRed dark:text-red-400">{error}</p> : null}
                 {result ? (
@@ -334,7 +330,7 @@ Signature: __________________________
 
                   </div>
                 ) : !error ? (
-                  <p className="mt-5 text-sm leading-6 text-slate-600 dark:text-slate-400">{t('legalAid.submitPrompt')}</p>
+                  <p className="mt-5 text-sm leading-6 text-ink-muted dark:text-ink-subtle">{t('legalAid.submitPrompt')}</p>
                 ) : null}
               </section>
             </aside>

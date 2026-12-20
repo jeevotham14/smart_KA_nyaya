@@ -6,7 +6,7 @@ export default function IntakeStepCard({ step, value, onChange }) {
   const [fileName, setFileName] = useState('');
 
   const baseInput =
-    'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-navy-900 outline-none transition-all duration-300 focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 placeholder:text-slate-400';
+    'w-full rounded-xl border border-line bg-white px-4 py-3.5 text-sm text-navy-900 outline-none transition-all duration-300 focus:border-legalGold focus:ring-2 focus:ring-legalGold/20 placeholder:text-ink-subtle';
 
   const handleFile = (e) => {
     const file = e.target.files?.[0];
@@ -24,7 +24,7 @@ export default function IntakeStepCard({ step, value, onChange }) {
       </label>
 
       {step.helpText && (
-        <p className="mb-3 flex items-start gap-1.5 text-xs text-slate-400">
+        <p className="mb-3 flex items-start gap-1.5 text-xs text-ink-subtle">
           <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           {step.helpText}
         </p>
@@ -93,14 +93,14 @@ export default function IntakeStepCard({ step, value, onChange }) {
               key={opt}
               type="button"
               onClick={() => onChange(opt)}
-              className={`rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-all duration-200 ${
+              className={` rounded-xl border px-4 py-3 text-left text-sm font-medium transition-all duration-200 ${
                 value === opt
                   ? 'border-legalGold bg-legalGold/5 text-navy-900 shadow-sm'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                  : 'border-line bg-white text-ink-muted hover:border-line-strong hover:bg-paper'
               }`}
             >
               <span className={`mr-2 inline-block h-2 w-2 rounded-full ${
-                value === opt ? 'bg-legalGold' : 'bg-slate-300'
+                value === opt ? 'bg-ink' : 'bg-slate-300'
               }`} />
               {opt}
             </button>
@@ -111,13 +111,13 @@ export default function IntakeStepCard({ step, value, onChange }) {
       {step.type === 'file' && (
         <div
           onClick={() => fileRef.current?.click()}
-          className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/50 py-8 text-center transition-all duration-200 hover:border-legalGold hover:bg-legalGold/5"
+          className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-line bg-paper/50 py-8 text-center transition-all duration-200 hover:border-legalGold hover:bg-legalGold/5"
         >
-          <Upload className="mb-2 h-6 w-6 text-slate-400" />
+          <Upload className="mb-2 h-6 w-6 text-ink-subtle" />
           {fileName ? (
             <p className="text-sm font-semibold text-navy-900">{fileName}</p>
           ) : (
-            <p className="text-sm text-slate-500">Click to upload or drag and drop</p>
+            <p className="text-sm text-ink-subtle">Click to upload or drag and drop</p>
           )}
           <input
             ref={fileRef}

@@ -15,7 +15,7 @@ export default function LimitationResult({ result }) {
       case 'UNCERTAIN':
         return { icon: HelpCircle, colorClass: 'text-amber-600', bgClass: 'bg-amber-50 border-amber-200', title: 'Limitation Uncertain' };
       default:
-        return { icon: HelpCircle, colorClass: 'text-slate-700', bgClass: 'bg-slate-50 border-slate-200', title: 'More Information Required' };
+        return { icon: HelpCircle, colorClass: 'text-ink', bgClass: 'bg-paper border-line', title: 'More Information Required' };
     }
   };
 
@@ -25,7 +25,7 @@ export default function LimitationResult({ result }) {
   const showCalculations = status === 'WITHIN_LIMITATION' || status === 'POSSIBLY_EXPIRED' || status === 'UNCERTAIN';
 
   return (
-    <div className={`mt-8 p-6 rounded-2xl border ${config.bgClass}`}>
+    <div className={`mt-8 p-6 rounded-xl border ${config.bgClass}`}>
       <div className="flex items-start gap-4 mb-4">
         <Icon className={`h-6 w-6 shrink-0 mt-1 ${config.colorClass}`} />
         <div>
@@ -36,15 +36,15 @@ export default function LimitationResult({ result }) {
           {showCalculations && (
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="bg-white/60 p-3 rounded-lg">
-                <span className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Start Date</span>
+                <span className="block text-xs font-semibold text-ink-subtle uppercase tracking-wider mb-1">Start Date</span>
                 <span className="text-sm font-medium text-navy-900">{start_date}</span>
               </div>
               <div className="bg-white/60 p-3 rounded-lg">
-                <span className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Estimated Deadline</span>
+                <span className="block text-xs font-semibold text-ink-subtle uppercase tracking-wider mb-1">Estimated Deadline</span>
                 <span className="text-sm font-medium text-navy-900">{estimated_deadline}</span>
               </div>
               <div className="bg-white/60 p-3 rounded-lg sm:col-span-2">
-                <span className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Period Length</span>
+                <span className="block text-xs font-semibold text-ink-subtle uppercase tracking-wider mb-1">Period Length</span>
                 <span className="text-sm font-medium text-navy-900">{period}</span>
               </div>
             </div>
@@ -52,7 +52,7 @@ export default function LimitationResult({ result }) {
 
           {(!showCalculations || status === 'UNCERTAIN') && (
             <div className="mt-4 mb-2">
-              <p className="text-sm text-slate-700 mb-4">
+              <p className="text-sm text-ink mb-4">
                 {status === 'UNCERTAIN' 
                   ? 'Due to the presence of special facts (like acknowledgment, continuous wrong, or fraud), the exact limitation cannot be determined automatically.'
                   : notes?.[0] || 'The exact rule for this situation could not be configured or requires more details.'}
@@ -66,15 +66,15 @@ export default function LimitationResult({ result }) {
           {notes && notes.length > 0 && showCalculations && (
             <div className="mt-4 space-y-2 border-t border-black/5 pt-3">
               {notes.map((note, idx) => (
-                <p key={idx} className="text-sm text-slate-700 italic flex gap-2">
-                  <span className="font-bold text-slate-400">•</span> {note}
+                <p key={idx} className="text-sm text-ink italic flex gap-2">
+                  <span className="font-bold text-ink-subtle">•</span> {note}
                 </p>
               ))}
             </div>
           )}
 
           {legal_basis && (
-            <p className="text-xs text-slate-600 flex items-center gap-1 mt-4">
+            <p className="text-xs text-ink-muted flex items-center gap-1 mt-4">
               <Info className="h-4 w-4" /> <strong>Legal Basis:</strong> {legal_basis}
             </p>
           )}
@@ -83,7 +83,7 @@ export default function LimitationResult({ result }) {
 
       {disclaimer && (
         <div className="mt-6 pt-4 border-t border-black/10">
-          <p className="text-xs text-slate-600 leading-relaxed italic font-medium">
+          <p className="text-xs text-ink-muted leading-relaxed italic font-medium">
             <strong>Disclaimer:</strong> {disclaimer}
           </p>
         </div>
