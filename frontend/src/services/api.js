@@ -482,6 +482,32 @@ export const consultationApi = {
     const { data } = await api.delete(`/api/consultations/${appointmentId}/documents/${documentId}`);
     return data;
   },
+  // ── Persistent Citizen ↔ Advocate Chat ──
+  listMessages: async (appointmentId) => {
+    const { data } = await api.get(`/api/consultations/${appointmentId}/messages`);
+    return data;
+  },
+  sendMessage: async (appointmentId, messageText) => {
+    const { data } = await api.post(`/api/consultations/${appointmentId}/messages`, {
+      message_text: messageText,
+    });
+    return data;
+  },
+  exportChatTranscript: async (appointmentId) => {
+    const response = await api.get(`/api/consultations/${appointmentId}/messages/export`, {
+      responseType: 'blob',
+    });
+    const shortId = String(appointmentId).split('-')[0];
+    const blobUrl = window.URL.createObjectURL(new Blob([response.data], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.setAttribute('download', `consultation-chat-${shortId}.txt`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(blobUrl);
+    return true;
+  },
   // ── Reschedule citizen responses ──
   acceptReschedule: async (appointmentId) => {
     const { data } = await api.patch(`/api/consultations/${appointmentId}/reschedule/accept`);

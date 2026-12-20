@@ -5,7 +5,8 @@ import {
   FileCheck, FileText, Lock, Shield, Trash2, Upload, User, Video, XCircle
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { consultationApi, getApiError } from '../services/api.js';
+import { authApi, consultationApi, getApiError } from '../services/api.js';
+import ConsultationChat from '../components/ConsultationChat.jsx';
 
 export default function ConsultationDetails() {
   const { appointmentId } = useParams();
@@ -14,6 +15,7 @@ export default function ConsultationDetails() {
   const isKn = i18n.language === 'kn';
 
   const [appointment, setAppointment] = useState(null);
+  const [currentUser, setCurrentUser] = useState(null);
   const [documents, setDocuments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -51,8 +53,12 @@ export default function ConsultationDetails() {
     try {
       setLoading(true);
       setError('');
-      const app = await consultationApi.getAppointment(appointmentId);
+      const [app, me] = await Promise.all([
+        consultationApi.getAppointment(appointmentId),
+        authApi.me().catch(() => null),
+      ]);
       setAppointment(app);
+      setCurrentUser(me);
 
       // Only load documents if status allows it
       if (app.status === 'CONFIRMED' || app.status === 'COMPLETED') {
@@ -275,6 +281,19 @@ export default function ConsultationDetails() {
             <p className="text-sm text-ink dark:text-slate-200 leading-relaxed">{appointment.case_summary}</p>
           </div>
         </div>
+
+        {/* PRIVATE CITIZEN ↔ ADVOCATE CHAT */}
+        <ConsultationChat
+          appointmentId={appointmentId}
+          currentUserId={currentUser?.user_id}
+          allowsChat={allowsDocuments}
+          isKn={isKn}
+          counterpartName={
+            currentUser?.user_id === appointment.citizen_id
+              ? appointment.advocate_name || 'your advocate'
+              : appointment.citizen_name || 'your client'
+          }
+        />
 
         {/* SECURE DOCUMENTS WORKSPACE (Tasks 2, 7, 8, 9, 10, 12, 13) */}
         <div className=" rounded-xl border border-line dark:border-slate-800 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm">

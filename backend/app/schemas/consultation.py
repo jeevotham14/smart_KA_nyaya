@@ -130,3 +130,22 @@ class AdvocateProfileRead(BaseModel):
     email: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+# ── Consultation Chat Message Schemas ────────────────────────────────────────
+
+class ConsultationMessageCreate(BaseModel):
+    message_text: str = Field(min_length=1, max_length=4000)
+
+
+class ConsultationMessageRead(BaseModel):
+    id: UUID
+    appointment_id: UUID
+    sender_user_id: UUID
+    sender_name: Optional[str] = None
+    sender_role: str
+    message_text: str
+    created_at: datetime
+    read_at: Optional[datetime] = None
+
+    model_config = ConfigDict(from_attributes=True)

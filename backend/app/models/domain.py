@@ -295,6 +295,7 @@ class ConsultationAppointment(Base, TimestampMixin):
     advocate = relationship("AdvocateProfile", foreign_keys=[advocate_id], back_populates="appointments")
     availability = relationship("AdvocateAvailability", back_populates="appointments")
     documents = relationship("ConsultationDocument", back_populates="appointment", cascade="all, delete-orphan")
+    messages = relationship("ConsultationMessage", back_populates="appointment", cascade="all, delete-orphan")
 
 
 import sqlalchemy as sa
@@ -367,4 +368,26 @@ class ConsultationDocument(Base, TimestampMixin):
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     appointment = relationship("ConsultationAppointment", back_populates="documents")
-    uploader = relationship("User", foreign_keys=[uploaded_by_user_id])
+    uploader = relationship("User", foreign_keys=[uploaded_by_user_id])
+
+
+class ConsultationMessage(Base, TimestampMixin):
+    __tablename__ = "consultation_messages"
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    appointment_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("consultation_appointments.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    sender_user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.user_id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    sender_role: Mapped[str] = mapped_column(String(20), nullable=False)  # CITIZEN or ADVOCATE
+    message_text: Mapped[str] = mapped_column(Text, nullable=False)
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    appointment = relationship("ConsultationAppointment", back_populates="messages")
+    sender = relationship("User", foreign_keys=[sender_user_id])

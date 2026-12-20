@@ -1,4 +1,5 @@
 import os
+from datetime import datetime, timezone
 from typing import List, Optional
 from uuid import UUID
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile, status
@@ -8,10 +9,22 @@ from sqlalchemy import select, func
 from pydantic import BaseModel
 
 from app.db.session import get_db
-from app.models.domain import User, AdvocateProfile, AdvocateAvailability, ConsultationAppointment, Notification, ConsultationDocument
+from app.models.domain import (
+    User,
+    AdvocateProfile,
+    AdvocateAvailability,
+    ConsultationAppointment,
+    Notification,
+    ConsultationDocument,
+    ConsultationMessage,
+)
 from app.models.enums import ConsultationDocumentType
 from app.schemas.advocates import ConsultationAppointmentCreate, ConsultationAppointmentRead, ConsultationAppointmentUpdate
-from app.schemas.consultation import ConsultationDocumentRead
+from app.schemas.consultation import (
+    ConsultationDocumentRead,
+    ConsultationMessageCreate,
+    ConsultationMessageRead,
+)
 from app.api.deps import get_current_user, audit
 from app.services.document_storage import get_document_storage
 
@@ -538,4 +551,182 @@ def delete_document(
     db.commit()
 
     return {"detail": "Document deleted successfully", "id": str(document_id)}
+
+
+# ── Private Citizen ↔ Advocate Chat (CONFIRMED / COMPLETED consultations) ────
+
+def _authorize_chat_participant(
+    appointment_id: UUID,
+    db: Session,
+    current_user: User,
+) -> tuple[ConsultationAppointment, str, Optional[UUID]]:
+    """
+    Validate that the caller is strictly the citizen or assigned advocate on
+    a CONFIRMED/COMPLETED consultation.
+    Returns (appointment, sender_role, recipient_user_id).
+    """
+    appointment = db.query(ConsultationAppointment).filter(ConsultationAppointment.id == appointment_id).first()
+    if not appointment:
+        raise HTTPException(status_code=404, detail="Consultation appointment not found")
+
+    advocate = db.query(AdvocateProfile).filter(AdvocateProfile.id == appointment.advocate_id).first()
+    is_citizen = appointment.citizen_id == current_user.user_id
+    is_assigned_advocate = advocate is not None and advocate.user_id == current_user.user_id
+
+    if not (is_citizen or is_assigned_advocate):
+        raise HTTPException(status_code=403, detail="Not authorized to access chat for this consultation")
+
+    if appointment.status not in {"CONFIRMED", "COMPLETED"}:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Chat is not available for appointment status '{appointment.status}'. "
+                "Chat unlocks once the consultation is CONFIRMED."
+            ),
+        )
+
+    if is_citizen:
+        return appointment, "CITIZEN", (advocate.user_id if advocate else None)
+    return appointment, "ADVOCATE", appointment.citizen_id
+
+
+def _serialize_message(msg: ConsultationMessage, sender_names: dict[UUID, str]) -> ConsultationMessageRead:
+    return ConsultationMessageRead(
+        id=msg.id,
+        appointment_id=msg.appointment_id,
+        sender_user_id=msg.sender_user_id,
+        sender_name=sender_names.get(msg.sender_user_id),
+        sender_role=msg.sender_role,
+        message_text=msg.message_text,
+        created_at=msg.created_at,
+        read_at=msg.read_at,
+    )
+
+
+def _load_sender_names(db: Session, messages: List[ConsultationMessage]) -> dict[UUID, str]:
+    sender_ids = {m.sender_user_id for m in messages}
+    if not sender_ids:
+        return {}
+    users = db.query(User).filter(User.user_id.in_(sender_ids)).all()
+    return {u.user_id: u.name for u in users}
+
+
+@router.get("/{appointment_id}/messages", response_model=List[ConsultationMessageRead])
+def list_consultation_messages(
+    appointment_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Return full chronological chat history and mark incoming messages as read."""
+    _authorize_chat_participant(appointment_id, db, current_user)
+
+    messages = (
+        db.query(ConsultationMessage)
+        .filter(ConsultationMessage.appointment_id == appointment_id)
+        .order_by(ConsultationMessage.created_at.asc(), ConsultationMessage.id.asc())
+        .all()
+    )
+
+    now = datetime.now(timezone.utc)
+    updated_read = False
+    for msg in messages:
+        if msg.sender_user_id != current_user.user_id and msg.read_at is None:
+            msg.read_at = now
+            updated_read = True
+    if updated_read:
+        db.commit()
+
+    sender_names = _load_sender_names(db, messages)
+    return [_serialize_message(m, sender_names) for m in messages]
+
+
+@router.post("/{appointment_id}/messages", response_model=ConsultationMessageRead, status_code=status.HTTP_201_CREATED)
+def send_consultation_message(
+    appointment_id: UUID,
+    payload: ConsultationMessageCreate,
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Persist a new message between the citizen and their assigned advocate."""
+    _, sender_role, recipient_user_id = _authorize_chat_participant(appointment_id, db, current_user)
+
+    clean_text = payload.message_text.strip()
+    if not clean_text:
+        raise HTTPException(status_code=400, detail="Message cannot be empty.")
+
+    msg = ConsultationMessage(
+        appointment_id=appointment_id,
+        sender_user_id=current_user.user_id,
+        sender_role=sender_role,
+        message_text=clean_text,
+        created_at=datetime.now(timezone.utc),
+    )
+    db.add(msg)
+
+    if recipient_user_id and recipient_user_id != current_user.user_id:
+        sender_label = "your advocate" if sender_role == "ADVOCATE" else "your client"
+        _create_notification(
+            db,
+            recipient_user_id,
+            "New Consultation Message",
+            f"You received a new message from {sender_label} in your consultation chat.",
+        )
+
+    audit(db, request, f"consultations.send_message.{appointment_id}", current_user.user_id)
+    db.commit()
+    db.refresh(msg)
+
+    return _serialize_message(msg, {current_user.user_id: current_user.name})
+
+
+@router.get("/{appointment_id}/messages/export")
+def export_consultation_messages(
+    appointment_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Export the full persisted chat record as a plain-text transcript."""
+    appointment, _, _ = _authorize_chat_participant(appointment_id, db, current_user)
+
+    messages = (
+        db.query(ConsultationMessage)
+        .filter(ConsultationMessage.appointment_id == appointment_id)
+        .order_by(ConsultationMessage.created_at.asc(), ConsultationMessage.id.asc())
+        .all()
+    )
+    sender_names = _load_sender_names(db, messages)
+    advocate = db.query(AdvocateProfile).filter(AdvocateProfile.id == appointment.advocate_id).first()
+    citizen = db.query(User).filter(User.user_id == appointment.citizen_id).first()
+
+    lines = [
+        "SMART KARNATAKA NYAYA — CONSULTATION CHAT RECORD",
+        "=" * 56,
+        f"Consultation ID : {appointment.id}",
+        f"Category        : {appointment.legal_category}",
+        f"Status          : {appointment.status}",
+        f"Citizen         : {citizen.name if citizen else 'Citizen'}",
+        f"Advocate        : {advocate.full_name if advocate else 'Advocate'}",
+        f"Appointment Date: {appointment.appointment_date} {appointment.start_time}-{appointment.end_time}",
+        "=" * 56,
+        "",
+    ]
+
+    if not messages:
+        lines.append("No messages recorded in this consultation.")
+    else:
+        for msg in messages:
+            ts = msg.created_at.isoformat() if msg.created_at else ""
+            name = sender_names.get(msg.sender_user_id) or msg.sender_role
+            lines.append(f"[{ts}] {name} ({msg.sender_role}):")
+            lines.append(msg.message_text)
+            lines.append("")
+
+    transcript = "\n".join(lines)
+    short_id = str(appointment_id).split("-")[0]
+    return Response(
+        content=transcript.encode("utf-8"),
+        media_type="text/plain; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="consultation-chat-{short_id}.txt"'},
+    )
 
