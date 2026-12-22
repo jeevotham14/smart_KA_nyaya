@@ -159,7 +159,25 @@ VERIFIED_STATUTES: List[Dict[str, Any]] = [
         "summary_kn": "೧,೦೨೫ ಕ್ಕೂ ಹೆಚ್ಚು ಸರ್ಕಾರಿ ಸೇವೆಗಳನ್ನು (ಪಹಣಿ, ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ, ಖಾತೆ) ನಿಗದಿತ ಸಮಯದಲ್ಲಿ ನೀಡಲು ಅಧಿಕಾರಿಗಳು ಬದ್ಧರಾಗಿರುತ್ತಾರೆ. ವಿಳಂಬಕ್ಕೆ ಪರಿಹಾರ ಪಡೆಯಬಹುದು.",
         "remedy": "File Sakala First Appeal on sakala.kar.nic.in using your GSC application number.",
         "court": "Sakala Appellate Authority / Competent Officer",
-        "keywords": ["sakala", "delay", "government service", "certificate", "revenue", "tahsildar", "compensation", "ಸಕಾಲ", "ವಿಳಂಬ"]
+        "keywords": ["sakala", "government service", "service delay", "caste certificate", "income certificate", "revenue", "tahsildar", "ಸಕಾಲ"]
+    },
+
+    # ── 6. MOTOR ACCIDENTS & THIRD-PARTY INSURANCE (Motor Vehicles Act, 1988) ─
+    {
+        "id": "statute-mv-act-166",
+        "act": "Motor Vehicles Act, 1988 (as amended 2019)",
+        "act_kn": "ಮೋಟಾರು ವಾಹನ ಕಾಯ್ದೆ, ೧೯೮೮ (೨೦೧೯ ತಿದ್ದುಪಡಿ)",
+        "section": "Sections 146, 147 & 166",
+        "title": "Mandatory Third-Party Insurance & MACT Compensation Claim",
+        "title_kn": "ಕಡ್ಡಾಯ ತೃತೀಯ-ಪಕ್ಷ ವಿಮೆ ಮತ್ತು ಮ್ಯಾಕ್ಟ್ (MACT) ಪರಿಹಾರ ಅರ್ಜಿ",
+        "category": "civil",
+        "gazette_ref": "Motor Vehicles (Amendment) Act, 2019 (Act No. 32 of 2019)",
+        "operative_text": "No person shall use a motor vehicle in a public place without third-party insurance coverage. Victims of motor accidents or their legal representatives may file an application for compensation before the Motor Accident Claims Tribunal (MACT) under Section 166.",
+        "summary": "Covers bodily injury, death, or third-party property damage caused by a motor vehicle. Notify police (FIR) and the insurer immediately (typically within 24–48 hours). Keep policy copy, RC, DL, FIR, medical records, and accident photos.",
+        "summary_kn": "ವಾಹನ ಅಪಘಾತದಿಂದ ಉಂಟಾದ ಗಾಯ, ಮರಣ ಅಥವಾ ಆಸ್ತಿ ಹಾನಿಗೆ ತೃತೀಯ-ಪಕ್ಷ ವಿಮೆಯಡಿ ಮ್ಯಾಕ್ಟ್ (MACT) ಮೂಲಕ ಪರಿಹಾರ ಪಡೆಯಬಹುದು. ೨೪-೪೮ ಗಂಟೆಗಳೊಳಗೆ ಪೊಲೀಸ್ (FIR) ಮತ್ತು ವಿಮಾ ಕಂಪನಿಗೆ ಮಾಹಿತಿ ನೀಡುವುದು ಮುಖ್ಯ.",
+        "remedy": "File claim petition before the jurisdictional Motor Accident Claims Tribunal (MACT) under Section 166.",
+        "court": "Motor Accident Claims Tribunal (MACT)",
+        "keywords": ["motor insurance", "third-party", "third party", "accident", "mact", "driving licence", "rc", "vehicle insurance", "motor vehicle", "ಅಪಘಾತ", "ವಿಮೆ"]
     }
 ]
 
@@ -220,7 +238,7 @@ def get_grounded_statutes_for_query(query: str, category: str = "general") -> Li
     for statute in VERIFIED_STATUTES:
         # Category match or keyword match
         score = 0
-        if statute["category"] == category:
+        if category != "general" and statute["category"] == category:
             score += 2
         for kw in statute["keywords"]:
             if kw in lowered:

@@ -508,6 +508,37 @@ export const consultationApi = {
     window.URL.revokeObjectURL(blobUrl);
     return true;
   },
+  exportChatPdf: async (appointmentId) => {
+    const response = await api.get(`/api/consultations/${appointmentId}/messages/export-pdf`, {
+      responseType: 'blob',
+    });
+    const shortId = String(appointmentId).split('-')[0];
+    const blobUrl = window.URL.createObjectURL(new Blob([response.data], { type: 'application/pdf' }));
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.setAttribute('download', `consultation-chat-${shortId}.pdf`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(blobUrl);
+    return true;
+  },
+  getUnreadCounts: async () => {
+    const { data } = await api.get('/api/consultations/unread-counts');
+    return data;
+  },
+  summarizeChat: async (appointmentId, language = 'English') => {
+    const { data } = await aiApi.post(`/api/consultations/${appointmentId}/messages/ai-summarize`, { language });
+    return data;
+  },
+  extractChatTasks: async (appointmentId, language = 'English') => {
+    const { data } = await aiApi.post(`/api/consultations/${appointmentId}/messages/ai-tasks`, { language });
+    return data;
+  },
+  suggestChatReplies: async (appointmentId, language = 'English') => {
+    const { data } = await aiApi.post(`/api/consultations/${appointmentId}/messages/ai-suggest-replies`, { language });
+    return data;
+  },
   // ── Reschedule citizen responses ──
   acceptReschedule: async (appointmentId) => {
     const { data } = await api.patch(`/api/consultations/${appointmentId}/reschedule/accept`);

@@ -128,6 +128,42 @@ def my_consultations(
         result.append(app)
     return result
 
+@router.get("/unread-counts")
+def get_unread_message_counts(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Return unread chat message counts per consultation for the logged-in user."""
+    advocate = db.query(AdvocateProfile).filter(AdvocateProfile.user_id == current_user.user_id).first()
+    if advocate:
+        appointments = db.query(ConsultationAppointment.id).filter(
+            ConsultationAppointment.advocate_id == advocate.id,
+            ConsultationAppointment.status.in_(["CONFIRMED", "COMPLETED"]),
+        ).all()
+    else:
+        appointments = db.query(ConsultationAppointment.id).filter(
+            ConsultationAppointment.citizen_id == current_user.user_id,
+            ConsultationAppointment.status.in_(["CONFIRMED", "COMPLETED"]),
+        ).all()
+
+    appointment_ids = [row[0] for row in appointments]
+    if not appointment_ids:
+        return {"total_unread": 0, "counts": {}}
+
+    rows = (
+        db.query(ConsultationMessage.appointment_id, func.count(ConsultationMessage.id))
+        .filter(
+            ConsultationMessage.appointment_id.in_(appointment_ids),
+            ConsultationMessage.sender_user_id != current_user.user_id,
+            ConsultationMessage.read_at.is_(None),
+        )
+        .group_by(ConsultationMessage.appointment_id)
+        .all()
+    )
+    counts = {str(appt_id): int(cnt) for appt_id, cnt in rows}
+    return {"total_unread": sum(counts.values()), "counts": counts}
+
+
 @router.get("/{appointment_id}", response_model=ConsultationAppointmentRead)
 def get_appointment(
     appointment_id: UUID,
@@ -728,5 +764,134 @@ def export_consultation_messages(
         content=transcript.encode("utf-8"),
         media_type="text/plain; charset=utf-8",
         headers={"Content-Disposition": f'attachment; filename="consultation-chat-{short_id}.txt"'},
+    )
+
+
+def _chat_context_and_serialized(appointment_id: UUID, appointment: ConsultationAppointment, db: Session):
+    messages = (
+        db.query(ConsultationMessage)
+        .filter(ConsultationMessage.appointment_id == appointment_id)
+        .order_by(ConsultationMessage.created_at.asc(), ConsultationMessage.id.asc())
+        .all()
+    )
+    sender_names = _load_sender_names(db, messages)
+    serialized = [
+        {
+            "id": str(m.id),
+            "sender_role": m.sender_role,
+            "sender_name": sender_names.get(m.sender_user_id) or m.sender_role,
+            "message_text": m.message_text,
+            "created_at": m.created_at.isoformat() if m.created_at else "",
+            "read_at": m.read_at.isoformat() if m.read_at else None,
+        }
+        for m in messages
+    ]
+    context = {
+        "legal_category": appointment.legal_category,
+        "status": appointment.status,
+        "case_summary": appointment.case_summary,
+    }
+    return context, serialized
+
+
+class ChatAIPayload(BaseModel):
+    language: str = "English"
+
+
+@router.get("/{appointment_id}/messages/export-pdf")
+def export_consultation_messages_pdf(
+    appointment_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Export the full persisted chat record and shared document list as a styled PDF."""
+    from app.services.doc_export import generate_chat_transcript_pdf
+
+    appointment, _, _ = _authorize_chat_participant(appointment_id, db, current_user)
+    _, serialized = _chat_context_and_serialized(appointment_id, appointment, db)
+    advocate = db.query(AdvocateProfile).filter(AdvocateProfile.id == appointment.advocate_id).first()
+    citizen = db.query(User).filter(User.user_id == appointment.citizen_id).first()
+    docs = (
+        db.query(ConsultationDocument)
+        .filter(
+            ConsultationDocument.appointment_id == appointment_id,
+            ConsultationDocument.deleted_at.is_(None),
+        )
+        .order_by(ConsultationDocument.created_at.asc())
+        .all()
+    )
+    doc_items = [
+        {"filename": d.original_filename, "document_type": d.document_type, "size": d.file_size}
+        for d in docs
+    ]
+    meta = {
+        "id": str(appointment.id),
+        "status": appointment.status,
+        "citizen_name": citizen.name if citizen else "Citizen",
+        "advocate_name": advocate.full_name if advocate else "Advocate",
+        "legal_category": appointment.legal_category,
+        "appointment_date": appointment.appointment_date,
+        "start_time": appointment.start_time,
+        "end_time": appointment.end_time,
+    }
+    pdf_buf = generate_chat_transcript_pdf(meta, serialized, doc_items)
+    short_id = str(appointment_id).split("-")[0]
+    return Response(
+        content=pdf_buf.read(),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="consultation-chat-{short_id}.pdf"'},
+    )
+
+
+@router.post("/{appointment_id}/messages/ai-summarize")
+def ai_summarize_consultation_chat(
+    appointment_id: UUID,
+    payload: ChatAIPayload | None = None,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """AI Co-Pilot: summarize the consultation chat into structured case notes (Gemini primary)."""
+    from app.services.llm_router import get_llm_router
+
+    appointment, _, _ = _authorize_chat_participant(appointment_id, db, current_user)
+    context, serialized = _chat_context_and_serialized(appointment_id, appointment, db)
+    language = payload.language if payload else "English"
+    return get_llm_router().summarize_consultation_chat(context, serialized, language=language)
+
+
+@router.post("/{appointment_id}/messages/ai-tasks")
+def ai_extract_chat_tasks(
+    appointment_id: UUID,
+    payload: ChatAIPayload | None = None,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """AI Co-Pilot: extract concrete follow-up tasks from the consultation chat (Groq JSON primary)."""
+    from app.services.llm_router import get_llm_router
+
+    appointment, _, _ = _authorize_chat_participant(appointment_id, db, current_user)
+    context, serialized = _chat_context_and_serialized(appointment_id, appointment, db)
+    language = payload.language if payload else "English"
+    return get_llm_router().extract_chat_action_items(context, serialized, language=language)
+
+
+@router.post("/{appointment_id}/messages/ai-suggest-replies")
+def ai_suggest_chat_replies(
+    appointment_id: UUID,
+    payload: ChatAIPayload | None = None,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """AI Co-Pilot: suggest 3 polite, context-aware reply options (Groq JSON primary)."""
+    from app.services.llm_router import get_llm_router
+
+    appointment, sender_role, _ = _authorize_chat_participant(appointment_id, db, current_user)
+    context, serialized = _chat_context_and_serialized(appointment_id, appointment, db)
+    language = payload.language if payload else "English"
+    return get_llm_router().suggest_chat_replies(
+        context,
+        serialized,
+        sender_role=sender_role,
+        language=language,
     )
 

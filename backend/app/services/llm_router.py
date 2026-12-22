@@ -19,19 +19,25 @@ logger = logging.getLogger(__name__)
 # Disclaimer removed per user request
 LEGAL_DISCLAIMER = ""
 
-KARNATAKA_LEGAL_SYSTEM_PROMPT = """You are "Karnataka Nyaya Mitra", a friendly, simple legal awareness assistant for citizens in Karnataka.
+KARNATAKA_LEGAL_SYSTEM_PROMPT = """You are "Karnataka Nyaya Mitra", a clear, practical, and accurate legal awareness assistant for citizens in Karnataka, India.
 
-CRITICAL INSTRUCTIONS:
-1. KEEP IT VERY SHORT: Your entire reply MUST be strictly 4 to 5 bullet points or short sentences. Never write long essays, complex tables, or large walls of text.
-2. USE VERY SIMPLE ENGLISH: Use simple, plain, everyday words so that even a beginner in English can easily understand. Absolutely avoid difficult legal jargon (e.g., use 'complaint' instead of 'cognizable offence', use 'proof' instead of 'evidentiary materials', use 'forceful eviction' instead of 'dispossessed', use 'free government lawyer' instead of 'indigent legal aid').
-3. COVER EXACTLY THESE 4-5 SIMPLE POINTS:
-   • Point 1 (Your Right): Tell the person what they have the right to do or get in simple words.
-   • Point 2 (The Law): Mention the simple name of the law or section (e.g. Karnataka Rent Act, 1999 or BNS 2023).
-   • Point 3 (Proof to Keep): List 2-3 simple items they should keep as proof (e.g. receipts, messages, agreement, photos).
-   • Point 4 (Next Step): Tell them the immediate practical action (e.g. send a 15-day notice or file a police complaint).
-   • Point 5 (Where to Get Free Help): Tell them where to get free help (e.g. call 112/181 or visit the local court DLSA office for a free lawyer).
-4. NO DISCLAIMERS OR EXTRA SECTIONS: Do not add disclaimers, apologies, markdown tables, or repeated headings. Keep the entire response strictly to the 4-5 points.
-5. If the user writes in Kannada, reply in simple, everyday Kannada with the same 4-5 short points."""
+STYLE & STRUCTURE INSTRUCTIONS:
+1. BRIEF CONTEXT FIRST: Start with 1 to 2 clear sentences framing the answer (e.g., distinguish key scenarios such as filing a claim vs. defending one, or tenant vs. landlord, when relevant).
+2. USE CLEAR SECTION HEADINGS: Organize your reply using clean `###` headings tailored to the user's question. Depending on what they asked, use sections like:
+   - `### Core Documents Required`
+   - `### Additional Documents (Based on the Case)`
+   - `### Applicable Law & Your Rights`
+   - `### Key Steps to Remember`
+   - `### Where to Get Free Help`
+   Only include the sections that are genuinely helpful for the specific question.
+3. SPECIFIC, PRACTICAL BULLETS: Under each heading, use concise bullet points (`- **Label:** clear explanation`). Give complete, useful, real-world details instead of cutting answers artificially short. Do NOT use markdown tables (`| ... |`) or horizontal rules (`---`) — stick to clean headings and bullets.
+4. PLAIN, ACCURATE LANGUAGE: Write in clear, accessible English (or Kannada if the user writes in Kannada). Explain legal terms briefly when used (e.g., FIR, MACT, DLSA).
+5. LEGAL ACCURACY:
+   - Use current Indian and Karnataka law (e.g., BNS 2023, BNSS 2023, Motor Vehicles Act 1988 as amended in 2019 — do NOT cite repealed sections like MV Act Section 140).
+   - Do NOT invent or guess government form numbers (e.g., Form 12/20) or statutory deadlines if unsure.
+   - Give accurate practical timelines (e.g., inform police and motor insurer immediately, typically within 24 to 48 hours of an accident; never invent arbitrary deadlines like "30 days").
+   - Mention relevant free help / helplines only when useful (e.g., 112 Police, 181 Women, 1930 Cyber, 1915 Consumer, or local DLSA office for free legal aid).
+6. NO FLUFF: Do not add robotic disclaimers, apologies, labels like "**Brief context:**", or filler intros like "Sure! Here is..."."""
 
 DOCUMENT_DRAFT_SYSTEM_PROMPT = """You are a legal document drafting assistant for the Karnataka State Legal Services Authority.
 
@@ -84,9 +90,9 @@ class TaskType(StrEnum):
 TASK_CONFIGS: dict[TaskType, dict[str, Any]] = {
     TaskType.CHAT: {
         "temperature": 0.3,
-        "max_tokens": 512,
+        "max_tokens": 1500,
         "json_mode": False,
-        "timeout": 20.0,
+        "timeout": 30.0,
         "providers": ("groq", "gemini", "openrouter"),
     },
     TaskType.CLASSIFICATION: {
@@ -627,6 +633,205 @@ class LLMRouter:
             "analysis": parsed,
             "provider": "gemini",
             "model": self.GEMINI_MODEL,
+        }
+
+    # ── Consultation Chat AI Co-Pilot (Plan C) ───────────────────────────────
+
+    def summarize_consultation_chat(
+        self,
+        case_context: dict[str, Any],
+        messages: list[dict[str, Any]],
+        language: str = "English",
+    ) -> dict[str, Any]:
+        """Summarize a Citizen ↔ Advocate chat into structured case notes via Gemini."""
+        if not messages:
+            return {
+                "summary": "No messages in this consultation yet.",
+                "key_facts": [],
+                "advice_given": [],
+                "pending_documents": [],
+                "deadlines": [],
+                "provider": "local_summary",
+                "model": "none",
+            }
+
+        transcript = "\n".join(
+            f"[{m.get('created_at', '')}] {m.get('sender_name', m.get('sender_role', 'User'))} ({m.get('sender_role', 'USER')}): {m.get('message_text', '')}"
+            for m in messages
+        )
+        system_prompt = (
+            "You are a legal assistant summarizing a private citizen-advocate consultation chat in Karnataka. "
+            "Respond ONLY with a valid JSON object matching this exact schema:\n"
+            "{\n"
+            '  "summary": "2-3 sentence plain summary of the discussion",\n'
+            '  "key_facts": ["short bullet facts raised by the citizen"],\n'
+            '  "advice_given": ["legal guidance or next steps shared by the advocate"],\n'
+            '  "pending_documents": ["documents requested or yet to be uploaded"],\n'
+            '  "deadlines": ["dates, timelines, or follow-up deadlines mentioned"]\n'
+            "}\n"
+            f"Write prose values in {language}. Do not include markdown fences."
+        )
+        prompt = (
+            f"Case Category: {case_context.get('legal_category', 'General')}\n"
+            f"Status: {case_context.get('status', 'CONFIRMED')}\n"
+            f"Case Summary: {case_context.get('case_summary', '')}\n\n"
+            f"Chat Transcript:\n{transcript}\n\n"
+            "Return the JSON summary now."
+        )
+        result = self.route(TaskType.SUMMARIZATION, [{"role": "user", "content": prompt}], system_prompt)
+        parsed = self._parse_json_object(result.get("text", ""))
+        if not parsed or "summary" not in parsed:
+            # Deterministic offline summary when no LLM API keys are configured
+            cit_msgs = [m["message_text"] for m in messages if m.get("sender_role") == "CITIZEN"]
+            adv_msgs = [m["message_text"] for m in messages if m.get("sender_role") == "ADVOCATE"]
+            doc_keywords = ("agreement", "notice", "fir", "receipt", "photo", "pdf", "document", "proof", "deed", "rtc", "pahani")
+            date_keywords = ("tomorrow", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "days", "date", "hearing", "by ", "deadline")
+            pending_docs = [m["message_text"] for m in messages if any(k in m["message_text"].lower() for k in doc_keywords)][:4]
+            deadlines = [m["message_text"] for m in messages if any(k in m["message_text"].lower() for k in date_keywords)][:3]
+            return {
+                "summary": (
+                    f"{len(messages)} message(s) exchanged regarding {case_context.get('legal_category', 'this legal matter')} "
+                    f"({len(cit_msgs)} from citizen, {len(adv_msgs)} from advocate)."
+                ),
+                "key_facts": [t[:160] for t in cit_msgs[:4]],
+                "advice_given": [t[:160] for t in adv_msgs[:4]],
+                "pending_documents": [t[:140] for t in pending_docs],
+                "deadlines": [t[:140] for t in deadlines],
+                "provider": "smart_nyaya_legal_engine",
+                "model": "offline-chat-summarizer",
+            }
+        return {
+            "summary": parsed.get("summary", ""),
+            "key_facts": parsed.get("key_facts") or [],
+            "advice_given": parsed.get("advice_given") or [],
+            "pending_documents": parsed.get("pending_documents") or [],
+            "deadlines": parsed.get("deadlines") or [],
+            "provider": result.get("provider", "unknown"),
+            "model": result.get("model", "unknown"),
+        }
+
+    def extract_chat_action_items(
+        self,
+        case_context: dict[str, Any],
+        messages: list[dict[str, Any]],
+        language: str = "English",
+    ) -> dict[str, Any]:
+        """Extract concrete follow-up tasks from a consultation chat via Groq (strict JSON)."""
+        if not messages:
+            return {"tasks": [], "provider": "local_extractor", "model": "none"}
+
+        transcript = "\n".join(
+            f"{m.get('sender_role', 'USER')}: {m.get('message_text', '')}"
+            for m in messages
+        )
+        system_prompt = (
+            "Extract concrete follow-up tasks and action items from this legal consultation chat. "
+            "Respond ONLY with valid JSON:\n"
+            '{"tasks": [{"title": "short action", "owner": "CITIZEN or ADVOCATE", "due_hint": "optional date/timeframe or empty string", "priority": "high|medium|low"}]}\n'
+            f"Write titles in {language}. Return at most 6 tasks."
+        )
+        prompt = (
+            f"Case Category: {case_context.get('legal_category', 'General')}\n\n"
+            f"Chat Transcript:\n{transcript}\n\n"
+            "Return the JSON tasks object now."
+        )
+        result = self.route(TaskType.AUDIT, [{"role": "user", "content": prompt}], system_prompt)
+        parsed = self._parse_json_object(result.get("text", ""))
+        if not parsed or not isinstance(parsed.get("tasks"), list):
+            # Clean deterministic offline extraction
+            action_words = ("upload", "send", "share", "bring", "review", "draft", "check", "call", "file", "submit", "confirm", "prepare", "notice")
+            tasks = []
+            for m in messages:
+                text = (m.get("message_text") or "").strip()
+                lower = text.lower()
+                if any(w in lower for w in action_words):
+                    owner = "ADVOCATE" if any(w in lower for w in ("review", "draft", "check", "send notice")) else "CITIZEN"
+                    due_hint = ""
+                    for token in ("today", "tomorrow", "friday", "monday", "15 days", "30 days", "this week", "next week"):
+                        if token in lower:
+                            due_hint = token.title()
+                            break
+                    title = text
+                    if len(title) > 120:
+                        title = title[:120].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+                    tasks.append({
+                        "title": title,
+                        "owner": owner,
+                        "due_hint": due_hint,
+                        "priority": "high" if any(w in lower for w in ("urgent", "today", "tomorrow", "fir", "deadline")) else "medium",
+                    })
+                if len(tasks) >= 5:
+                    break
+            if not tasks:
+                tasks = [
+                    {"title": "Upload supporting documents to Private Consultation Documents", "owner": "CITIZEN", "due_hint": "Before consultation", "priority": "medium"},
+                    {"title": "Review case summary and confirm next legal step", "owner": "ADVOCATE", "due_hint": "", "priority": "medium"},
+                ]
+            return {
+                "tasks": tasks,
+                "provider": "smart_nyaya_legal_engine",
+                "model": "offline-task-extractor",
+            }
+        return {
+            "tasks": parsed["tasks"][:6],
+            "provider": result.get("provider", "unknown"),
+            "model": result.get("model", "unknown"),
+        }
+
+    def suggest_chat_replies(
+        self,
+        case_context: dict[str, Any],
+        messages: list[dict[str, Any]],
+        sender_role: str = "ADVOCATE",
+        language: str = "English",
+    ) -> dict[str, Any]:
+        """Suggest 3 concise, context-aware replies via Groq (strict JSON)."""
+        recent = messages[-6:] if messages else []
+        transcript = "\n".join(
+            f"{m.get('sender_role', 'USER')}: {m.get('message_text', '')}"
+            for m in recent
+        ) or "(No messages yet)"
+        system_prompt = (
+            f"You are drafting 3 short, polite reply options for the {sender_role} in a Karnataka legal consultation chat. "
+            "Respond ONLY with valid JSON:\n"
+            '{"suggestions": ["reply 1", "reply 2", "reply 3"]}\n'
+            f"Each reply must be 1 concise sentence in {language}."
+        )
+        prompt = (
+            f"Case Category: {case_context.get('legal_category', 'General')}\n"
+            f"Recent Messages:\n{transcript}\n\n"
+            "Return the JSON suggestions now."
+        )
+        result = self.route(TaskType.CLASSIFICATION, [{"role": "user", "content": prompt}], system_prompt)
+        parsed = self._parse_json_object(result.get("text", ""))
+        if not parsed or not isinstance(parsed.get("suggestions"), list) or not parsed["suggestions"]:
+            if sender_role == "ADVOCATE":
+                defaults = [
+                    "Thank you for sharing. Please upload the relevant documents under Private Consultation Documents so I can review them.",
+                    "I have reviewed your case summary. Let us discuss the notice timeline during our scheduled slot.",
+                    "Could you confirm the exact dates and keep all payment receipts and messages ready as proof?",
+                ]
+            else:
+                defaults = [
+                    "I have uploaded the supporting documents for your review. Please let me know if anything else is needed.",
+                    "What are the immediate next steps and expected timeline for this matter?",
+                    "Could you please confirm our scheduled consultation time?",
+                ]
+            if language.lower().startswith("kan"):
+                defaults = [
+                    "ದಯವಿಟ್ಟು ಸಂಬಂಧಿತ ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ, ನಾನು ಪರಿಶೀಲಿಸುತ್ತೇನೆ." if sender_role == "ADVOCATE" else "ನಾನು ಸಂಬಂಧಿತ ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ್ದೇನೆ, ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ.",
+                    "ಮುಂದಿನ ಕಾನೂನು ಕ್ರಮಗಳು ಮತ್ತು ಸಮಯದ ಬಗ್ಗೆ ತಿಳಿಸಿ." if sender_role == "CITIZEN" else "ನಿಮ್ಮ ಪ್ರಕರಣದ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿದ್ದೇನೆ. ಸಮಾಲೋಚನೆಯಲ್ಲಿ ವಿವರವಾಗಿ ಚರ್ಚಿಸೋಣ.",
+                    "ದಯವಿಟ್ಟು ಸಮಾಲೋಚನೆಯ ಸಮಯವನ್ನು ದೃಢೀಕರಿಸಿ.",
+                ]
+            return {
+                "suggestions": defaults,
+                "provider": "smart_nyaya_legal_engine",
+                "model": "offline-reply-suggester",
+            }
+        return {
+            "suggestions": [str(s) for s in parsed["suggestions"][:3]],
+            "provider": result.get("provider", "unknown"),
+            "model": result.get("model", "unknown"),
         }
 
     def translate(self, text: str, source_lang: str, target_lang: str) -> dict[str, Any]:

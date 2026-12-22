@@ -316,3 +316,61 @@ def test_chat_authorization_and_status_gates(chat_env):
         current_user=citizen,
     )
     assert msg.message_text == "Thank you for the consultation!"
+
+
+def test_unread_counts_pdf_export_and_ai_copilot(chat_env):
+    db = chat_env["db"]
+    citizen = chat_env["citizen"]
+    adv_user = chat_env["adv_user"]
+    appt = chat_env["confirmed"]
+
+    consultations_mod.send_consultation_message(
+        appt.id,
+        ConsultationMessageCreate(message_text="Please review the rental agreement I will upload by Friday."),
+        _fake_request(),
+        db=db,
+        current_user=citizen,
+    )
+    consultations_mod.send_consultation_message(
+        appt.id,
+        ConsultationMessageCreate(message_text="Sure, I will draft the 15-day legal notice after reviewing."),
+        _fake_request(),
+        db=db,
+        current_user=citizen,
+    )
+
+    # Advocate has 2 unread messages; citizen has 0
+    adv_unread = consultations_mod.get_unread_message_counts(db=db, current_user=adv_user)
+    assert adv_unread["total_unread"] == 2
+    assert adv_unread["counts"][str(appt.id)] == 2
+
+    cit_unread = consultations_mod.get_unread_message_counts(db=db, current_user=citizen)
+    assert cit_unread["total_unread"] == 0
+
+    # Reading clears unread counts
+    consultations_mod.list_consultation_messages(appt.id, db=db, current_user=adv_user)
+    adv_unread_after = consultations_mod.get_unread_message_counts(db=db, current_user=adv_user)
+    assert adv_unread_after["total_unread"] == 0
+
+    # PDF export generates valid PDF bytes
+    pdf_resp = consultations_mod.export_consultation_messages_pdf(appt.id, db=db, current_user=citizen)
+    assert pdf_resp.media_type == "application/pdf"
+    assert pdf_resp.body.startswith(b"%PDF-")
+    assert ".pdf" in pdf_resp.headers["content-disposition"]
+
+    # AI Co-Pilot endpoints (work smoothly even with offline fallback)
+    summary = consultations_mod.ai_summarize_consultation_chat(
+        appt.id, consultations_mod.ChatAIPayload(language="English"), db=db, current_user=citizen
+    )
+    assert "summary" in summary and isinstance(summary["key_facts"], list)
+
+    tasks = consultations_mod.ai_extract_chat_tasks(
+        appt.id, consultations_mod.ChatAIPayload(language="English"), db=db, current_user=citizen
+    )
+    assert len(tasks["tasks"]) >= 1
+    assert {"title", "owner", "priority"}.issubset(tasks["tasks"][0].keys())
+
+    replies = consultations_mod.ai_suggest_chat_replies(
+        appt.id, consultations_mod.ChatAIPayload(language="English"), db=db, current_user=adv_user
+    )
+    assert len(replies["suggestions"]) == 3

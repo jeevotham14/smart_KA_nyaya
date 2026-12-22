@@ -21,6 +21,7 @@ import {
   Clock3,
   ShieldCheck,
   ShieldAlert,
+  MessageSquare,
 } from 'lucide-react';
 import { dashboardApi, consultationApi, getApiError } from '../services/api.js';
 
@@ -30,6 +31,7 @@ export default function AdvocateDashboard() {
   const isKn = i18n.language === 'kn';
 
   const [data, setData] = useState(null);
+  const [unreadCounts, setUnreadCounts] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionLoading, setActionLoading] = useState(null);
@@ -38,12 +40,16 @@ export default function AdvocateDashboard() {
     try {
       setLoading(true);
       setError('');
-      const res = await dashboardApi.getAdvocateDashboard();
+      const [res, unreadRes] = await Promise.all([
+        dashboardApi.getAdvocateDashboard(),
+        consultationApi.getUnreadCounts().catch(() => ({ counts: {} })),
+      ]);
       if (!res.has_profile) {
         navigate('/advocate/onboarding');
         return;
       }
       setData(res);
+      setUnreadCounts(unreadRes?.counts || {});
     } catch (err) {
       setError(getApiError(err) || (isKn ? 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ' : 'Failed to load advocate dashboard'));
     } finally {
@@ -400,9 +406,15 @@ export default function AdvocateDashboard() {
                     </div>
                     <Link
                       to={`/consultations/${app.id}`}
-                      className="rounded-xl bg-ink px-3 py-1.5 text-xs font-bold text-paper hover:bg-navy-800 transition-all"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-3 py-1.5 text-xs font-bold text-paper hover:bg-navy-800 transition-all"
                     >
-                      {isKn ? 'ಪ್ರವೇಶಿಸಿ' : 'Open'}
+                      <MessageSquare className="h-3.5 w-3.5" />
+                      {isKn ? 'ಚಾಟ್ / ತೆರೆಯಿರಿ' : 'Chat / Open'}
+                      {unreadCounts[app.id] > 0 && (
+                        <span className="rounded-full bg-legalGold text-navy-950 text-[10px] font-bold px-1.5">
+                          {unreadCounts[app.id]}
+                        </span>
+                      )}
                     </Link>
                   </div>
                 ))}
@@ -441,9 +453,15 @@ export default function AdvocateDashboard() {
                     </div>
                     <Link
                       to={`/consultations/${app.id}`}
-                      className="rounded-xl border border-line dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-ink dark:text-slate-200 hover:border-legalGold hover:text-legalGold transition-all"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-line dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-ink dark:text-slate-200 hover:border-legalGold hover:text-legalGold transition-all"
                     >
-                      {isKn ? 'ವೀಕ್ಷಿಸಿ' : 'View'}
+                      <MessageSquare className="h-3.5 w-3.5" />
+                      {isKn ? 'ಚಾಟ್ / ವೀಕ್ಷಿಸಿ' : 'Chat / View'}
+                      {unreadCounts[app.id] > 0 && (
+                        <span className="rounded-full bg-legalGold text-navy-950 text-[10px] font-bold px-1.5">
+                          {unreadCounts[app.id]}
+                        </span>
+                      )}
                     </Link>
                   </div>
                 ))}

@@ -2,10 +2,11 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { consultationApi, authApi, getApiError } from '../services/api.js';
 import { isAdvocate as checkIsAdvocate } from '../utils/roleUtils.js';
-import { Calendar, Clock, Video, Building2, AlertTriangle, Loader2, ExternalLink } from 'lucide-react';
+import { Calendar, Clock, Video, Building2, AlertTriangle, Loader2, ExternalLink, MessageSquare } from 'lucide-react';
 
 export default function Consultations() {
   const [appointments, setAppointments] = useState([]);
+  const [unreadCounts, setUnreadCounts] = useState({});
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -15,12 +16,14 @@ export default function Consultations() {
     try {
       setLoading(true);
       setError('');
-      const [userData, apptData] = await Promise.all([
+      const [userData, apptData, unreadRes] = await Promise.all([
         authApi.me(),
-        consultationApi.getMyConsultations()
+        consultationApi.getMyConsultations(),
+        consultationApi.getUnreadCounts().catch(() => ({ counts: {} })),
       ]);
       setUser(userData);
       setAppointments(apptData || []);
+      setUnreadCounts(unreadRes?.counts || {});
     } catch (err) {
       setError(getApiError(err));
     } finally {
@@ -187,14 +190,19 @@ export default function Consultations() {
                 <div className="flex flex-col gap-2 min-w-[150px] shrink-0 justify-start items-end">
                   <div className="font-bold text-lg mb-2">₹{app.consultation_fee}</div>
 
-                  {/* Open Consultation link for CONFIRMED/COMPLETED */}
+                  {/* Open Consultation & Chat link for CONFIRMED/COMPLETED */}
                   {(app.status === 'CONFIRMED' || app.status === 'COMPLETED') && (
                     <Link
                       to={`/consultations/${app.id}`}
-                      className="w-full px-4 py-2 bg-navy-900 text-white hover:bg-navy-800 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                      className="w-full px-4 py-2 bg-navy-900 text-white hover:bg-navy-800 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 relative"
                     >
-                      <ExternalLink className="h-4 w-4" />
-                      Open Consultation
+                      <MessageSquare className="h-4 w-4" />
+                      <span>Open Consultation & Chat</span>
+                      {unreadCounts[app.id] > 0 && (
+                        <span className="ml-1 inline-flex items-center justify-center rounded-full bg-legalGold text-navy-950 text-[10px] font-bold px-1.5 min-w-[18px] h-[18px]">
+                          {unreadCounts[app.id]}
+                        </span>
+                      )}
                     </Link>
                   )}
 

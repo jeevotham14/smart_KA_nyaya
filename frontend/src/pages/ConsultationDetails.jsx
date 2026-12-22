@@ -263,7 +263,9 @@ export default function ConsultationDetails() {
             </div>
             <div>
               <p className="text-xs font-medium text-ink-subtle">District & Language</p>
-              <p className="mt-1 font-bold text-sm text-navy-900 dark:text-white">{appointment.district} • {appointment.language}</p>
+              <p className="mt-1 font-bold text-sm text-navy-900 dark:text-white">
+                {[appointment.district, appointment.language].filter(Boolean).join(' • ') || '—'}
+              </p>
             </div>
             <div>
               <p className="text-xs font-medium text-ink-subtle">Mode</p>
@@ -271,7 +273,11 @@ export default function ConsultationDetails() {
             </div>
             <div>
               <p className="text-xs font-medium text-ink-subtle">Appointment Time</p>
-              <p className="mt-1 font-bold text-sm text-legalGold">{appointment.scheduled_date_time || appointment.preferred_date_time}</p>
+              <p className="mt-1 font-bold text-sm text-legalGold">
+                {appointment.appointment_date
+                  ? `${appointment.appointment_date}${appointment.start_time ? ` • ${appointment.start_time}${appointment.end_time ? ` - ${appointment.end_time}` : ''}` : ''}`
+                  : (appointment.scheduled_date_time || appointment.preferred_date_time || '—')}
+              </p>
             </div>
           </div>
 
@@ -286,6 +292,7 @@ export default function ConsultationDetails() {
         <ConsultationChat
           appointmentId={appointmentId}
           currentUserId={currentUser?.user_id}
+          isAdvocateViewer={Boolean(currentUser && currentUser.user_id !== appointment.citizen_id)}
           allowsChat={allowsDocuments}
           isKn={isKn}
           counterpartName={
@@ -293,6 +300,8 @@ export default function ConsultationDetails() {
               ? appointment.advocate_name || 'your advocate'
               : appointment.citizen_name || 'your client'
           }
+          legalCategory={appointment.legal_category}
+          appointmentStatus={appointment.status}
         />
 
         {/* SECURE DOCUMENTS WORKSPACE (Tasks 2, 7, 8, 9, 10, 12, 13) */}

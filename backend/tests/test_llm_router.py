@@ -109,7 +109,7 @@ def test_chat_and_classification_route_to_groq_with_json_mode():
     chat_payload = router._client.post.call_args.kwargs["json"]
     assert "api.groq.com" in chat_url
     assert chat_payload["temperature"] == 0.3
-    assert chat_payload["max_tokens"] == 512
+    assert chat_payload["max_tokens"] == 1500
     assert "response_format" not in chat_payload
 
     router.route(TaskType.CLASSIFICATION, [{"role": "user", "content": "Return JSON."}])
